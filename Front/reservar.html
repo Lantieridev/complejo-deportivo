@@ -11,13 +11,15 @@
         body { font-family: 'Inter', sans-serif; }
         h1, h2, h3, h4 { font-family: 'Barlow Condensed', sans-serif; }
 
-        .horario-btn.selected {
-            background-color: #ffa23a;
-            color: #0f2a1d;
-            font-weight: 600;
-            border-color: #d97f12;
-            transform: scale(1.05);
+        .horario-btn {
+            font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: 0.04em;
+            color: #fff; padding: 0.7rem 0.5rem; border: 2px solid rgba(255,255,255,.9); border-radius: 0.5rem;
+            transition: background-color .15s, border-color .15s, transform .15s;
         }
+        .horario-btn:hover:not(:disabled) { border-color: #ffa23a; transform: translateY(-1px); }
+        .horario-btn:focus-visible { outline: 2px solid #ffa23a; outline-offset: 2px; }
+        .horario-btn.selected { background-color: #ffa23a; color: #0f2a1d; border-color: #ffa23a; }
+        .horario-btn:disabled { border-style: dashed; border-color: #2f6a4a; color: #5d8d73; text-decoration: line-through; cursor: not-allowed; }
         input[type="date"]::-webkit-calendar-picker-indicator {
             filter: invert(1);
         }
@@ -78,9 +80,9 @@
     </header>
 
     <main id="main-content" class="flex-grow container mx-auto p-4 md:p-8 flex flex-col justify-center">
-        <div class="text-center mb-12">
-            <h1 class="text-3xl md:text-4xl font-extrabold text-white uppercase">Reservá tu Turno</h1>
-            <p class="mt-3 text-lg text-[#a5c4b1]">Seleccioná tu complejo, cancha y fecha para ver los horarios.</p>
+        <div class="mb-8 w-full max-w-7xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white uppercase">Reservá tu Turno</h1>
+            <p class="mt-3 text-lg text-[#a5c4b1]">Elegí complejo, fecha y cancha, y tocá el horario que quieras.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 w-full max-w-7xl mx-auto">
@@ -105,15 +107,6 @@
                         </select>
                     </div>
                 </div>
-                <div class="mt-6 rounded-lg border border-[#16402a] bg-[#0b1f15] p-4" aria-live="polite">
-                    <h3 class="text-sm font-semibold uppercase tracking-wide text-[#ffa23a]">Tu turno</h3>
-                    <dl class="mt-3 space-y-2 text-sm">
-                        <div class="flex justify-between gap-3"><dt class="text-[#8fb09e]">Complejo</dt><dd id="resumen-complejo" class="text-right text-white">&mdash;</dd></div>
-                        <div class="flex justify-between gap-3"><dt class="text-[#8fb09e]">Cancha</dt><dd id="resumen-cancha" class="text-right text-white">&mdash;</dd></div>
-                        <div class="flex justify-between gap-3"><dt class="text-[#8fb09e]">Fecha</dt><dd id="resumen-fecha" class="text-right text-white">&mdash;</dd></div>
-                        <div class="flex justify-between gap-3"><dt class="text-[#8fb09e]">Horario</dt><dd id="resumen-hora" class="text-right text-white">&mdash;</dd></div>
-                    </dl>
-                </div>
             </div>
 
             <div class="lg:col-span-2 bg-[#0f2a1d] rounded-xl shadow-2xl border border-[#16402a] p-6">
@@ -129,14 +122,20 @@
                     <p class="mt-4 text-[#a5c4b1]">Buscando horarios...</p>
                 </div>
                 
-                <div id="reserva-horarios-grid" class="hidden grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 max-h-72 overflow-y-auto p-1">
+                <div id="reserva-horarios-grid" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3 p-1">
                     </div>
+                <ul id="horarios-leyenda" class="hidden mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#a5c4b1]" aria-label="Cómo leer los horarios">
+                    <li class="flex items-center gap-2"><span class="inline-block h-4 w-6 rounded border-2 border-white/90"></span>Libre</li>
+                    <li class="flex items-center gap-2"><span class="inline-block h-4 w-6 rounded bg-[#ffa23a]"></span>Elegido</li>
+                    <li class="flex items-center gap-2"><span class="inline-block h-4 w-6 rounded border-2 border-dashed border-[#2f6a4a]"></span>Ocupado (tachado)</li>
+                </ul>
 
-                <div id="paso-final" class="hidden mt-6">
+                <div id="paso-final" class="hidden mt-6 border-t border-[#16402a] pt-5" aria-live="polite">
                     <div id="paso-final-error" role="alert" aria-live="assertive" class="text-red-500 text-sm hidden mb-4"></div>
-                    <button id="btn-confirmar-reserva" class="w-full py-3 px-4 bg-[#ffa23a] text-[#0f2a1d] rounded-md font-semibold hover:bg-[#ffb55c] transition-colors duration-300 shadow-lg text-lg focus:outline-none focus:ring-2 focus:ring-[#ffa23a] focus:ring-offset-2 focus:ring-offset-[#0f2a1d]">
-                        Confirmar Reserva (Horario: <span id="horario-seleccionado-display">--:--</span>)
-                    </button>
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <p class="text-white font-medium"><span id="resumen-cancha">&mdash;</span> &middot; <span id="resumen-fecha">&mdash;</span> &middot; <span id="resumen-rango">&mdash;</span><span id="horario-seleccionado-display" class="hidden">--:--</span></p>
+                        <button id="btn-confirmar-reserva" class="btn-cta">Confirmar reserva</button>
+                    </div>
                 </div>
             </div>
 
@@ -294,17 +293,25 @@
                 if (horarios.length === 0) {
                     gridHorarios.innerHTML = '<p class="text-[#a5c4b1] col-span-full text-center">No hay horarios disponibles para esta cancha en la fecha seleccionada.</p>';
                 } else {
-                    horarios.forEach(horario => {
-                        const horaInicioSimple = horario.horaInicio.substring(0, 5); 
+                    const porHora = new Map(horarios.map(h => [parseInt(h.horaInicio.substring(0, 2), 10), h]));
+                    const horas = [...porHora.keys()].sort((a, b) => a - b);
+                    for (let h = horas[0]; h <= horas[horas.length - 1]; h++) {
+                        const horario = porHora.get(h);
                         const button = document.createElement('button');
                         button.type = 'button';
-                        button.className = 'horario-btn p-2 border border-[#2f6a4a] rounded-md text-sm font-semibold hover:border-[#ffa23a] text-[#dde9e0] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#ffa23a]';
-                        button.setAttribute('aria-pressed', 'false');
-                        button.textContent = horaInicioSimple;
-                        button.dataset.inicio = horario.horaInicio;
-                        button.dataset.fin = horario.horaFin;
+                        button.className = 'horario-btn';
+                        if (horario) {
+                            button.setAttribute('aria-pressed', 'false');
+                            button.textContent = horario.horaInicio.substring(0, 5);
+                            button.dataset.inicio = horario.horaInicio;
+                            button.dataset.fin = horario.horaFin;
+                        } else {
+                            button.disabled = true;
+                            button.textContent = String(h).padStart(2, '0') + ':00';
+                            button.setAttribute('aria-label', button.textContent + ', ocupado');
+                        }
                         gridHorarios.appendChild(button);
-                    });
+                    }
                 }
                 gridHorarios.classList.remove('hidden');
 
@@ -389,7 +396,7 @@
                 console.error("Error al crear reserva:", error);
                 
                 btnConfirmar.disabled = false;
-                btnConfirmar.innerHTML = 'Confirmar Reserva (Horario: <span id="horario-seleccionado-display">--:--</span>)';
+                btnConfirmar.textContent = 'Confirmar reserva';
                 document.getElementById('horario-seleccionado-display').textContent = reservaState.horaInicio.substring(0,5);
             }
         }
@@ -488,10 +495,12 @@
                 const f = $('reserva-fecha');
                 const h = $('horario-seleccionado-display');
                 const hora = h ? h.textContent.trim() : '';
-                set('resumen-complejo', text($('reserva-complejo')));
+                const sel = document.querySelector('.horario-btn.selected');
                 set('resumen-cancha', text($('reserva-cancha')));
-                set('resumen-fecha', f && f.value ? f.value.split('-').reverse().join('/') : DASH);
-                set('resumen-hora', hora && hora !== '--:--' ? hora : DASH);
+                set('resumen-fecha', f && f.value ? new Date(f.value + 'T00:00').toLocaleDateString('es-AR', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace(',', '') : DASH);
+                set('resumen-rango', sel && sel.dataset.inicio ? sel.dataset.inicio.slice(0, 5) + '\u2013' + sel.dataset.fin.slice(0, 5) : DASH);
+                const grid = $('reserva-horarios-grid'), leyenda = $('horarios-leyenda');
+                if (grid && leyenda) leyenda.classList.toggle('hidden', grid.classList.contains('hidden') || !grid.querySelector('.horario-btn'));
             }
             ['reserva-complejo', 'reserva-cancha', 'reserva-fecha'].forEach(id => $(id) && $(id).addEventListener('change', refresh));
             // The cancha list and the chosen time are filled in by the page script.
@@ -499,6 +508,8 @@
             if (cancha) new MutationObserver(refresh).observe(cancha, { childList: true });
             const h = $('horario-seleccionado-display');
             if (h) new MutationObserver(refresh).observe(h, { childList: true, characterData: true, subtree: true });
+            const grid = $('reserva-horarios-grid');
+            if (grid) new MutationObserver(refresh).observe(grid, { childList: true, attributes: true, attributeFilter: ['class'] });
             refresh();
         })();
     </script>
