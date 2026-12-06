@@ -7,13 +7,13 @@
     <link rel="stylesheet" href="css/shared.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;700;800&display.swap');
+        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
-        h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+        h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; }
 
         .tab-button.active {
-            border-bottom-color: #059669;
-            color: #10B981;
+            border-bottom-color: #ffa23a;
+            color: #ffa23a;
             font-weight: 600;
         }
 
@@ -22,75 +22,71 @@
         .modal-content { transition: transform 0.25s ease; }
     </style>
 </head>
-<body class="bg-gray-950 text-gray-200 flex flex-col min-h-screen">
+<body class="bg-[#0b1f15] text-[#dde9e0] flex flex-col min-h-screen">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-    <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div class="absolute left-[calc(50%-10rem)] top-20 sm:left-[calc(50%-30rem)] aspect-[1155/678] w-[72.1875rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#059669] to-[#030712] opacity-20 sm:opacity-10" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
-    </div>
-
-    <header class="bg-gray-900 shadow-xl sticky top-0 z-40">
+    <header class="bg-[#0f2a1d] shadow-xl sticky top-0 z-40">
         <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <a href="index.html" class="flex-shrink-0 flex items-center">
-                    <span class="text-2xl font-bold text-emerald-500">Complejo</span>
-                    <span class="text-2xl font-bold text-gray-100">Deportivo</span>
+                    <span class="text-2xl font-bold text-[#ffa23a]">Complejo</span>
+                    <span class="text-2xl font-bold text-[#f2f7f0]">Deportivo</span>
                 </a>
                 
                 <div class="hidden md:flex md:space-x-8">
-                    <a href="index.html" class="font-medium text-gray-400 hover:text-emerald-400 transition-colors duration-200">Inicio</a>
-                    <a href="complejos.html" class="font-medium text-gray-400 hover:text-emerald-400 transition-colors duration-200">Complejos</a>
-                    <a href="#" class="font-medium text-gray-400 hover:text-emerald-400 transition-colors duration-200">Contacto</a>
+                    <a href="index.html" class="font-medium text-[#a5c4b1] hover:text-[#ffb55c] transition-colors duration-200">Inicio</a>
+                    <a href="complejos.html" class="font-medium text-[#a5c4b1] hover:text-[#ffb55c] transition-colors duration-200">Complejos</a>
+                    <a href="#" class="font-medium text-[#a5c4b1] hover:text-[#ffb55c] transition-colors duration-200">Contacto</a>
                 </div>
 
                 <div class="flex items-center space-x-4">
-                    <button id="btn-mobile-menu" class="md:hidden text-gray-300 hover:text-white p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-gray-950" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+                    <button id="btn-mobile-menu" class="md:hidden text-[#c8dccf] hover:text-white p-2 focus:outline-none focus:ring-2 focus:ring-[#ffa23a] focus:ring-offset-2 focus:ring-offset-[#0b1f15]" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
                         <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
                     
                     <div id="auth-links-logged-out" class="hidden">
-                        <a href="login.html" id="btn-login" class="text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200">Login</a>
-                        <a href="login.html#registro" class="ml-4 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-emerald-900 bg-emerald-100 hover:bg-emerald-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2">
+                        <a href="login.html" id="btn-login" class="text-sm font-medium text-[#a5c4b1] hover:text-white transition-colors duration-200">Login</a>
+                        <a href="login.html#registro" class="ml-4 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-[#5c3a10] bg-[#ffa23a] hover:bg-[#ffa23a] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#ffa23a] focus:ring-offset-2">
                             Registrarse
                         </a>
                     </div>
 
                     <div id="auth-links-logged-in" class="hidden relative">
-                        <button id="btn-user-menu" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-dropdown" class="flex items-center text-sm font-medium text-gray-200 hover:text-emerald-400 transition-colors duration-200">
+                        <button id="btn-user-menu" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-dropdown" class="flex items-center text-sm font-medium text-[#dde9e0] hover:text-[#ffb55c] transition-colors duration-200">
                             <span id="user-email-display">mi-cuenta@...</span>
                             <svg class="ml-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
                         </button>
                         <div id="user-menu-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 ring-1 ring-black ring-opacity-5">
-                            <a href="perfil.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200">Mi Perfil / Reservas</a>
-                            <button id="btn-logout" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200">Cerrar Sesión</button>
+                            <a href="perfil.html" class="block px-4 py-2 text-sm text-[#2f6a4a] hover:bg-[#f2f7f0] transition-colors duration-200">Mi Perfil / Reservas</a>
+                            <button id="btn-logout" class="block w-full text-left px-4 py-2 text-sm text-[#2f6a4a] hover:bg-[#f2f7f0] transition-colors duration-200">Cerrar Sesión</button>
                         </div>
                     </div>
                 </div>
             </div>
-            <div id="mobile-menu" class="hidden md:hidden px-2 pt-2 pb-3 space-y-1 bg-gray-900 border-t border-gray-800">
-                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:bg-gray-800 hover:text-white">Inicio</a>
-                <a href="complejos.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:bg-gray-800 hover:text-white">Complejos</a>
-                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:bg-gray-800 hover:text-white">Contacto</a>
+            <div id="mobile-menu" class="hidden md:hidden px-2 pt-2 pb-3 space-y-1 bg-[#0f2a1d] border-t border-[#16402a]">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-[#a5c4b1] hover:bg-[#16402a] hover:text-white">Inicio</a>
+                <a href="complejos.html" class="block px-3 py-2 rounded-md text-base font-medium text-[#a5c4b1] hover:bg-[#16402a] hover:text-white">Complejos</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-[#a5c4b1] hover:bg-[#16402a] hover:text-white">Contacto</a>
             </div>
         </nav>
     </header>
 
     <main id="main-content" class="flex-grow container mx-auto p-4 md:p-8">
         <h1 class="text-3xl font-bold text-white mb-2">Mi Perfil</h1>
-        <p class="text-lg text-gray-400 mb-6">Hola, <span id="user-email" class="font-medium text-gray-200">...</span></p>
+        <p class="text-lg text-[#a5c4b1] mb-6">Hola, <span id="user-email" class="font-medium text-[#dde9e0]">...</span></p>
 
         <div>
-            <div class="border-b border-gray-700">
+            <div class="border-b border-[#2f6a4a]">
                 <nav class="-mb-px flex space-x-8" role="tablist">
-                    <button role="tab" aria-selected="true" aria-controls="panel-proximas" id="tab-proximas" class="tab-button active whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button role="tab" aria-selected="true" aria-controls="panel-proximas" id="tab-proximas" class="tab-button active whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-[#a5c4b1] hover:text-[#dde9e0] hover:border-[#8fb09e] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#ffa23a]">
                         Próximas Reservas
                     </button>
-                    <button role="tab" aria-selected="false" aria-controls="panel-historial" id="tab-historial" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button role="tab" aria-selected="false" aria-controls="panel-historial" id="tab-historial" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-[#a5c4b1] hover:text-[#dde9e0] hover:border-[#8fb09e] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#ffa23a]">
                         Historial de Reservas
                     </button>
-                    <button role="tab" aria-selected="false" aria-controls="panel-datos" id="tab-datos" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button role="tab" aria-selected="false" aria-controls="panel-datos" id="tab-datos" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-[#a5c4b1] hover:text-[#dde9e0] hover:border-[#8fb09e] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#ffa23a]">
                         Mis Datos
                     </button>
                 </nav>
@@ -99,8 +95,8 @@
             <div class="mt-8">
                 <div role="tabpanel" id="panel-proximas" aria-labelledby="tab-proximas">
                     <div id="loader-proximas" class="text-center p-8">
-                        <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-700 h-12 w-12 mx-auto"></div>
-                        <p class="mt-2 text-gray-400">Cargando próximas reservas...</p>
+                        <div class="loader ease-linear rounded-full border-4 border-t-4 border-[#2f6a4a] h-12 w-12 mx-auto"></div>
+                        <p class="mt-2 text-[#a5c4b1]">Cargando próximas reservas...</p>
                     </div>
                     <div id="lista-proximas" class="space-y-4">
                         </div>
@@ -108,44 +104,44 @@
 
                 <div role="tabpanel" id="panel-historial" aria-labelledby="tab-historial" class="hidden">
                     <div id="loader-historial" class="text-center p-8">
-                        <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-700 h-12 w-12 mx-auto"></div>
-                        <p class="mt-2 text-gray-400">Cargando historial...</p>
+                        <div class="loader ease-linear rounded-full border-4 border-t-4 border-[#2f6a4a] h-12 w-12 mx-auto"></div>
+                        <p class="mt-2 text-[#a5c4b1]">Cargando historial...</p>
                     </div>
                     <div id="lista-historial" class="space-y-4">
                         </div>
                 </div>
 
                 <div role="tabpanel" id="panel-datos" aria-labelledby="tab-datos" class="hidden">
-                    <div class="max-w-xl mx-auto bg-gray-900 p-6 rounded-lg shadow-xl border border-gray-800">
+                    <div class="max-w-3xl mx-auto bg-[#0f2a1d] p-6 rounded-lg shadow-xl border border-[#16402a]">
                         
                         <div id="loader-perfil" class="text-center p-8">
-                            <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-700 h-12 w-12 mx-auto"></div>
-                            <p class="mt-2 text-gray-400">Cargando tus datos...</p>
+                            <div class="loader ease-linear rounded-full border-4 border-t-4 border-[#2f6a4a] h-12 w-12 mx-auto"></div>
+                            <p class="mt-2 text-[#a5c4b1]">Cargando tus datos...</p>
                         </div>
                         
                         <form id="form-perfil" class="hidden">
                             <div class="space-y-5">
                                 <div>
-                                    <label for="perfil-email" class="block text-sm font-medium text-gray-300">Email (Usuario)</label>
+                                    <label for="perfil-email" class="block text-sm font-medium text-[#c8dccf]">Email (Usuario)</label>
                                     <input type="email" id="perfil-email" readonly class="dark-input mt-1 block w-full rounded-md shadow-sm sm:text-sm">
                                 </div>
                                 <div>
-                                    <label for="perfil-nombre" class="block text-sm font-medium text-gray-300">Nombre</label>
+                                    <label for="perfil-nombre" class="block text-sm font-medium text-[#c8dccf]">Nombre</label>
                                     <input type="text" id="perfil-nombre" required class="dark-input mt-1 block w-full rounded-md shadow-sm sm:text-sm">
                                 </div>
                                 <div>
-                                    <label for="perfil-apellido" class="block text-sm font-medium text-gray-300">Apellido</label>
+                                    <label for="perfil-apellido" class="block text-sm font-medium text-[#c8dccf]">Apellido</label>
                                     <input type="text" id="perfil-apellido" required class="dark-input mt-1 block w-full rounded-md shadow-sm sm:text-sm">
                                 </div>
                                 <div>
-                                    <label for="perfil-telefono" class="block text-sm font-medium text-gray-300">Teléfono</label>
+                                    <label for="perfil-telefono" class="block text-sm font-medium text-[#c8dccf]">Teléfono</label>
                                     <input type="tel" id="perfil-telefono" required class="dark-input mt-1 block w-full rounded-md shadow-sm sm:text-sm">
                                 </div>
                                 <div>
-                                    <label for="perfil-documento" class="block text-sm font-medium text-gray-300">Documento</label>
+                                    <label for="perfil-documento" class="block text-sm font-medium text-[#c8dccf]">Documento</label>
                                     <input type="text" id="perfil-documento" required class="dark-input mt-1 block w-full rounded-md shadow-sm sm:text-sm">
                                 </div>
-                                <button type="submit" id="btn-guardar-perfil" class="w-full rounded-md border border-transparent bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg hover:bg-emerald-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-gray-900">
+                                <button type="submit" id="btn-guardar-perfil" class="w-full rounded-md border border-transparent bg-[#ffa23a] px-4 py-3 text-sm font-semibold text-[#0f2a1d] shadow-lg hover:bg-[#ffb55c] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#ffa23a] focus:ring-offset-2 focus:ring-offset-[#0f2a1d]">
                                     Guardar Cambios
                                 </button>
                             </div>
@@ -156,48 +152,25 @@
         </div>
     </main>
 
-    <footer class="bg-gray-900 text-gray-400 border-t border-gray-800 py-12 mt-auto">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
-            
-            <div>
-                <h3 class="text-xl font-bold text-gray-100 mb-4">Complejo Deportivo</h3>
-                <p class="mb-4">Tu plataforma #1 para reservar canchas de fútbol. Calidad, comodidad y pasión por el deporte.</p>
-                <div class="flex space-x-4 mt-6">
-                    <a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors duration-200"><svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.776-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33V22C17.657 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
-                    <a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors duration-200"><svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.002 3.714.051 1.104.122 1.633.275 2.05.432.58.236.966.52 1.32.885.363.363.647.75.886 1.32.158.417.31.946.433 2.05.049.93.051 1.286.051 3.715s-.002 2.784-.051 3.714c-.122 1.104-.275 1.633-.432 2.05-.236.58-.52 0-.885 1.32-.363.363-.75.647-1.32.886-.417.158-.946.31-2.05.433-.93.049-1.286.051-3.715.051s-2.784-.002-3.714-.051c-1.104-.122-1.633-.275-2.05-.432-.58-.236-.966.52-1.32-.885-.363.363-.647-.75-.886-1.32-.158-.417-.31-.946.433 2.05-.049-.93-.051-1.286-.051-3.715s.002-2.784.051-3.714c.122-1.104.275-1.633.432 2.05.236-.58.52-.966.885-1.32.363.363.75-.647 1.32-.886.417-.158.946-.31 2.05-.433.93-.049 1.286.051 3.715-.051zM12 4.419c-2.86 0-3.25.01-4.38.06-1.07.124-1.61.277-1.95.408-.43.167-.704.37-1.002.668-.298.298-.5.572-.667 1.002-.13.34-.284.88-.408 1.95-.05.93-.06 1.32-.06 4.38s.01 3.25.06 4.38c.124 1.07.277 1.61.408 1.95.167.43.37.704.668 1.002.298.298.572.5.952.667.34.13 1.01.284 1.94.408 1.13.05 4.09.06 4.38.06s3.25-.01 4.38-.06c1.07-.124 1.61-.277 1.95-.408.43-.167.704-.37 1.002-.668.298-.298-.5-.572-.667 1.002.13-.34.284-.88.408-1.95.05-.93.06-1.32.06-4.38s-.01-3.25-.06-4.38c-.124-1.07-.277-1.61-.408-1.95-.167-.43-.37-.704-.668-1.002-.298-.298-.572-.5-.952-.667-.34-.13-1.01-.284-1.94-.408-.05-.93-.06-1.32-.06-4.38zm-1.82 7.78a3.61 3.61 0 100-7.22 3.61 3.61 0 000 7.22zM12 6.8c-2.09 0-3.8 1.71-3.8 3.8s1.71 3.8 3.8 3.8 3.8-1.71 3.8-3.8-1.71-3.8-3.8-3.8z" clip-rule="evenodd" /></svg></a>
-                </div>
-            </div>
-            <div>
-                <h3 class="text-lg font-semibold text-gray-100 mb-4">Navegación Rápida</h3>
-                <ul class="space-y-3">
-                    <li><a href="index.html" class="hover:text-emerald-500 transition-colors duration-200">Inicio</a></li>
-                    <li><a href="reservar.html" class="hover:text-emerald-500 transition-colors duration-200">Reservar Ahora</a></li>
-                    <li><a href="perfil.html" class="hover:text-emerald-500 transition-colors duration-200">Mi Perfil</a></li>
-                    <li><a href="#" class="hover:text-emerald-500 transition-colors duration-200">Preguntas Frecuentes</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="text-lg font-semibold text-gray-100 mb-4">Contáctanos</h3>
-                <p class="mb-2">Email: <a href="mailto:info@complejodeportivo.com" class="hover:text-emerald-500 transition-colors duration-200">info@complejodeportivo.com</a></p>
-                <p>Teléfono: <a href="tel:+541155551234" class="hover:text-emerald-500 transition-colors duration-200">+54 11 5555-1234</a></p>
-                <p class="mt-4">Dirección: Av. Siempre Viva 742, Buenos Aires, Argentina</p>
-            </div>
-            <div>
-                <h3 class="text-lg font-semibold text-gray-100 mb-4">Información Legal</h3>
-                <ul class="space-y-3">
-                    <li><a href="#" class="hover:text-emerald-500 transition-colors duration-200">Términos y Condiciones</a></li>
-                    <li><a href="#" class="hover:text-emerald-500 transition-colors duration-200">Política de Privacidad</a></li>
-                    <li><a href="#" class="hover:text-emerald-500 transition-colors duration-200">Mapa del Sitio</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
-            <p>&copy; 2025 Complejo Deportivo. Todos los derechos reservados.</p>
+    <footer class="bg-[#0f2a1d] text-[#a5c4b1] border-t border-[#16402a] mt-auto">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
+            <p class="flex items-center gap-2">
+                <svg class="h-5 w-5 text-[#ffa23a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.5"/></svg>
+                <span class="font-bold text-[#f2f7f0]">Complejo Deportivo</span>
+                <span class="text-[#6f9482]">&copy; 2025</span>
+            </p>
+            <nav aria-label="Pie de página" class="flex flex-wrap justify-center gap-x-5 gap-y-1">
+                <a href="index.html" class="hover:text-[#ffa23a] transition-colors duration-200">Inicio</a>
+                <a href="complejos.html" class="hover:text-[#ffa23a] transition-colors duration-200">Complejos</a>
+                <a href="reservar.html" class="hover:text-[#ffa23a] transition-colors duration-200">Reservar</a>
+                <a href="perfil.html" class="hover:text-[#ffa23a] transition-colors duration-200">Mi perfil</a>
+            </nav>
+            <a href="mailto:info@complejodeportivo.com" class="hover:text-[#ffa23a] transition-colors duration-200">info@complejodeportivo.com</a>
         </div>
     </footer>
 
     <div id="modal-confirmacion" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-titulo" class="modal hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70">
-        <div class="modal-content bg-gray-900 rounded-lg shadow-xl w-full max-w-md p-6 border border-gray-700">
+        <div class="modal-content bg-[#0f2a1d] rounded-lg shadow-xl w-full max-w-md p-6 border border-[#2f6a4a]">
             <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-yellow-900">
                 <svg class="h-6 w-6 text-yellow-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -206,14 +179,14 @@
             <div class="mt-3 text-center sm:mt-5">
                 <h3 class="text-lg font-medium leading-6 text-white" id="modal-confirm-titulo">Confirmar Acción</h3>
                 <div class="mt-2">
-                    <p class="text-sm text-gray-400" id="modal-confirm-mensaje">¿Estás seguro?</p>
+                    <p class="text-sm text-[#a5c4b1]" id="modal-confirm-mensaje">¿Estás seguro?</p>
                 </div>
             </div>
             <div class="mt-5 sm:mt-6 sm:grid sm:grid-flow-row-dense sm:grid-cols-2 sm:gap-3">
                 <button type="button" id="btn-confirmar" class="inline-flex w-full justify-center rounded-md border border-transparent bg-red-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-red-700 sm:col-start-2 sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
                     Confirmar
                 </button>
-                <button type="button" id="btn-cancelar" class="mt-3 inline-flex w-full justify-center rounded-md border border-gray-600 bg-gray-800 px-4 py-2 text-base font-medium text-gray-200 shadow-sm hover:bg-gray-700 sm:col-start-1 sm:mt-0 sm:text-sm focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                <button type="button" id="btn-cancelar" class="mt-3 inline-flex w-full justify-center rounded-md border border-[#3d7a58] bg-[#16402a] px-4 py-2 text-base font-medium text-[#dde9e0] shadow-sm hover:bg-[#2f6a4a] sm:col-start-1 sm:mt-0 sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8fb09e] focus:ring-offset-2">
                     Cerrar
                 </button>
             </div>
@@ -221,15 +194,15 @@
     </div>
 
     <div id="modal-alerta" role="dialog" aria-modal="true" aria-labelledby="modal-alerta-titulo" class="modal hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70">
-        <div class="modal-content bg-gray-900 rounded-lg shadow-xl w-full max-w-md p-6 border border-gray-700">
+        <div class="modal-content bg-[#0f2a1d] rounded-lg shadow-xl w-full max-w-md p-6 border border-[#2f6a4a]">
             <div class="text-center">
                 <h3 class="text-lg font-medium leading-6 text-white" id="modal-alerta-titulo">Éxito</h3>
                 <div class="mt-2">
-                    <p class="text-sm text-gray-400" id="modal-alerta-mensaje">Operación completada.</p>
+                    <p class="text-sm text-[#a5c4b1]" id="modal-alerta-mensaje">Operación completada.</p>
                 </div>
             </div>
             <div class="mt-5 sm:mt-6">
-                <button type="button" id="btn-alerta-ok" class="inline-flex w-full justify-center rounded-md border border-transparent bg-emerald-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-emerald-700 sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2">
+                <button type="button" id="btn-alerta-ok" class="inline-flex w-full justify-center rounded-md border border-transparent bg-[#ffa23a] px-4 py-2 text-base font-medium text-[#0f2a1d] shadow-sm hover:bg-[#ffb55c] sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#ffa23a] focus:ring-offset-2">
                     Entendido
                 </button>
             </div>
@@ -345,7 +318,7 @@
             contenedor.innerHTML = '';
 
             if (reservas.length === 0) {
-                contenedor.innerHTML = `<div class="bg-gray-900 border border-gray-800 p-6 rounded-lg shadow-lg text-center text-gray-400">
+                contenedor.innerHTML = `<div class="bg-[#0f2a1d] border border-[#16402a] p-6 rounded-lg shadow-lg text-center text-[#a5c4b1]">
                     <p>No tienes reservas en esta categoría.</p>
                 </div>`;
                 return;
@@ -361,13 +334,13 @@
                 const estadoColor = getEstadoColor(reserva.estado);
 
                 const cardHTML = `
-                <div class="bg-gray-900 rounded-lg shadow-lg overflow-hidden border border-gray-800">
+                <div class="bg-[#0f2a1d] rounded-lg shadow-lg overflow-hidden border border-[#16402a]">
                     <div class="p-5">
                         <div class="flex flex-col sm:flex-row justify-between">
                             <div>
                                 <h3 class="text-xl font-semibold text-white">${escapeHtml(canchaNombre)}</h3>
-                                <p class="text-md text-gray-400 capitalize">${fecha}</p>
-                                <p class="text-md text-gray-400">${horaInicio} a ${horaFin} hs</p>
+                                <p class="text-md text-[#a5c4b1] capitalize">${fecha}</p>
+                                <p class="text-md text-[#a5c4b1]">${horaInicio} a ${horaFin} hs</p>
                             </div>
                             <div class="mt-4 sm:mt-0 sm:text-right">
                                 <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium ${estadoColor}">
@@ -377,8 +350,8 @@
                             </div>
                         </div>
                         ${esCancelable ? `
-                        <div class="mt-4 pt-4 border-t border-gray-700 text-right">
-                            <button class="btn-cancelar inline-flex items-center px-4 py-2 border border-red-700 rounded-md shadow-sm text-sm font-medium text-red-400 bg-gray-900 hover:bg-red-900/50 hover:text-red-300 transition-colors duration-200"
+                        <div class="mt-4 pt-4 border-t border-[#2f6a4a] text-right">
+                            <button class="btn-cancelar inline-flex items-center px-4 py-2 border border-red-700 rounded-md shadow-sm text-sm font-medium text-red-400 bg-[#0f2a1d] hover:bg-red-900/50 hover:text-red-300 transition-colors duration-200"
                                     data-reserva-id="${reserva.reservaId}">
                                 <svg class="h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -396,13 +369,13 @@
         function getEstadoColor(estado) {
             switch (estado.toLowerCase()) {
                 case 'confirmada':
-                    return 'bg-emerald-900 text-emerald-200';
+                    return 'bg-[#5c3a10] text-[#ffa23a]';
                 case 'cancelada':
                     return 'bg-red-900 text-red-200';
                 case 'pendiente':
                     return 'bg-yellow-900 text-yellow-200';
                 default:
-                    return 'bg-gray-700 text-gray-200';
+                    return 'bg-[#2f6a4a] text-[#dde9e0]';
             }
         }
 

@@ -100,6 +100,34 @@ namespace ComplejoDeportivo.Tests.Application.DTOs
             dto.EstaEnCurso.Should().BeFalse();
         }
 
+        [Fact]
+        public void EstaEnCurso_WhenTodayButNotStartedYet_ReturnsFalse()
+        {
+            var ahora = DateTime.Now.TimeOfDay;
+            var dto = new ReservaRecienteDto
+            {
+                Fecha = DateTime.Today,
+                HoraInicio = ahora.Add(TimeSpan.FromMinutes(10)),
+                HoraFin = ahora.Add(TimeSpan.FromMinutes(70)),
+                Estado = "confirmada"
+            };
+            dto.EstaEnCurso.Should().BeFalse();
+        }
+
+        [Fact]
+        public void EstaEnCurso_WhenTodayButAlreadyFinished_ReturnsFalse()
+        {
+            var ahora = DateTime.Now.TimeOfDay;
+            var dto = new ReservaRecienteDto
+            {
+                Fecha = DateTime.Today,
+                HoraInicio = ahora.Subtract(TimeSpan.FromMinutes(70)),
+                HoraFin = ahora.Subtract(TimeSpan.FromMinutes(10)),
+                Estado = "confirmada"
+            };
+            dto.EstaEnCurso.Should().BeFalse();
+        }
+
         private static List<ReservaRecienteDto> BuildSample() => new()
         {
             new() { ReservaId = 1, Estado = "confirmada", Fecha = DateTime.Today, HoraInicio = new TimeSpan(10, 0, 0) },

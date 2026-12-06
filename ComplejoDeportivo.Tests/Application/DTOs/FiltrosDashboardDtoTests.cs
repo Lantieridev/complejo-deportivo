@@ -75,6 +75,34 @@ namespace ComplejoDeportivo.Tests.Application.DTOs
             inicio.Should().BeOnOrBefore(fin);
         }
 
+        [Theory]
+        [InlineData("2026-12-06", "2026-11-30", "2026-12-06")] // Sunday
+        [InlineData("2026-12-07", "2026-12-07", "2026-12-07")] // Monday
+        [InlineData("2026-12-09", "2026-12-07", "2026-12-09")] // Wednesday
+        public void ObtenerRangoFechas_EstaSemana_StartsOnMondayEvenOnSunday(string hoy, string inicioEsperado, string finEsperado)
+        {
+            var dto = new FiltrosDashboardDto { ComplejoId = 1, PeriodoPredefinido = "esta_semana" };
+
+            var (inicio, fin) = dto.ObtenerRangoFechas(DateTime.Parse(hoy));
+
+            inicio.Should().Be(DateTime.Parse(inicioEsperado));
+            fin.Should().Be(DateTime.Parse(finEsperado));
+        }
+
+        [Theory]
+        [InlineData("2026-12-06", "2026-11-23", "2026-11-29")] // Sunday
+        [InlineData("2026-12-07", "2026-11-30", "2026-12-06")] // Monday
+        [InlineData("2026-12-09", "2026-11-30", "2026-12-06")] // Wednesday
+        public void ObtenerRangoFechas_SemanaPasada_IsTheFullMondayToSundayBefore(string hoy, string inicioEsperado, string finEsperado)
+        {
+            var dto = new FiltrosDashboardDto { ComplejoId = 1, PeriodoPredefinido = "semana_pasada" };
+
+            var (inicio, fin) = dto.ObtenerRangoFechas(DateTime.Parse(hoy));
+
+            inicio.Should().Be(DateTime.Parse(inicioEsperado));
+            fin.Should().Be(DateTime.Parse(finEsperado));
+        }
+
         [Fact]
         public void TieneFiltrosActivos_NoFiltros_ReturnsFalse()
         {

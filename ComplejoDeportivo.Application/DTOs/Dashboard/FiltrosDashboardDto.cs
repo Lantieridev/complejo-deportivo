@@ -75,20 +75,21 @@ namespace ComplejoDeportivo.Application.DTOs.Dashboard
         }
 
         // M�TODOS HELPER ESPEC�FICOS PARA COMPLEJO
-        public (DateTime inicio, DateTime fin) ObtenerRangoFechas()
+        public (DateTime inicio, DateTime fin) ObtenerRangoFechas() => ObtenerRangoFechas(DateTime.Today);
+
+        public (DateTime inicio, DateTime fin) ObtenerRangoFechas(DateTime hoy)
         {
             // Si ya tiene fechas espec�ficas, usarlas
             if (Desde.HasValue && Hasta.HasValue)
                 return (Desde.Value.Date, Hasta.Value.Date);
 
             // Si no, calcular seg�n per�odo predefinido
-            var hoy = DateTime.Today;
             return PeriodoPredefinido?.ToLower() switch
             {
                 "hoy" => (hoy, hoy),
                 "ayer" => (hoy.AddDays(-1), hoy.AddDays(-1)),
-                "esta_semana" => (hoy.AddDays(-(int)hoy.DayOfWeek + 1), hoy),
-                "semana_pasada" => (hoy.AddDays(-(int)hoy.DayOfWeek - 6), hoy.AddDays(-(int)hoy.DayOfWeek)),
+                "esta_semana" => (hoy.AddDays(-DiasDesdeElLunes(hoy)), hoy),
+                "semana_pasada" => (hoy.AddDays(-DiasDesdeElLunes(hoy) - 7), hoy.AddDays(-DiasDesdeElLunes(hoy) - 1)),
                 "este_mes" => (new DateTime(hoy.Year, hoy.Month, 1), hoy),
                 "mes_pasado" => (new DateTime(hoy.Year, hoy.Month, 1).AddMonths(-1),
                                new DateTime(hoy.Year, hoy.Month, 1).AddDays(-1)),
@@ -100,6 +101,9 @@ namespace ComplejoDeportivo.Application.DTOs.Dashboard
                 _ => (hoy.AddDays(-30), hoy) // Por defecto: �ltimos 30 d�as
             };
         }
+
+        // Weeks run Monday to Sunday; DayOfWeek counts Sunday as 0, so shift it to make Monday 0.
+        private static int DiasDesdeElLunes(DateTime fecha) => ((int)fecha.DayOfWeek + 6) % 7;
 
         public bool TieneFiltrosActivos()
         {

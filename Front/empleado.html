@@ -9,40 +9,40 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;700;800&display.swap');
+        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600;700&display=swap');
         
         body {
             font-family: 'Inter', sans-serif;
         }
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Barlow Condensed', sans-serif;
         }
 
         /* --- ESTILOS DARK MODE --- */
         html.dark body {
-            background-color: #111827; /* bg-gray-900 */
-            color: #d1d5db; /* text-gray-300 */
+            background-color: #111827; /* bg-[#0f2a1d] */
+            color: #d1d5db; /* text-[#c8dccf] */
         }
         html.dark .card {
-            background-color: #1f2937; /* bg-gray-800 */
-            border-color: #374151; /* border-gray-700 */
+            background-color: #1f2937; /* bg-[#16402a] */
+            border-color: #374151; /* border-[#2f6a4a] */
         }
         html.dark .text-main {
-            color: #f9fafb; /* text-gray-50 */
+            color: #f9fafb; /* text-[#f7faf6] */
         }
         html.dark .text-secondary {
-            color: #9ca3af; /* text-gray-400 */
+            color: #9ca3af; /* text-[#a5c4b1] */
         }
         html.dark .border-main {
-            border-color: #374151; /* border-gray-700 */
+            border-color: #374151; /* border-[#2f6a4a] */
         }
         html.dark .bg-header-table {
-            background-color: #374151; /* bg-gray-700 */
+            background-color: #374151; /* bg-[#2f6a4a] */
         }
         html.dark .dark-input {
-            background-color: #111827; /* bg-gray-900 */
-            border-color: #374151; /* border-gray-700 */
-            color: #f9fafb; /* text-gray-50 */
+            background-color: #111827; /* bg-[#0f2a1d] */
+            border-color: #374151; /* border-[#2f6a4a] */
+            color: #f9fafb; /* text-[#f7faf6] */
             --tw-ring-color: #3B82F6; /* ring-blue-500 */
         }
         html.dark .dark-input:focus {
@@ -84,7 +84,7 @@
         .modal-content { transition: transform 0.25s ease; }
     </style>
 </head>
-<body class="h-full bg-gray-100 text-gray-900 flex flex-col min-h-screen transition-colors duration-300">
+<body class="h-full bg-[#f2f7f0] text-[#0f2a1d] flex flex-col min-h-screen transition-colors duration-300">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
     <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
@@ -94,26 +94,26 @@
     <main id="main-content" class="container mx-auto p-4 md:p-8 flex-grow">
         
         <header class="mb-6 flex flex-col md:flex-row justify-between md:items-center">
-            <h1 class="text-3xl font-bold text-gray-800 text-main dark:text-main">Panel de Empleado</h1>
-            <div class="mt-2 md:mt-0 text-sm text-gray-600 text-secondary dark:text-secondary">
+            <h1 class="text-3xl font-bold text-[#16402a] text-main dark:text-main">Panel de Empleado</h1>
+            <div class="mt-2 md:mt-0 text-sm text-[#3d7a58] text-secondary dark:text-secondary">
                 Bienvenido, <span id="nombre-usuario" class="font-medium">Cargando...</span> (<span id="rol-usuario">...</span>)
                 <button id="btn-logout-empleado" class="ml-4 text-blue-600 hover:text-blue-800 dark:text-blue-500 dark:hover:text-blue-400 font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-sm">[Cerrar Sesión]</button>
             </div>
         </header>
 
         <div>
-            <div class="border-b border-gray-300 border-main dark:border-main">
+            <div class="border-b border-[#c8dccf] border-main dark:border-main">
                 <nav class="-mb-px flex space-x-6" role="tablist">
-                    <button role="tab" aria-selected="true" aria-controls="panel-dashboard" id="tab-dashboard" class="tab-button active whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button role="tab" aria-selected="true" aria-controls="panel-dashboard" id="tab-dashboard" class="tab-button active whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-[#8fb09e] hover:text-[#2f6a4a] dark:text-[#a5c4b1] dark:hover:text-[#dde9e0] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         Dashboard
                     </button>
-                    <button role="tab" aria-selected="false" aria-controls="panel-gestion" id="tab-gestion" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button role="tab" aria-selected="false" aria-controls="panel-gestion" id="tab-gestion" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-[#8fb09e] hover:text-[#2f6a4a] dark:text-[#a5c4b1] dark:hover:text-[#dde9e0] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         Gestión
                     </button>
-                    <button role="tab" aria-selected="false" aria-controls="panel-equipo" id="tab-equipo" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button role="tab" aria-selected="false" aria-controls="panel-equipo" id="tab-equipo" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-[#8fb09e] hover:text-[#2f6a4a] dark:text-[#a5c4b1] dark:hover:text-[#dde9e0] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         Equipo
                     </button>
-                    <button role="tab" aria-selected="false" aria-controls="panel-sucursales" id="tab-sucursales" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button role="tab" aria-selected="false" aria-controls="panel-sucursales" id="tab-sucursales" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-[#8fb09e] hover:text-[#2f6a4a] dark:text-[#a5c4b1] dark:hover:text-[#dde9e0] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         Sucursales
                     </button>
                     <button role="tab" aria-selected="false" aria-controls="panel-kiosko" id="tab-kiosko" class="tab-button" title="Próximamente" disabled>
@@ -127,13 +127,13 @@
                 <div role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
                     <div class="mb-6 card bg-white p-4 rounded-lg shadow-sm flex flex-col md:flex-row gap-4 items-center border dark:border-main">
                         <div class="flex-1">
-                            <label for="filtro-complejo" class="block text-sm font-medium text-gray-700 text-secondary dark:text-secondary">Complejo</label>
-                            <select id="filtro-complejo" name="complejo" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm dark-input">
+                            <label for="filtro-complejo" class="block text-sm font-medium text-[#2f6a4a] text-secondary dark:text-secondary">Complejo</label>
+                            <select id="filtro-complejo" name="complejo" class="mt-1 block w-full rounded-md border-[#c8dccf] shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm dark-input">
                                 </select>
                         </div>
                         <div class="flex-1">
-                            <label for="filtro-rango-fechas" class="block text-sm font-medium text-gray-700 text-secondary dark:text-secondary">Rango de Fechas</label>
-                            <select id="filtro-rango-fechas" name="rango-fechas" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm dark-input">
+                            <label for="filtro-rango-fechas" class="block text-sm font-medium text-[#2f6a4a] text-secondary dark:text-secondary">Rango de Fechas</label>
+                            <select id="filtro-rango-fechas" name="rango-fechas" class="mt-1 block w-full rounded-md border-[#c8dccf] shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm dark-input">
                                 <option value="hoy">Hoy</option>
                                 <option value="ayer">Ayer</option>
                                 <option value="ultimos_7_dias" selected>Últimos 7 días</option>
@@ -142,12 +142,12 @@
                                 <option value="mes_pasado">Mes Pasado</option>
                             </select>
                         </div>
-                        <button type="button" id="btn-aplicar-filtros" class="mt-1 md:mt-6 w-full md:w-auto rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                        <button type="button" id="btn-aplicar-filtros" class="mt-1 md:mt-6 w-full md:w-auto rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-[#16402a]">
                             Aplicar
                         </button>
                         
-                        <div class="border-l border-gray-200 border-main dark:border-main pl-4 ml-2 mt-2 md:mt-0">
-                             <button type="button" id="btn-dark-mode" aria-pressed="false" aria-label="Alternar modo oscuro" class="mt-1 md:mt-6 p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400" title="Cambiar tema">
+                        <div class="border-l border-[#dde9e0] border-main dark:border-main pl-4 ml-2 mt-2 md:mt-0">
+                             <button type="button" id="btn-dark-mode" aria-pressed="false" aria-label="Alternar modo oscuro" class="mt-1 md:mt-6 p-2 rounded-full text-[#8fb09e] dark:text-[#a5c4b1] hover:bg-[#dde9e0] dark:hover:bg-[#2f6a4a] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400" title="Cambiar tema">
                                 <svg id="icon-moon" aria-hidden="true" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>
                                 <svg id="icon-sun" aria-hidden="true" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-6.364-.386 1.591-1.591M3 12H.75m.386-6.364 1.591 1.591M12 6.75A5.25 5.25 0 0 1 17.25 12 5.25 5.25 0 0 1 12 17.25 5.25 5.25 0 0 1 6.75 12 5.25 5.25 0 0 1 12 6.75Z" /></svg>
                             </button>
@@ -155,8 +155,8 @@
                     </div>
 
                     <div id="dashboard-loader" class="hidden text-center p-8">
-                        <div class="loader ease-linear rounded-full border-8 border-t-8 border-gray-200 h-24 w-24 mx-auto"></div>
-                        <p class="mt-4 text-gray-600 dark:text-gray-400">Cargando datos del dashboard...</p>
+                        <div class="loader ease-linear rounded-full border-8 border-t-8 border-[#dde9e0] h-24 w-24 mx-auto"></div>
+                        <p class="mt-4 text-[#3d7a58] dark:text-[#a5c4b1]">Cargando datos del dashboard...</p>
                     </div>
                     <div id="dashboard-error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg" role="alert">
                         <strong class="font-bold">Error:</strong>
@@ -165,18 +165,18 @@
 
                     <div id="dashboard-content" class="hidden">
                         
-                        <h2 class="text-lg font-semibold text-gray-700 text-main dark:text-main mb-3">Resumen de Hoy</h2>
+                        <h2 class="text-lg font-semibold text-[#2f6a4a] text-main dark:text-main mb-3">Resumen de Hoy</h2>
                         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 mb-6">
                             <div class="card bg-white overflow-hidden shadow rounded-lg border dark:border-main">
                                 <div class="p-5">
                                     <div class="flex items-center">
                                         <div class="flex-shrink-0">
-                                            <svg class="h-6 w-6 text-gray-400 text-secondary dark:text-secondary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0c-1.657 0-3-.895-3-2s1.343-2 3-2 3-.895 3-2-1.343-2-3-2m0 8c-1.11 0-2.08-.402-2.599-1M12 16v1m0-1v-8" /></svg>
+                                            <svg class="h-6 w-6 text-[#a5c4b1] text-secondary dark:text-secondary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0c-1.657 0-3-.895-3-2s1.343-2 3-2 3-.895 3-2-1.343-2-3-2m0 8c-1.11 0-2.08-.402-2.599-1M12 16v1m0-1v-8" /></svg>
                                         </div>
                                         <div class="ml-5 w-0 flex-1">
                                             <dl>
-                                                <dt class="text-sm font-medium text-gray-500 text-secondary dark:text-secondary truncate">Ingresos Hoy</dt>
-                                                <dd class="text-3xl font-semibold text-gray-900 text-main dark:text-main" id="kpi-ingresos-hoy">$0</dd>
+                                                <dt class="text-sm font-medium text-[#8fb09e] text-secondary dark:text-secondary truncate">Ingresos Hoy</dt>
+                                                <dd class="text-3xl font-semibold text-[#0f2a1d] text-main dark:text-main" id="kpi-ingresos-hoy">$0</dd>
                                             </dl>
                                         </div>
                                     </div>
@@ -186,18 +186,18 @@
                                 <div class="p-5">
                                     <div class="flex items-center">
                                         <div class="flex-shrink-0">
-                                            <svg class="h-6 w-6 text-gray-400 text-secondary dark:text-secondary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                            <svg class="h-6 w-6 text-[#a5c4b1] text-secondary dark:text-secondary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                                         </div>
                                         <div class="ml-5 w-0 flex-1">
                                             <dl>
-                                                <dt class="text-sm font-medium text-gray-500 text-secondary dark:text-secondary truncate">Reservas Hoy</dt>
-                                                <dd class="text-3xl font-semibold text-gray-900 text-main dark:text-main" id="kpi-reservas-hoy">0</dd>
+                                                <dt class="text-sm font-medium text-[#8fb09e] text-secondary dark:text-secondary truncate">Reservas Hoy</dt>
+                                                <dd class="text-3xl font-semibold text-[#0f2a1d] text-main dark:text-main" id="kpi-reservas-hoy">0</dd>
                                             </dl>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="card bg-white border border-gray-200 dark:bg-gray-800 dark:border-gray-700 overflow-hidden shadow rounded-lg">
+                            <div class="card bg-white border border-[#dde9e0] dark:bg-[#16402a] dark:border-[#2f6a4a] overflow-hidden shadow rounded-lg">
                                 <div class="p-5">
                                     <div class="flex items-center">
                                         <div class="flex-shrink-0">
@@ -214,35 +214,35 @@
                             </div>
                             </div>
 
-                        <h2 class="text-lg font-semibold text-gray-700 text-main dark:text-main mt-8 mb-3">Rendimiento del Período</h2>
+                        <h2 class="text-lg font-semibold text-[#2f6a4a] text-main dark:text-main mt-8 mb-3">Rendimiento del Período</h2>
                         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
                             <div class="lg:col-span-2 card bg-white p-6 rounded-lg shadow border dark:border-main">
-                                <h3 class="text-base font-semibold text-gray-900 text-main dark:text-main mb-4">Ingresos por Período</h3>
+                                <h3 class="text-base font-semibold text-[#0f2a1d] text-main dark:text-main mb-4">Ingresos por Período</h3>
                                 <div class="w-full h-64">
                                     <canvas id="grafico-ingresos"></canvas>
                                 </div>
                             </div>
                             <div class="lg:col-span-1 card bg-white p-6 rounded-lg shadow border dark:border-main">
-                                <h3 class="text-base font-semibold text-gray-900 text-main dark:text-main mb-4">Estados de Reservas</h3>
+                                <h3 class="text-base font-semibold text-[#0f2a1d] text-main dark:text-main mb-4">Estados de Reservas</h3>
                                 <div class="w-full h-64 flex items-center justify-center">
                                     <canvas id="grafico-estados"></canvas>
                                 </div>
                             </div>
                         </div>
 
-                        <h2 class="text-lg font-semibold text-gray-700 text-main dark:text-main mt-8 mb-3">Actividad Reciente</h2>
+                        <h2 class="text-lg font-semibold text-[#2f6a4a] text-main dark:text-main mt-8 mb-3">Actividad Reciente</h2>
                         <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
                             <div class="card bg-white p-6 rounded-lg shadow border dark:border-main">
-                                <h3 class="text-base font-semibold text-gray-900 text-main dark:text-main mb-4">Últimas Reservas</h3>
-                                <ul class="divide-y divide-gray-200 border-main dark:border-main" id="lista-reservas-recientes">
-                                    <li class="py-3 text-center text-gray-500 text-secondary dark:text-secondary">Cargando...</li>
+                                <h3 class="text-base font-semibold text-[#0f2a1d] text-main dark:text-main mb-4">Últimas Reservas</h3>
+                                <ul class="divide-y divide-[#dde9e0] border-main dark:border-main" id="lista-reservas-recientes">
+                                    <li class="py-3 text-center text-[#8fb09e] text-secondary dark:text-secondary">Cargando...</li>
                                 </ul>
                             </div>
                             
                             <div class="card bg-white p-6 rounded-lg shadow border dark:border-main">
-                                <h3 class="text-base font-semibold text-gray-900 text-main dark:text-main mb-4">Canchas Populares (Top 5)</h3>
-                                <ul class="divide-y divide-gray-200 border-main dark:border-main" id="lista-canchas-populares">
-                                    <li class="py-3 text-center text-gray-500 text-secondary dark:text-secondary">Cargando...</li>
+                                <h3 class="text-base font-semibold text-[#0f2a1d] text-main dark:text-main mb-4">Canchas Populares (Top 5)</h3>
+                                <ul class="divide-y divide-[#dde9e0] border-main dark:border-main" id="lista-canchas-populares">
+                                    <li class="py-3 text-center text-[#8fb09e] text-secondary dark:text-secondary">Cargando...</li>
                                 </ul>
                             </div>
                         </div>
@@ -252,77 +252,77 @@
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         
                         <div>
-                            <h2 class="text-lg font-semibold text-gray-700 text-main dark:text-main mb-4">Gestión de Canchas</h2>
+                            <h2 class="text-lg font-semibold text-[#2f6a4a] text-main dark:text-main mb-4">Gestión de Canchas</h2>
                             
                             <form id="form-gestion-cancha" class="card bg-white p-6 rounded-lg shadow mb-6 border dark:border-main">
-                                <h3 class="text-base font-semibold text-gray-900 text-main dark:text-main mb-4">Crear Nueva Cancha</h3>
+                                <h3 class="text-base font-semibold text-[#0f2a1d] text-main dark:text-main mb-4">Crear Nueva Cancha</h3>
                                 <div id="form-cancha-mensaje" class="hidden mb-4 p-3 rounded-md"></div>
 
                                 <div class="space-y-4">
                                     <div>
-                                        <label for="cancha-nombre" class="block text-sm font-medium text-gray-700 text-secondary dark:text-secondary">Nombre Cancha</label>
-                                        <input type="text" id="cancha-nombre" required placeholder="Ej: Cancha Fútbol 5 (A)" class="dark-input mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 sm:text-sm">
+                                        <label for="cancha-nombre" class="block text-sm font-medium text-[#2f6a4a] text-secondary dark:text-secondary">Nombre Cancha</label>
+                                        <input type="text" id="cancha-nombre" required placeholder="Ej: Cancha Fútbol 5 (A)" class="dark-input mt-1 block w-full rounded-md border-[#c8dccf] shadow-sm focus:border-blue-500 sm:text-sm">
                                     </div>
                                     <div>
-                                        <label for="cancha-tipo" class="block text-sm font-medium text-gray-700 text-secondary dark:text-secondary">Tipo de Cancha</label>
-                                        <select id="cancha-tipo" required class="dark-input mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 sm:text-sm">
+                                        <label for="cancha-tipo" class="block text-sm font-medium text-[#2f6a4a] text-secondary dark:text-secondary">Tipo de Cancha</label>
+                                        <select id="cancha-tipo" required class="dark-input mt-1 block w-full rounded-md border-[#c8dccf] shadow-sm focus:border-blue-500 sm:text-sm">
                                             <option value="">Cargando tipos...</option>
                                         </select>
                                     </div>
                                     <div>
-                                        <label for="cancha-superficie" class="block text-sm font-medium text-gray-700 text-secondary dark:text-secondary">Tipo de Superficie</label>
-                                        <select id="cancha-superficie" required class="dark-input mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 sm:text-sm">
+                                        <label for="cancha-superficie" class="block text-sm font-medium text-[#2f6a4a] text-secondary dark:text-secondary">Tipo de Superficie</label>
+                                        <select id="cancha-superficie" required class="dark-input mt-1 block w-full rounded-md border-[#c8dccf] shadow-sm focus:border-blue-500 sm:text-sm">
                                             <option value="1">Césped Sintético</option>
                                             <option value="2">Cemento</option>
                                         </select>
                                     </div>
-                                    <button type="submit" class="w-full rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                                    <button type="submit" class="w-full rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-[#16402a]">
                                         Guardar Cancha
                                     </button>
                                 </div>
                             </form>
 
                             <div class="card bg-white shadow rounded-lg overflow-hidden border dark:border-main">
-                                <table class="min-w-full divide-y divide-gray-200 border-main dark:border-main">
-                                    <thead class="bg-gray-50 bg-header-table dark:bg-header-table">
+                                <table class="min-w-full divide-y divide-[#dde9e0] border-main dark:border-main">
+                                    <thead class="bg-[#f7faf6] bg-header-table dark:bg-header-table">
                                         <tr>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase">Nombre</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase">Estado</th>
-                                            <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase">Acciones</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase">Nombre</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase">Estado</th>
+                                            <th class="px-6 py-3 text-center text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase">Acciones</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="lista-gestion-canchas" class="divide-y divide-gray-200 border-main dark:border-main">
+                                    <tbody id="lista-gestion-canchas" class="divide-y divide-[#dde9e0] border-main dark:border-main">
                                         </tbody>
                                 </table>
                             </div>
                         </div>
 
                         <div>
-                            <h2 class="text-lg font-semibold text-gray-700 text-main dark:text-main mb-4">Gestión de Tipos de Cancha</h2>
+                            <h2 class="text-lg font-semibold text-[#2f6a4a] text-main dark:text-main mb-4">Gestión de Tipos de Cancha</h2>
                             
                             <form id="form-gestion-tipo-cancha" class="card bg-white p-6 rounded-lg shadow mb-6 border dark:border-main">
-                                <h3 class="text-base font-semibold text-gray-900 text-main dark:text-main mb-4">Crear Nuevo Tipo</h3>
+                                <h3 class="text-base font-semibold text-[#0f2a1d] text-main dark:text-main mb-4">Crear Nuevo Tipo</h3>
                                 <div id="form-tipo-cancha-mensaje" class="hidden mb-4 p-3 rounded-md"></div>
                                 <div class="space-y-4">
                                     <div>
-                                        <label for="tipo-nombre" class="block text-sm font-medium text-gray-700 text-secondary dark:text-secondary">Nombre del Tipo</label>
-                                        <input type="text" id="tipo-nombre" placeholder="Ej: Tenis (Polvo de ladrillo)" class="dark-input mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 sm:text-sm">
+                                        <label for="tipo-nombre" class="block text-sm font-medium text-[#2f6a4a] text-secondary dark:text-secondary">Nombre del Tipo</label>
+                                        <input type="text" id="tipo-nombre" placeholder="Ej: Tenis (Polvo de ladrillo)" class="dark-input mt-1 block w-full rounded-md border-[#c8dccf] shadow-sm focus:border-blue-500 sm:text-sm">
                                     </div>
-                                    <button type="submit" class="w-full rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                                    <button type="submit" class="w-full rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-[#16402a]">
                                         Guardar Tipo
                                     </button>
                                 </div>
                             </form>
 
                             <div class="card bg-white shadow rounded-lg overflow-hidden border dark:border-main">
-                                <table class="min-w-full divide-y divide-gray-200 border-main dark:border-main">
-                                    <thead class="bg-gray-50 bg-header-table dark:bg-header-table">
+                                <table class="min-w-full divide-y divide-[#dde9e0] border-main dark:border-main">
+                                    <thead class="bg-[#f7faf6] bg-header-table dark:bg-header-table">
                                         <tr>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase">ID</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase">Nombre Tipo</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase">ID</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase">Nombre Tipo</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="lista-gestion-tipos-cancha" class="divide-y divide-gray-200 border-main dark:border-main">
+                                    <tbody id="lista-gestion-tipos-cancha" class="divide-y divide-[#dde9e0] border-main dark:border-main">
                                         </tbody>
                                 </table>
                             </div>
@@ -333,23 +333,23 @@
 
                 <div role="tabpanel" id="panel-equipo" aria-labelledby="tab-equipo" class="hidden">
                     <div class="flex justify-between items-center mb-4">
-                        <h2 class="text-lg font-semibold text-gray-700 text-main dark:text-main">Directorio de Equipo</h2>
+                        <h2 class="text-lg font-semibold text-[#2f6a4a] text-main dark:text-main">Directorio de Equipo</h2>
                         <div class="w-full max-w-xs">
                             <label for="search-equipo" class="sr-only">Buscar empleado</label>
-                            <input type="search" id="search-equipo" placeholder="Buscar por nombre, apellido, rol..." class="dark-input block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 sm:text-sm">
+                            <input type="search" id="search-equipo" placeholder="Buscar por nombre, apellido, rol..." class="dark-input block w-full rounded-md border-[#c8dccf] shadow-sm focus:border-blue-500 sm:text-sm">
                         </div>
                     </div>
                     <div class="card bg-white shadow rounded-lg overflow-x-auto border dark:border-main">
-                        <table class="min-w-full divide-y divide-gray-200 border-main dark:border-main">
-                            <thead class="bg-gray-50 bg-header-table dark:bg-header-table">
+                        <table class="min-w-full divide-y divide-[#dde9e0] border-main dark:border-main">
+                            <thead class="bg-[#f7faf6] bg-header-table dark:bg-header-table">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase tracking-wider">Nombre</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase tracking-wider">Rol</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase tracking-wider">Email</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase tracking-wider">Teléfono</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase tracking-wider">Nombre</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase tracking-wider">Rol</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase tracking-wider">Email</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase tracking-wider">Teléfono</th>
                                 </tr>
                             </thead>
-                            <tbody id="lista-equipo" class="divide-y divide-gray-200 border-main dark:border-main">
+                            <tbody id="lista-equipo" class="divide-y divide-[#dde9e0] border-main dark:border-main">
                                 </tbody>
                         </table>
                     </div>
@@ -357,22 +357,22 @@
 
                 <div role="tabpanel" id="panel-sucursales" aria-labelledby="tab-sucursales" class="hidden">
                     <div class="flex justify-between items-center mb-4">
-                        <h2 class="text-lg font-semibold text-gray-700 text-main dark:text-main">Otras Sucursales</h2>
+                        <h2 class="text-lg font-semibold text-[#2f6a4a] text-main dark:text-main">Otras Sucursales</h2>
                         <div class="w-full max-w-xs">
                              <label for="search-sucursales" class="sr-only">Buscar sucursal</label>
-                            <input type="search" id="search-sucursales" placeholder="Buscar por nombre o ciudad..." class="dark-input block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 sm:text-sm">
+                            <input type="search" id="search-sucursales" placeholder="Buscar por nombre o ciudad..." class="dark-input block w-full rounded-md border-[#c8dccf] shadow-sm focus:border-blue-500 sm:text-sm">
                         </div>
                     </div>
                     <div class="card bg-white shadow rounded-lg overflow-x-auto border dark:border-main">
-                        <table class="min-w-full divide-y divide-gray-200 border-main dark:border-main">
-                            <thead class="bg-gray-50 bg-header-table dark:bg-header-table">
+                        <table class="min-w-full divide-y divide-[#dde9e0] border-main dark:border-main">
+                            <thead class="bg-[#f7faf6] bg-header-table dark:bg-header-table">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase tracking-wider">Nombre Sucursal</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase tracking-wider">Dirección</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 text-secondary dark:text-secondary uppercase tracking-wider">Ciudad</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase tracking-wider">Nombre Sucursal</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase tracking-wider">Dirección</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[#8fb09e] text-secondary dark:text-secondary uppercase tracking-wider">Ciudad</th>
                                 </tr>
                             </thead>
-                            <tbody id="lista-sucursales" class="divide-y divide-gray-200 border-main dark:border-main">
+                            <tbody id="lista-sucursales" class="divide-y divide-[#dde9e0] border-main dark:border-main">
                                 </tbody>
                         </table>
                     </div>
@@ -394,16 +394,16 @@
                 </svg>
             </div>
             <div class="mt-3 text-center sm:mt-5">
-                <h3 class="text-lg font-medium leading-6 text-gray-900 text-main dark:text-main" id="modal-confirm-titulo">Confirmar Acción</h3>
+                <h3 class="text-lg font-medium leading-6 text-[#0f2a1d] text-main dark:text-main" id="modal-confirm-titulo">Confirmar Acción</h3>
                 <div class="mt-2">
-                    <p class="text-sm text-gray-500 text-secondary dark:text-secondary" id="modal-confirm-mensaje">¿Estás seguro de que deseas realizar esta acción?</p>
+                    <p class="text-sm text-[#8fb09e] text-secondary dark:text-secondary" id="modal-confirm-mensaje">¿Estás seguro de que deseas realizar esta acción?</p>
                 </div>
             </div>
             <div class="mt-5 sm:mt-6 sm:grid sm:grid-flow-row-dense sm:grid-cols-2 sm:gap-3">
-                <button type="button" id="btn-confirmar" class="inline-flex w-full justify-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-blue-700 sm:col-start-2 sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                <button type="button" id="btn-confirmar" class="inline-flex w-full justify-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-blue-700 sm:col-start-2 sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-[#16402a]">
                     Confirmar
                 </button>
-                <button type="button" id="btn-cancelar" class="mt-3 inline-flex w-full justify-center rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-2 text-base font-medium text-gray-700 dark:text-gray-200 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-600 sm:col-start-1 sm:mt-0 sm:text-sm focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                <button type="button" id="btn-cancelar" class="mt-3 inline-flex w-full justify-center rounded-md border border-[#c8dccf] dark:border-[#3d7a58] bg-white dark:bg-[#2f6a4a] px-4 py-2 text-base font-medium text-[#2f6a4a] dark:text-[#dde9e0] shadow-sm hover:bg-[#f7faf6] dark:hover:bg-[#3d7a58] sm:col-start-1 sm:mt-0 sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8fb09e] focus:ring-offset-2 dark:focus:ring-offset-[#16402a]">
                     Cancelar
                 </button>
             </div>
@@ -413,13 +413,13 @@
     <div id="modal-alerta" role="dialog" aria-modal="true" aria-labelledby="modal-alerta-titulo" class="modal hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70">
         <div class="modal-content card bg-white rounded-lg shadow-xl w-full max-w-md p-6 border dark:border-main">
             <div class="text-center">
-                <h3 class="text-lg font-medium leading-6 text-gray-900 text-main dark:text-main" id="modal-alerta-titulo">Éxito</h3>
+                <h3 class="text-lg font-medium leading-6 text-[#0f2a1d] text-main dark:text-main" id="modal-alerta-titulo">Éxito</h3>
                 <div class="mt-2">
-                    <p class="text-sm text-gray-500 text-secondary dark:text-secondary" id="modal-alerta-mensaje">La operación se completó correctamente.</p>
+                    <p class="text-sm text-[#8fb09e] text-secondary dark:text-secondary" id="modal-alerta-mensaje">La operación se completó correctamente.</p>
                 </div>
             </div>
             <div class="mt-5 sm:mt-6">
-                <button type="button" id="btn-alerta-ok" class="inline-flex w-full justify-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-blue-700 sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                <button type="button" id="btn-alerta-ok" class="inline-flex w-full justify-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-blue-700 sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-[#16402a]">
                     Entendido
                 </button>
             </div>
@@ -761,7 +761,7 @@
         function crearGraficoEstados(estadosData) {
             const isDark = document.documentElement.classList.contains('dark');
             const textColor = isDark ? '#d1d5db' : '#374151';
-            const borderColor = isDark ? '#1f2937' : '#ffffff'; // bg-gray-800 / bg-white
+            const borderColor = isDark ? '#1f2937' : '#ffffff'; // bg-[#16402a] / bg-white
 
             const ctx = document.getElementById('grafico-estados').getContext('2d');
             if (graficoEstadosInstance) {
@@ -804,7 +804,7 @@
                 
                 // ===== INICIO CORRECCIÓN BADGES DE ESTADO =====
                 // Volvemos a los colores originales del Light Mode
-                let estadoColorClass = 'bg-gray-100 text-gray-800';
+                let estadoColorClass = 'bg-[#f2f7f0] text-[#16402a]';
                 if (estadoLower.includes('confirmada')) {
                     estadoColorClass = 'bg-green-100 text-green-800';
                 } else if (estadoLower.includes('pendiente')) {
