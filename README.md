@@ -2,13 +2,6 @@
   <img src="docs/images/cover.png" alt="Complejo Deportivo: a court seen from above with a booking highlighted" width="100%">
 </p>
 
-<h1 align="center">Complejo Deportivo</h1>
-
-<p align="center">
-  A booking system for sports complexes: courts, hour-by-hour availability and multi-court reservations,<br>
-  with a role-based admin dashboard.
-</p>
-
 <p align="center">
   <img src="https://img.shields.io/badge/.NET-8-ffa23a?style=flat-square&labelColor=0b1f14&logo=dotnet&logoColor=white" alt=".NET 8">
   <img src="https://img.shields.io/badge/EF_Core-8.0-2f6a4a?style=flat-square&labelColor=0b1f14" alt="EF Core 8">
