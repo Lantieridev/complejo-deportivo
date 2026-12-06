@@ -19,6 +19,20 @@
         .horario-btn:hover:not(:disabled) { border-color: #ffa23a; transform: translateY(-1px); }
         .horario-btn:focus-visible { outline: 2px solid #ffa23a; outline-offset: 2px; }
         .horario-btn.selected { background-color: #ffa23a; color: #0f2a1d; border-color: #ffa23a; }
+        @media (max-height: 760px) {
+            #main-content { padding-top: .75rem; padding-bottom: .75rem; }
+            #main-content > div:first-child { margin-bottom: 1rem; }
+            #main-content h1 { font-size: 2.25rem; line-height: 1.05; }
+            #main-content > div:first-child p { margin-top: .25rem; font-size: 1rem; }
+            #main-content .grid { gap: 1rem; }
+            #main-content .grid > div { padding: 1rem; }
+            #main-content h2 { margin-bottom: .75rem; font-size: 1.5rem; }
+            #main-content .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: .75rem; }
+            .horario-btn { padding: .4rem .5rem; font-size: 1.2rem; }
+            #horarios-leyenda { margin-top: .75rem; }
+            #paso-final { margin-top: .75rem; padding-top: .75rem; }
+            #horarios-placeholder { padding-top: 2rem; padding-bottom: 2rem; }
+        }
         .horario-btn:disabled { border-style: dashed; border-color: #2f6a4a; color: #5d8d73; text-decoration: line-through; cursor: not-allowed; }
         input[type="date"]::-webkit-calendar-picker-indicator {
             filter: invert(1);
