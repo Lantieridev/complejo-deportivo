@@ -7,9 +7,9 @@
     <link rel="stylesheet" href="css/shared.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;700;800&display.swap');
+        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
-        h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+        h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; }
         
         .hero-full-height {
             height: 100vh;
@@ -35,7 +35,7 @@
         .feature-icon:hover svg {
             transform: scale(1.15);
             transition: transform 0.2s ease-in-out;
-            color: #10B981;
+            color: #ffa23a;
         }
 
         .shadow-custom-dark {
@@ -43,161 +43,167 @@
         }
     </style>
 </head>
-<body class="bg-gray-950 text-gray-200 flex flex-col min-h-screen">
+<body class="bg-[#0f2a1d] text-[#dde9e0] flex flex-col min-h-screen">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-    <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div class="absolute left-[calc(50%-10rem)] top-20 sm:left-[calc(50%-30rem)] aspect-[1155/678] w-[72.1875rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#059669] to-[#030712] opacity-20 sm:opacity-10" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
-    </div>
-
-    <header class="bg-gray-900 shadow-xl sticky top-0 z-40">
+    <header class="bg-[#0f2a1d] shadow-xl sticky top-0 z-40">
         <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <a href="index.html" class="flex-shrink-0 flex items-center">
-                    <span class="text-2xl font-bold text-emerald-500">Complejo</span>
-                    <span class="text-2xl font-bold text-gray-100">Deportivo</span>
+                    <span class="text-2xl font-bold text-[#ffa23a]">Complejo</span>
+                    <span class="text-2xl font-bold text-[#f2f7f0]">Deportivo</span>
                 </a>
                 
                 <div class="hidden md:flex md:space-x-8">
-                    <a href="index.html" class="font-medium text-gray-100 hover:text-emerald-400 transition-colors duration-200">Inicio</a>
-                    <a href="complejos.html" class="font-medium text-gray-400 hover:text-emerald-400 transition-colors duration-200">Complejos</a>
-                    <a href="#" class="font-medium text-gray-400 hover:text-emerald-400 transition-colors duration-200">Contacto</a>
+                    <a href="index.html" class="font-medium text-[#f2f7f0] hover:text-[#ffb55c] transition-colors duration-200">Inicio</a>
+                    <a href="complejos.html" class="font-medium text-[#a5c4b1] hover:text-[#ffb55c] transition-colors duration-200">Complejos</a>
+                    <a href="#" class="font-medium text-[#a5c4b1] hover:text-[#ffb55c] transition-colors duration-200">Contacto</a>
                 </div>
 
                 <div class="flex items-center space-x-4">
-                    <button id="btn-mobile-menu" class="md:hidden text-gray-300 hover:text-white p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-gray-950" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+                    <button id="btn-mobile-menu" class="md:hidden text-[#c8dccf] hover:text-white p-2 focus:outline-none focus:ring-2 focus:ring-[#ffa23a] focus:ring-offset-2 focus:ring-offset-[#0b1f15]" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
                         <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
-                    <button id="btn-reservar" disabled class="px-4 py-2 border border-emerald-500 text-emerald-400 rounded-md text-sm font-medium hover:bg-emerald-500/10 disabled:border-gray-600 disabled:text-gray-600 disabled:cursor-not-allowed transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-gray-950">
+                    <button id="btn-reservar" disabled class="px-4 py-2 border border-[#ffa23a] text-[#ffb55c] rounded-md text-sm font-medium hover:bg-[#ffa23a]/10 disabled:border-[#3d7a58] disabled:text-[#3d7a58] disabled:cursor-not-allowed transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#ffa23a] focus:ring-offset-2 focus:ring-offset-[#0b1f15]">
                         Reservar
                     </button>
                     
                     <div id="auth-links-logged-out" class="hidden">
-                        <a href="login.html" id="btn-login" class="text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200">Login</a>
-                        <a href="login.html#registro" class="ml-4 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-emerald-900 bg-emerald-100 hover:bg-emerald-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2">
+                        <a href="login.html" id="btn-login" class="text-sm font-medium text-[#a5c4b1] hover:text-white transition-colors duration-200">Login</a>
+                        <a href="login.html#registro" class="ml-4 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-[#5c3a10] bg-[#ffa23a] hover:bg-[#ffa23a] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#ffa23a] focus:ring-offset-2">
                             Registrarse
                         </a>
                     </div>
 
                     <div id="auth-links-logged-in" class="hidden relative">
-                        <button id="btn-user-menu" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-dropdown" class="flex items-center text-sm font-medium text-gray-200 hover:text-emerald-400 transition-colors duration-200">
+                        <button id="btn-user-menu" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-dropdown" class="flex items-center text-sm font-medium text-[#dde9e0] hover:text-[#ffb55c] transition-colors duration-200">
                             <span id="user-email-display">mi-cuenta@...</span>
                             <svg class="ml-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
                             </svg>
                         </button>
                         <div id="user-menu-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 ring-1 ring-black ring-opacity-5">
-                            <a href="perfil.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200">Mi Perfil / Reservas</a>
-                            <button id="btn-logout" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200">Cerrar Sesión</button>
+                            <a href="perfil.html" class="block px-4 py-2 text-sm text-[#2f6a4a] hover:bg-[#f2f7f0] transition-colors duration-200">Mi Perfil / Reservas</a>
+                            <button id="btn-logout" class="block w-full text-left px-4 py-2 text-sm text-[#2f6a4a] hover:bg-[#f2f7f0] transition-colors duration-200">Cerrar Sesión</button>
                         </div>
                     </div>
                 </div>
             </div>
-            <div id="mobile-menu" class="hidden md:hidden px-2 pt-2 pb-3 space-y-1 bg-gray-900 border-t border-gray-800">
-                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-100 hover:bg-gray-800 hover:text-white">Inicio</a>
-                <a href="complejos.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:bg-gray-800 hover:text-white">Complejos</a>
-                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:bg-gray-800 hover:text-white">Contacto</a>
+            <div id="mobile-menu" class="hidden md:hidden px-2 pt-2 pb-3 space-y-1 bg-[#0f2a1d] border-t border-[#16402a]">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-[#f2f7f0] hover:bg-[#16402a] hover:text-white">Inicio</a>
+                <a href="complejos.html" class="block px-3 py-2 rounded-md text-base font-medium text-[#a5c4b1] hover:bg-[#16402a] hover:text-white">Complejos</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-[#a5c4b1] hover:bg-[#16402a] hover:text-white">Contacto</a>
             </div>
         </nav>
     </header>
 
     <main id="main-content">
-        <div class="relative hero-full-height flex items-center justify-center" style="background-image: url('img/cancha.jpg'); background-size: cover; background-position: center center;">
-            <div class="absolute inset-0 bg-black/70"></div>
-            
-            <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
-                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white uppercase leading-tight fade-in-up">
-                    El lujo de tu juego. <br class="hidden sm:inline"> La cancha perfecta te espera.
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-6xl md:text-8xl font-extrabold text-[#f2f7f0] leading-[0.92] fade-in-up">
+                    Reservá<br>tu cancha
                 </h1>
-                <p class="mt-6 text-xl text-gray-300 max-w-3xl mx-auto fade-in-up fade-in-delay-1">
-                    Reservá sin vueltas. Experimentá la comodidad, la adrenalina y el placer de un partido impecable en nuestros complejos de primer nivel.
+                <p class="mt-6 text-xl text-[#a5c4b1] max-w-md fade-in-up fade-in-delay-1">
+                    Elegí complejo, fecha y horario. Confirmás en segundos y llegás a jugar.
                 </p>
-                <div class="mt-10 fade-in-up fade-in-delay-2">
-                    <button id="btn-reservar-hero" class="px-12 py-4 bg-emerald-600 text-white rounded-full text-xl font-semibold shadow-custom-dark hover:bg-emerald-700 disabled:bg-gray-600 disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-gray-950">
+                <div class="mt-8 fade-in-up fade-in-delay-2">
+                    <button id="btn-reservar-hero" class="px-10 py-4 bg-[#ffa23a] text-[#0f2a1d] rounded-xl text-xl font-semibold shadow-custom-dark hover:bg-[#ffb55c] disabled:bg-[#3d7a58] disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#ffa23a] focus:ring-offset-2 focus:ring-offset-[#0b1f15]">
                         ¡Reservar Ahora!
                     </button>
                 </div>
             </div>
+            <svg viewBox="0 0 560 400" class="w-full rounded-xl" role="img" aria-label="Cancha con un turno reservado">
+                <rect width="560" height="400" rx="12" fill="#1f6b45"/>
+                <g fill="none" stroke="#f2f7f0" stroke-width="5">
+                    <rect x="24" y="24" width="512" height="352"/>
+                    <line x1="280" y1="24" x2="280" y2="376"/>
+                    <line x1="150" y1="24" x2="150" y2="376"/>
+                    <line x1="410" y1="24" x2="410" y2="376"/>
+                    <line x1="150" y1="200" x2="410" y2="200"/>
+                </g>
+                <rect x="196" y="236" width="170" height="76" rx="10" fill="#ffa23a"/>
+                <text x="281" y="268" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="28" fill="#0f2a1d">Cancha 2</text>
+                <text x="281" y="298" text-anchor="middle" font-family="Inter" font-weight="500" font-size="18" fill="#0f2a1d">18:00 – 19:30</text>
+            </svg>
         </div>
 
-        
-        <div class="bg-gray-950 py-20">
+        <div class="bg-[#0f2a1d] py-20 border-t border-[#2f6a4a]">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
                     <h2 class="text-4xl font-extrabold text-white mb-4">RESERVÁ CON ESTILO. JUGÁ CON PASIÓN.</h2>
-                    <p class="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
+                    <p class="mt-4 text-lg text-[#a5c4b1] max-w-2xl mx-auto">
                         Nuestro sistema intuitivo está diseñado para que te olvides de las complicaciones y te concentres en lo que realmente importa: el juego.
                     </p>
                 </div>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
                     
-                    <div class="text-center p-8 bg-gray-900 rounded-xl shadow-xl border border-gray-800 transform hover:-translate-y-2 transition-transform duration-300">
-                        <img src="img/img-paso-1-pelota.jpg" alt="Explorá" class="w-full h-48 object-cover rounded-lg mb-6 border-2 border-gray-800">
-                        <h3 class="mt-5 text-2xl font-semibold text-gray-100">01. EXPLORÁ</h3>
-                        <p class="mt-3 text-base text-gray-400">Navegá por nuestros complejos y elegí la cancha que mejor se adapte a tu equipo. Desde Fútbol 5 hasta 11, tenemos lo tuyo.</p>
+                    <div class="text-center p-8 bg-[#0f2a1d] rounded-xl shadow-xl border border-[#16402a] transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="img/img-paso-1-pelota.jpg" alt="Explorá" class="w-full h-48 object-cover rounded-lg mb-6 border-2 border-[#16402a]">
+                        <h3 class="mt-5 text-2xl font-semibold text-[#f2f7f0]">01. EXPLORÁ</h3>
+                        <p class="mt-3 text-base text-[#a5c4b1]">Navegá por nuestros complejos y elegí la cancha que mejor se adapte a tu equipo. Desde Fútbol 5 hasta 11, tenemos lo tuyo.</p>
                     </div>
                     
-                    <div class="text-center p-8 bg-gray-900 rounded-xl shadow-xl border border-gray-800 transform hover:-translate-y-2 transition-transform duration-300">
-                        <img src="img/img-paso-2-guantes.jpg" alt="Asegurá" class="w-full h-48 object-cover rounded-lg mb-6 border-2 border-gray-800">
-                        <h3 class="mt-5 text-2xl font-semibold text-gray-100">02. ASEGURÁ</h3>
-                        <p class="mt-3 text-base text-gray-400">Conocé la disponibilidad en tiempo real. Seleccioná tu horario y ¡listo! Tu reserva confirmada en segundos.</p>
+                    <div class="text-center p-8 bg-[#0f2a1d] rounded-xl shadow-xl border border-[#16402a] transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="img/img-paso-2-guantes.jpg" alt="Asegurá" class="w-full h-48 object-cover rounded-lg mb-6 border-2 border-[#16402a]">
+                        <h3 class="mt-5 text-2xl font-semibold text-[#f2f7f0]">02. ASEGURÁ</h3>
+                        <p class="mt-3 text-base text-[#a5c4b1]">Conocé la disponibilidad en tiempo real. Seleccioná tu horario y ¡listo! Tu reserva confirmada en segundos.</p>
                     </div>
                     
-                    <div class="text-center p-8 bg-gray-900 rounded-xl shadow-xl border border-gray-800 transform hover:-translate-y-2 transition-transform duration-300">
-                        <img src="img/img-paso-3-dummies.jpg" alt="Disfrutá" class="w-full h-48 object-cover rounded-lg mb-6 border-2 border-gray-800">
-                        <h3 class="mt-5 text-2xl font-semibold text-gray-100">03. DISFRUTÁ</h3>
-                        <p class="mt-3 text-base text-gray-400">Solo preocupate por traer tus botines y las ganas de ganar. Nosotros nos encargamos del resto.</p>
+                    <div class="text-center p-8 bg-[#0f2a1d] rounded-xl shadow-xl border border-[#16402a] transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="img/img-paso-3-dummies.jpg" alt="Disfrutá" class="w-full h-48 object-cover rounded-lg mb-6 border-2 border-[#16402a]">
+                        <h3 class="mt-5 text-2xl font-semibold text-[#f2f7f0]">03. DISFRUTÁ</h3>
+                        <p class="mt-3 text-base text-[#a5c4b1]">Solo preocupate por traer tus botines y las ganas de ganar. Nosotros nos encargamos del resto.</p>
                     </div>
 
                 </div>
             </div>
         </div>
         
-        <div class="bg-gray-900 py-20">
+        <div class="bg-[#0f2a1d] py-20">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                     
-                    <div class="text-center p-8 bg-gray-950 rounded-lg shadow-2xl border border-gray-800 transform hover:-translate-y-2 transition-transform duration-300">
-                        <div class="feature-icon flex items-center justify-center h-16 w-16 rounded-full bg-gray-800 mx-auto mb-4">
-                            <svg class="h-8 w-8 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <div class="text-center p-8 bg-[#0b1f15] rounded-lg shadow-2xl border border-[#16402a] transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="feature-icon flex items-center justify-center h-16 w-16 rounded-full bg-[#16402a] mx-auto mb-4">
+                            <svg class="h-8 w-8 text-[#ffa23a]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                         </div>
-                        <h3 class="mt-5 text-xl font-semibold text-gray-100">Disponibilidad Instantánea</h3>
-                        <p class="mt-2 text-base text-gray-400">Olvidate de llamar. Consulta y reserva tu horario al momento, con datos 100% actualizados.</p>
+                        <h3 class="mt-5 text-xl font-semibold text-[#f2f7f0]">Disponibilidad Instantánea</h3>
+                        <p class="mt-2 text-base text-[#a5c4b1]">Olvidate de llamar. Consulta y reserva tu horario al momento, con datos 100% actualizados.</p>
                     </div>
                     
-                    <div class="text-center p-8 bg-gray-950 rounded-lg shadow-2xl border border-gray-800 transform hover:-translate-y-2 transition-transform duration-300">
-                        <div class="feature-icon flex items-center justify-center h-16 w-16 rounded-full bg-gray-800 mx-auto mb-4">
-                            <svg class="h-8 w-8 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                    <div class="text-center p-8 bg-[#0b1f15] rounded-lg shadow-2xl border border-[#16402a] transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="feature-icon flex items-center justify-center h-16 w-16 rounded-full bg-[#16402a] mx-auto mb-4">
+                            <svg class="h-8 w-8 text-[#ffa23a]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
                         </div>
-                        <h3 class="mt-5 text-xl font-semibold text-gray-100">Variedad Premium</h3>
-                        <p class="mt-2 text-base text-gray-400">Canchas de última generación para todas las modalidades. Césped sintético que te va a sorprender.</p>
+                        <h3 class="mt-5 text-xl font-semibold text-[#f2f7f0]">Variedad Premium</h3>
+                        <p class="mt-2 text-base text-[#a5c4b1]">Canchas de última generación para todas las modalidades. Césped sintético que te va a sorprender.</p>
                     </div>
                     
-                    <div class="text-center p-8 bg-gray-950 rounded-lg shadow-2xl border border-gray-800 transform hover:-translate-y-2 transition-transform duration-300">
-                        <div class="feature-icon flex items-center justify-center h-16 w-16 rounded-full bg-gray-800 mx-auto mb-4">
-                            <svg class="h-8 w-8 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H7a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+                    <div class="text-center p-8 bg-[#0b1f15] rounded-lg shadow-2xl border border-[#16402a] transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="feature-icon flex items-center justify-center h-16 w-16 rounded-full bg-[#16402a] mx-auto mb-4">
+                            <svg class="h-8 w-8 text-[#ffa23a]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H7a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
                         </div>
-                        <h3 class="mt-5 text-xl font-semibold text-gray-100">Pago Flexible y Seguro</h3>
-                        <p class="mt-2 text-base text-gray-400">Próximamente: Aboná online con todos los medios de pago, de forma 100% protegida.</p>
+                        <h3 class="mt-5 text-xl font-semibold text-[#f2f7f0]">Pago Flexible y Seguro</h3>
+                        <p class="mt-2 text-base text-[#a5c4b1]">Próximamente: Aboná online con todos los medios de pago, de forma 100% protegida.</p>
                     </div>
 
                 </div>
             </div>
         </div>
 
-        <div class="bg-gray-950 py-20">
-            <div class="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center bg-gray-900 p-10 rounded-2xl shadow-custom-dark border border-gray-800">
+        <div class="bg-[#0b1f15] py-20">
+            <div class="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center bg-[#0f2a1d] p-10 rounded-2xl shadow-custom-dark border border-[#16402a]">
                 <h2 class="text-4xl font-extrabold text-white sm:text-5xl leading-tight">
                     <span class="block">¿Listo para un partidazo?</span>
-                    <span class="block text-emerald-500 mt-4">Tu cancha está a un click de distancia.</span>
+                    <span class="block text-[#ffa23a] mt-4">Tu cancha está a un click de distancia.</span>
                 </h2>
-                <p class="mt-6 text-lg leading-7 text-gray-300">
+                <p class="mt-6 text-lg leading-7 text-[#c8dccf]">
                     No pierdas más tiempo coordinando. Convertite en el crack de la organización.
                 </p>
-                <button id="btn-reservar-cta" class="mt-10 w-full inline-flex items-center justify-center px-10 py-4 border border-transparent text-lg font-medium rounded-full text-white bg-emerald-600 hover:bg-emerald-700 sm:w-auto disabled:bg-gray-600 disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-gray-950">
+                <button id="btn-reservar-cta" class="mt-10 w-full inline-flex items-center justify-center px-10 py-4 border border-transparent text-lg font-medium rounded-full text-[#0f2a1d] bg-[#ffa23a] hover:bg-[#ffb55c] sm:w-auto disabled:bg-[#3d7a58] disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#ffa23a] focus:ring-offset-2 focus:ring-offset-[#0b1f15]">
                     Reservar mi cancha ahora
                 </button>
             </div>
@@ -205,45 +211,45 @@
 
     </main>
 
-    <footer class="bg-gray-900 text-gray-400 border-t border-gray-800 py-12 mt-auto">
+    <footer class="bg-[#0f2a1d] text-[#a5c4b1] border-t border-[#16402a] py-12 mt-auto">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
             
             <div>
-                <h3 class="text-xl font-bold text-gray-100 mb-4">Complejo Deportivo</h3>
+                <h3 class="text-xl font-bold text-[#f2f7f0] mb-4">Complejo Deportivo</h3>
                 <p class="mb-4">Tu plataforma #1 para reservar canchas de fútbol. Calidad, comodidad y pasión por el deporte.</p>
                 <div class="flex space-x-4 mt-6">
-                    <a href="#" aria-label="Facebook" class="text-gray-400 hover:text-emerald-500 transition-colors duration-200"><svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.776-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33V22C17.657 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
-                    <a href="#" aria-label="Instagram" class="text-gray-400 hover:text-emerald-500 transition-colors duration-200"><svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.002 3.714.051 1.104.122 1.633.275 2.05.432.58.236.966.52 1.32.885.363.363.647.75.886 1.32.158.417.31.946.433 2.05.049.93.051 1.286.051 3.715s-.002 2.784-.051 3.714c-.122 1.104-.275 1.633-.432 2.05-.236.58-.52 0-.885 1.32-.363.363-.75.647-1.32.886-.417.158-.946.31-2.05.433-.93.049-1.286.051-3.715.051s-2.784-.002-3.714-.051c-1.104-.122-1.633-.275-2.05-.432-.58-.236-.966.52-1.32-.885-.363.363-.647-.75-.886-1.32-.158-.417-.31-.946.433 2.05-.049-.93-.051-1.286-.051-3.715s.002-2.784.051-3.714c.122-1.104.275-1.633.432 2.05.236-.58.52-.966.885-1.32.363.363.75-.647 1.32-.886.417-.158.946-.31 2.05-.433.93-.049 1.286.051 3.715-.051zM12 4.419c-2.86 0-3.25.01-4.38.06-1.07.124-1.61.277-1.95.408-.43.167-.704.37-1.002.668-.298.298-.5.572-.667 1.002-.13.34-.284.88-.408 1.95-.05.93-.06 1.32-.06 4.38s.01 3.25.06 4.38c.124 1.07.277 1.61.408 1.95.167.43.37.704.668 1.002.298.298.572.5.952.667.34.13 1.01.284 1.94.408 1.13.05 4.09.06 4.38.06s3.25-.01 4.38-.06c1.07-.124 1.61-.277 1.95-.408.43-.167.704-.37 1.002-.668.298-.298-.5-.572-.667 1.002.13-.34.284-.88.408-1.95.05-.93.06-1.32.06-4.38s-.01-3.25-.06-4.38c-.124-1.07-.277-1.61-.408-1.95-.167-.43-.37-.704-.668-1.002-.298-.298-.572-.5-.952-.667-.34-.13-1.01-.284-1.94-.408-.05-.93-.06-1.32-.06-4.38zm-1.82 7.78a3.61 3.61 0 100-7.22 3.61 3.61 0 000 7.22zM12 6.8c-2.09 0-3.8 1.71-3.8 3.8s1.71 3.8 3.8 3.8 3.8-1.71 3.8-3.8-1.71-3.8-3.8-3.8z" clip-rule="evenodd" /></svg></a>
+                    <a href="#" aria-label="Facebook" class="text-[#a5c4b1] hover:text-[#ffa23a] transition-colors duration-200"><svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.776-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33V22C17.657 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
+                    <a href="#" aria-label="Instagram" class="text-[#a5c4b1] hover:text-[#ffa23a] transition-colors duration-200"><svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.002 3.714.051 1.104.122 1.633.275 2.05.432.58.236.966.52 1.32.885.363.363.647.75.886 1.32.158.417.31.946.433 2.05.049.93.051 1.286.051 3.715s-.002 2.784-.051 3.714c-.122 1.104-.275 1.633-.432 2.05-.236.58-.52 0-.885 1.32-.363.363-.75.647-1.32.886-.417.158-.946.31-2.05.433-.93.049-1.286.051-3.715.051s-2.784-.002-3.714-.051c-1.104-.122-1.633-.275-2.05-.432-.58-.236-.966.52-1.32-.885-.363.363-.647-.75-.886-1.32-.158-.417-.31-.946.433 2.05-.049-.93-.051-1.286-.051-3.715s.002-2.784.051-3.714c.122-1.104.275-1.633.432 2.05.236-.58.52-.966.885-1.32.363.363.75-.647 1.32-.886.417-.158.946-.31 2.05-.433.93-.049 1.286.051 3.715-.051zM12 4.419c-2.86 0-3.25.01-4.38.06-1.07.124-1.61.277-1.95.408-.43.167-.704.37-1.002.668-.298.298-.5.572-.667 1.002-.13.34-.284.88-.408 1.95-.05.93-.06 1.32-.06 4.38s.01 3.25.06 4.38c.124 1.07.277 1.61.408 1.95.167.43.37.704.668 1.002.298.298.572.5.952.667.34.13 1.01.284 1.94.408 1.13.05 4.09.06 4.38.06s3.25-.01 4.38-.06c1.07-.124 1.61-.277 1.95-.408.43-.167.704-.37 1.002-.668.298-.298-.5-.572-.667 1.002.13-.34.284-.88.408-1.95.05-.93.06-1.32.06-4.38s-.01-3.25-.06-4.38c-.124-1.07-.277-1.61-.408-1.95-.167-.43-.37-.704-.668-1.002-.298-.298-.572-.5-.952-.667-.34-.13-1.01-.284-1.94-.408-.05-.93-.06-1.32-.06-4.38zm-1.82 7.78a3.61 3.61 0 100-7.22 3.61 3.61 0 000 7.22zM12 6.8c-2.09 0-3.8 1.71-3.8 3.8s1.71 3.8 3.8 3.8 3.8-1.71 3.8-3.8-1.71-3.8-3.8-3.8z" clip-rule="evenodd" /></svg></a>
                 </div>
             </div>
 
             <div>
-                <h3 class="text-lg font-semibold text-gray-100 mb-4">Navegación Rápida</h3>
+                <h3 class="text-lg font-semibold text-[#f2f7f0] mb-4">Navegación Rápida</h3>
                 <ul class="space-y-3">
-                    <li><a href="index.html" class="hover:text-emerald-500 transition-colors duration-200">Inicio</a></li>
-                    <li><a href="reservar.html" class="hover:text-emerald-500 transition-colors duration-200">Reservar Ahora</a></li>
-                    <li><a href="perfil.html" class="hover:text-emerald-500 transition-colors duration-200">Mi Perfil</a></li>
-                    <li><a href="#" class="hover:text-emerald-500 transition-colors duration-200">Preguntas Frecuentes</a></li>
+                    <li><a href="index.html" class="hover:text-[#ffa23a] transition-colors duration-200">Inicio</a></li>
+                    <li><a href="reservar.html" class="hover:text-[#ffa23a] transition-colors duration-200">Reservar Ahora</a></li>
+                    <li><a href="perfil.html" class="hover:text-[#ffa23a] transition-colors duration-200">Mi Perfil</a></li>
+                    <li><a href="#" class="hover:text-[#ffa23a] transition-colors duration-200">Preguntas Frecuentes</a></li>
                 </ul>
             </div>
 
             <div>
-                <h3 class="text-lg font-semibold text-gray-100 mb-4">Contáctanos</h3>
-                <p class="mb-2">Email: <a href="mailto:info@complejodeportivo.com" class="hover:text-emerald-500 transition-colors duration-200">info@complejodeportivo.com</a></p>
-                <p>Teléfono: <a href="tel:+541155551234" class="hover:text-emerald-500 transition-colors duration-200">+54 11 5555-1234</a></p>
+                <h3 class="text-lg font-semibold text-[#f2f7f0] mb-4">Contáctanos</h3>
+                <p class="mb-2">Email: <a href="mailto:info@complejodeportivo.com" class="hover:text-[#ffa23a] transition-colors duration-200">info@complejodeportivo.com</a></p>
+                <p>Teléfono: <a href="tel:+541155551234" class="hover:text-[#ffa23a] transition-colors duration-200">+54 11 5555-1234</a></p>
                 <p class="mt-4">Dirección: Av. Siempre Viva 742, Buenos Aires, Argentina</p>
             </div>
 
             <div>
-                <h3 class="text-lg font-semibold text-gray-100 mb-4">Información Legal</h3>
+                <h3 class="text-lg font-semibold text-[#f2f7f0] mb-4">Información Legal</h3>
                 <ul class="space-y-3">
-                    <li><a href="#" class="hover:text-emerald-500 transition-colors duration-200">Términos y Condiciones</a></li>
-                    <li><a href="#" class="hover:text-emerald-500 transition-colors duration-200">Política de Privacidad</a></li>
-                    <li><a href="#" class="hover:text-emerald-500 transition-colors duration-200">Mapa del Sitio</a></li>
+                    <li><a href="#" class="hover:text-[#ffa23a] transition-colors duration-200">Términos y Condiciones</a></li>
+                    <li><a href="#" class="hover:text-[#ffa23a] transition-colors duration-200">Política de Privacidad</a></li>
+                    <li><a href="#" class="hover:text-[#ffa23a] transition-colors duration-200">Mapa del Sitio</a></li>
                 </ul>
             </div>
         </div>
-        <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+        <div class="border-t border-[#16402a] mt-12 pt-8 text-center text-[#a5c4b1]">
             <p>&copy; 2025 Complejo Deportivo. Todos los derechos reservados.</p>
         </div>
     </footer>
