@@ -1,12 +1,33 @@
-# 🏟️ Complejo Deportivo | Sports Facility Booking API
+<p align="center">
+  <img src="docs/images/cover.png" alt="Complejo Deportivo: a court seen from above with a booking highlighted" width="100%">
+</p>
 
-![C#](https://img.shields.io/badge/C%23-.NET_8-purple?style=for-the-badge&logo=csharp)
-![EF Core](https://img.shields.io/badge/EF_Core-8.0-blue?style=for-the-badge)
-![JWT](https://img.shields.io/badge/Auth-JWT-black?style=for-the-badge&logo=jsonwebtokens)
-![Tests](https://img.shields.io/badge/Tests-457%20passing-brightgreen?style=for-the-badge)
-![Coverage](https://img.shields.io/badge/Coverage-100%25_branch-brightgreen?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![CI](https://img.shields.io/github/actions/workflow/status/Lantieridev/complejo-deportivo/ci.yml?branch=main&style=for-the-badge&label=CI)
+<h1 align="center">Complejo Deportivo</h1>
+
+<p align="center">
+  A booking system for sports complexes: courts, hour-by-hour availability and multi-court reservations,<br>
+  with a role-based admin dashboard.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/.NET-8-ffa23a?style=flat-square&labelColor=0b1f14&logo=dotnet&logoColor=white" alt=".NET 8">
+  <img src="https://img.shields.io/badge/EF_Core-8.0-2f6a4a?style=flat-square&labelColor=0b1f14" alt="EF Core 8">
+  <img src="https://img.shields.io/badge/Auth-JWT-a5c4b1?style=flat-square&labelColor=0b1f14" alt="JWT auth">
+  <img src="https://img.shields.io/badge/Tests-457_passing-ffa23a?style=flat-square&labelColor=0b1f14" alt="457 tests passing">
+  <img src="https://img.shields.io/badge/Coverage-100%25_branch-2f6a4a?style=flat-square&labelColor=0b1f14" alt="100% branch coverage">
+  <img src="https://img.shields.io/github/actions/workflow/status/Lantieridev/complejo-deportivo/ci.yml?branch=main&style=flat-square&labelColor=0b1f14&label=CI" alt="CI status">
+  <img src="https://img.shields.io/badge/License-MIT-a5c4b1?style=flat-square&labelColor=0b1f14" alt="MIT license">
+</p>
+
+<p align="center">
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#setup">Setup</a> ·
+  <a href="#testing">Testing</a>
+</p>
+
+---
 
 A booking system for sports facility complexes: courts, availability, multi-court reservations with time-based pricing, and a role-based admin dashboard. Built with **Clean Architecture** (ASP.NET Core 8 + EF Core), fully covered by an integration-first test suite running against a real SQL Server via Testcontainers, with a static HTML/JS frontend consuming the API.
 
