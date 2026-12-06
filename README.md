@@ -12,6 +12,16 @@ A booking system for sports facility complexes: courts, availability, multi-cour
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/login.jpg" alt="Login and sign-up with the court brand panel" width="49%">
+  <img src="docs/images/complejos.jpg" alt="The two complexes with their courts and amenities" width="49%">
+</p>
+<p align="center">
+  <img src="docs/images/reservar.jpg" alt="Booking page with filters, time slots and the Tu turno summary" width="70%">
+</p>
+
 ## Architecture
 
 Four class libraries with compiler-enforced, one-directional dependencies — `Domain` has zero references to EF Core or any framework concern:
