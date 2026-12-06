@@ -29,3 +29,8 @@ header a[href="index.html"] span { font-family: 'Barlow Condensed', sans-serif; 
 .btn-cta:disabled { opacity: .6; cursor: not-allowed; }
 /* Current page link in the main navigation */
 header nav a.text-white:not([class*="bg-"]) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+
+/* Long pages: sections settle aligned under the sticky header, so nothing stops half cut off. */
+html { scroll-snap-type: y mandatory; scroll-padding-top: 4.25rem; }
+main#main-content > *, footer, .complejo-card { scroll-snap-align: start; }
+@media (prefers-reduced-motion: reduce) { html { scroll-snap-type: none; } }
