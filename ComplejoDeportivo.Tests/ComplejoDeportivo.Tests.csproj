@@ -39,7 +39,7 @@
     <PackageReference Include="Testcontainers.MsSql" Version="4.13.0" />
     <!-- Pinned above whatever transitive version Testcontainers/Mvc.Testing pulls in,
          to close known advisories (GHSA-wvxc-855f-jvrv, GHSA-m5vv-6r4h-3vj9, GHSA-qj66-m88j-hmgj, GHSA-x674-v45j-fwxw). -->
-    <PackageReference Include="Azure.Identity" Version="1.14.2" />
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
     <PackageReference Include="Microsoft.Identity.Client" Version="4.73.1" />
     <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
