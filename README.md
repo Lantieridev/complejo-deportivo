@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/.NET-10-ffa23a?style=flat-square&labelColor=0b1f14&logo=dotnet&logoColor=white" alt=".NET 10">
   <img src="https://img.shields.io/badge/EF_Core-10.0-2f6a4a?style=flat-square&labelColor=0b1f14" alt="EF Core 10">
   <img src="https://img.shields.io/badge/Auth-JWT-a5c4b1?style=flat-square&labelColor=0b1f14" alt="JWT auth">
-  <img src="https://img.shields.io/badge/Tests-517_passing-ffa23a?style=flat-square&labelColor=0b1f14" alt="517 tests passing">
+  <img src="https://img.shields.io/badge/Tests-521_passing-ffa23a?style=flat-square&labelColor=0b1f14" alt="521 tests passing">
   <img src="https://img.shields.io/badge/Coverage-100%25_branch-2f6a4a?style=flat-square&labelColor=0b1f14" alt="100% branch coverage">
   <img src="https://img.shields.io/github/actions/workflow/status/Lantieridev/complejo-deportivo/ci.yml?branch=main&style=flat-square&labelColor=0b1f14&label=CI" alt="CI status">
   <img src="https://img.shields.io/badge/License-MIT-a5c4b1?style=flat-square&labelColor=0b1f14" alt="MIT license">
@@ -56,7 +56,7 @@ flowchart LR
 | `ComplejoDeportivo.Application` | Business logic (`Services`), DTOs, repository *interfaces*. Depends only on `Domain`. |
 | `ComplejoDeportivo.Infrastructure` | EF Core `DbContext` and repository *implementations*. Depends on `Application` (for the interfaces) and `Domain`. |
 | `ComplejoDeportivo.Api` | Controllers, JWT middleware, global exception handling, DI container wiring. The only project that knows about all the others. |
-| `ComplejoDeportivo.Tests` | 517 tests: unit tests (services, DTOs, controller edge cases with mocked dependencies) + integration tests against a real SQL Server via Testcontainers, including a full end-to-end reservation flow. |
+| `ComplejoDeportivo.Tests` | 521 tests: unit tests (services, DTOs, controller edge cases with mocked dependencies) + integration tests against a real SQL Server via Testcontainers, including a full end-to-end reservation flow. |
 
 ## Features
 

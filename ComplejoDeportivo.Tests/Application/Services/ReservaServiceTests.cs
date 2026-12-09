@@ -490,7 +490,7 @@ namespace ComplejoDeportivo.Tests.Application.Services
                 FechaInicio = new DateOnly(2026, 12, 14), // Monday
                 FechaFin = new DateOnly(2026, 12, 21)     // Next Monday
             };
-            _repoMock.Setup(r => r.ExisteReservaSuperpuestaAsync(2, It.IsAny<DateOnly>(), dto.HoraInicio, dto.HoraFin)).ReturnsAsync(false);
+            _repoMock.Setup(r => r.ObtenerFechasConReservaSuperpuestaAsync(2, dto.FechaInicio, dto.FechaFin, dto.HoraInicio, dto.HoraFin)).ReturnsAsync(new List<DateOnly>());
             _repoMock.Setup(r => r.AgregarReservaRecurrenteAsync(It.IsAny<ReservaRecurrente>())).ReturnsAsync((ReservaRecurrente s) => s);
 
             var serie = await _service.CrearReservaRecurrente(dto);
@@ -519,7 +519,7 @@ namespace ComplejoDeportivo.Tests.Application.Services
                 FechaInicio = new DateOnly(2026, 12, 14),
                 FechaFin = new DateOnly(2026, 12, 14)
             };
-            _repoMock.Setup(r => r.ExisteReservaSuperpuestaAsync(2, dto.FechaInicio, dto.HoraInicio, dto.HoraFin)).ReturnsAsync(true);
+            _repoMock.Setup(r => r.ObtenerFechasConReservaSuperpuestaAsync(2, dto.FechaInicio, dto.FechaFin, dto.HoraInicio, dto.HoraFin)).ReturnsAsync(new List<DateOnly> { dto.FechaInicio });
 
             await Assert.ThrowsAsync<ReservaSuperpuestaException>(() => _service.CrearReservaRecurrente(dto));
         }

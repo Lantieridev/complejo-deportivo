@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Xunit;
 
@@ -642,6 +643,106 @@ namespace ComplejoDeportivo.Tests.Infrastructure.Repositories
 
             var matching = await _repository.ObtenerListaEsperaCoincidenteAsync(new[] { 2 }, fecha, new TimeOnly(18, 0), new TimeOnly(19, 0));
             matching.Should().Contain(l => l.ListaEsperaId == saved.ListaEsperaId);
+        }
+
+        private async Task CrearReservaConDetalleAsync(int canchaId, int tarifaId, int clienteId, int estadoId, DateOnly fecha, TimeOnly inicio, TimeOnly fin)
+        {
+            var reserva = new Reserva { Fecha = fecha, HoraInicio = inicio, HoraFin = fin, ClienteId = clienteId, EstadoReservaId = estadoId, Ambito = "Web", FechaCreacion = DateTime.Now };
+            reserva.DetalleReservas = new List<DetalleReserva> { new DetalleReserva { CanchaId = canchaId, TarifaHoraId = tarifaId, CantidadHoras = 1, Subtotal = 1 } };
+            await _context.Reservas.AddAsync(reserva);
+            await _context.SaveChangesAsync();
+        }
+
+        private sealed class QueryCounter : Microsoft.EntityFrameworkCore.Diagnostics.DbCommandInterceptor
+        {
+            public int Count { get; private set; }
+
+            public override ValueTask<Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<System.Data.Common.DbDataReader>> ReaderExecutingAsync(
+                System.Data.Common.DbCommand command,
+                Microsoft.EntityFrameworkCore.Diagnostics.CommandEventData eventData,
+                Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<System.Data.Common.DbDataReader> result,
+                CancellationToken cancellationToken = default)
+            {
+                Count++;
+                return base.ReaderExecutingAsync(command, eventData, result, cancellationToken);
+            }
+        }
+
+        private (ReservaRepository repo, QueryCounter counter, ComplejoDeportivoContext ctx) CreateCountingRepository()
+        {
+            var counter = new QueryCounter();
+            var options = new DbContextOptionsBuilder<ComplejoDeportivoContext>()
+                .UseSqlServer(_fixture.ConnectionString)
+                .AddInterceptors(counter)
+                .Options;
+            var ctx = new ComplejoDeportivoContext(options);
+            return (new ReservaRepository(ctx), counter, ctx);
+        }
+
+        [Fact]
+        public async Task ObtenerHorariosDisponiblesCanchaAsync_UsesSingleQueryRegardlessOfHours()
+        {
+            var (cancha, tarifa) = await CrearCanchaConTarifaAsync();
+            var (clienteId, estadoId) = await CrearClienteYEstadoAsync();
+            var fecha = new DateOnly(2025, 3, 3);
+            await CrearReservaConDetalleAsync(cancha.CanchaId, tarifa.TarifaId, clienteId, estadoId, fecha, new TimeOnly(10, 0), new TimeOnly(11, 0));
+            var (repo, counter, ctx) = CreateCountingRepository();
+            await using var _ = ctx;
+
+            var result = await repo.ObtenerHorariosDisponiblesCanchaAsync(cancha.CanchaId, fecha, new TimeOnly(8, 0), new TimeOnly(23, 0));
+
+            counter.Count.Should().Be(1);
+            result.Should().HaveCount(14);
+            result.Should().NotContain(h => h.HoraInicio == new TimeOnly(10, 0));
+        }
+
+        [Fact]
+        public async Task ObtenerTurnosDisponiblesAsync_UsesConstantNumberOfQueries()
+        {
+            var (cancha, tarifa) = await CrearCanchaConTarifaAsync();
+            var (clienteId, estadoId) = await CrearClienteYEstadoAsync();
+            var fecha = new DateOnly(2025, 3, 3);
+            await CrearReservaConDetalleAsync(cancha.CanchaId, tarifa.TarifaId, clienteId, estadoId, fecha, new TimeOnly(10, 0), new TimeOnly(11, 0));
+            await _context.BloqueoCanchas.AddAsync(new BloqueoCancha { CanchaId = cancha.CanchaId, Fecha = fecha, HoraInicio = new TimeOnly(12, 0), HoraFin = new TimeOnly(13, 0), Motivo = "x" });
+            await _context.SaveChangesAsync();
+            var (repo, counter, ctx) = CreateCountingRepository();
+            await using var _ = ctx;
+
+            var result = await repo.ObtenerTurnosDisponiblesAsync(cancha.CanchaId, fecha, new TimeOnly(8, 0), new TimeOnly(23, 0));
+
+            counter.Count.Should().Be(2);
+            result.Should().HaveCount(13);
+            result.Should().NotContain(t => t.HoraInicio == new TimeOnly(10, 0) || t.HoraInicio == new TimeOnly(12, 0));
+        }
+
+        [Fact]
+        public async Task ObtenerFechasConReservaSuperpuestaAsync_ReturnsOverlappingDatesInOneQuery()
+        {
+            var (cancha, tarifa) = await CrearCanchaConTarifaAsync();
+            var (clienteId, estadoId) = await CrearClienteYEstadoAsync();
+            var lunes1 = new DateOnly(2026, 12, 14);
+            var lunes2 = new DateOnly(2026, 12, 21);
+            await CrearReservaConDetalleAsync(cancha.CanchaId, tarifa.TarifaId, clienteId, estadoId, lunes2, new TimeOnly(19, 30), new TimeOnly(20, 30));
+            await CrearReservaConDetalleAsync(cancha.CanchaId, tarifa.TarifaId, clienteId, estadoId, lunes1, new TimeOnly(10, 0), new TimeOnly(11, 0));
+            var (repo, counter, ctx) = CreateCountingRepository();
+            await using var _ = ctx;
+
+            var result = await repo.ObtenerFechasConReservaSuperpuestaAsync(cancha.CanchaId, lunes1, lunes2, new TimeOnly(19, 0), new TimeOnly(20, 0));
+
+            counter.Count.Should().Be(1);
+            result.Should().BeEquivalentTo(new[] { lunes2 });
+        }
+
+        [Fact]
+        public async Task ObtenerGrillaDisponibilidadAsync_WithClosingAt2300_ReturnsFifteenBlocksAndTerminates()
+        {
+            var (cancha, _) = await CrearCanchaConTarifaAsync();
+
+            var task = _repository.ObtenerGrillaDisponibilidadAsync(cancha.ComplejoId, new DateOnly(2025, 3, 3), new TimeOnly(8, 0), new TimeOnly(23, 0));
+            var completed = await Task.WhenAny(task, Task.Delay(TimeSpan.FromSeconds(20)));
+
+            completed.Should().BeSameAs(task);
+            (await task).Canchas.Single().Bloques.Should().HaveCount(15);
         }
     }
 }

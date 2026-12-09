@@ -22,15 +22,27 @@ namespace ComplejoDeportivo.Infrastructure.Repositories
 
         public async Task<List<DisponibilidadCanchaDTO>> ObtenerTurnosDisponiblesAsync(int canchaId, DateOnly fecha, TimeOnly apertura, TimeOnly cierre)
         {
+            // Two queries in total (reservations + blocks), then the free slots are computed in memory.
+            var reservas = await (from r in _contexto.Reservas
+                                  join d in _contexto.DetalleReservas on r.ReservaId equals d.ReservaId
+                                  where d.CanchaId == canchaId && r.Fecha == fecha
+                                  select new { r.HoraInicio, r.HoraFin }).ToListAsync();
+
+            var bloqueos = await _contexto.BloqueoCanchas
+                .Where(b => b.CanchaId == canchaId && b.Fecha == fecha)
+                .Select(b => new { b.HoraInicio, b.HoraFin })
+                .ToListAsync();
+
             var turnos = new List<DisponibilidadCanchaDTO>();
             var hora = apertura;
 
-            while (hora.AddHours(1) <= cierre)
+            while (hora.AddHours(1) > hora && hora.AddHours(1) <= cierre) // the > check stops TimeOnly wrapping past midnight
             {
                 var horaFin = hora.AddHours(1);
+                var inicio = hora;
 
-                if (!await ExisteReservaSuperpuestaAsync(canchaId, fecha, hora, horaFin)
-                    && !await ExisteBloqueoAsync(canchaId, fecha, hora, horaFin))
+                if (!reservas.Any(r => r.HoraInicio < horaFin && r.HoraFin > inicio)
+                    && !bloqueos.Any(b => b.HoraInicio < horaFin && b.HoraFin > inicio))
                 {
                     turnos.Add(new DisponibilidadCanchaDTO
                     {
@@ -56,6 +68,16 @@ namespace ComplejoDeportivo.Infrastructure.Repositories
                     && r.HoraInicio < fin
                     && r.HoraFin > inicio
                     select r).AnyAsync();
+        }
+
+        public async Task<List<DateOnly>> ObtenerFechasConReservaSuperpuestaAsync(int canchaId, DateOnly desde, DateOnly hasta, TimeOnly inicio, TimeOnly fin)
+        {
+            return await (from r in _contexto.Reservas
+                          join d in _contexto.DetalleReservas on r.ReservaId equals d.ReservaId
+                          where d.CanchaId == canchaId
+                                && r.Fecha >= desde && r.Fecha <= hasta
+                                && r.HoraInicio < fin && r.HoraFin > inicio
+                          select r.Fecha).Distinct().ToListAsync();
         }
 
         public async Task<bool> ExisteBloqueoAsync(int canchaId, DateOnly fecha, TimeOnly inicio, TimeOnly fin)
@@ -253,17 +275,20 @@ namespace ComplejoDeportivo.Infrastructure.Repositories
         }
         public async Task<List<HorarioLibreDTO>> ObtenerHorariosDisponiblesCanchaAsync(int canchaId, DateOnly fecha, TimeOnly apertura, TimeOnly cierre)
         {
+            // One query for the whole day, then the free slots are computed in memory.
+            var ocupadas = await _contexto.Reservas
+                .Where(r => r.DetalleReservas.Any(d => d.CanchaId == canchaId) && r.Fecha == fecha)
+                .Select(r => new { r.HoraInicio, r.HoraFin })
+                .ToListAsync();
+
             List<HorarioLibreDTO> resultado = new List<HorarioLibreDTO>();
 
             for (TimeOnly hora = apertura; hora < cierre; hora = hora.AddHours(1))
             {
+                TimeOnly inicio = hora;
                 TimeOnly siguiente = hora.Add(TimeSpan.FromHours(1));
 
-                bool ocupadoPorReserva = await _contexto.Reservas
-                    .AnyAsync(r => r.DetalleReservas.Any(d => d.CanchaId == canchaId) && r.Fecha == fecha &&
-                         hora < r.HoraFin && siguiente > r.HoraInicio);
-
-                if (!ocupadoPorReserva)
+                if (!ocupadas.Any(r => inicio < r.HoraFin && siguiente > r.HoraInicio))
                 {
                     resultado.Add(new HorarioLibreDTO
                     {
@@ -315,7 +340,7 @@ namespace ComplejoDeportivo.Infrastructure.Repositories
                     .ToList();
                 var bloques = new List<BloqueHorarioGrillaDTO>();
 
-                for (TimeOnly hora = apertura; hora.AddHours(1) <= cierre; hora = hora.AddHours(1))
+                for (TimeOnly hora = apertura; hora.AddHours(1) > hora && hora.AddHours(1) <= cierre; hora = hora.AddHours(1))
                 {
                     TimeOnly siguiente = hora.AddHours(1);
                     bool ocupado = ocupadosCancha.Any(o => hora < o.HoraFin && siguiente > o.HoraInicio);

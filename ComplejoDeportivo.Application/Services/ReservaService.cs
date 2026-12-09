@@ -250,12 +250,16 @@ namespace ComplejoDeportivo.Application.Services
             if (dto.FechaFin < dto.FechaInicio)
                 throw new InvalidOperationException("FechaFin debe ser mayor o igual a FechaInicio.");
 
+            // One query for the whole range instead of one per occurrence.
+            var ocupadas = await _repo.ObtenerFechasConReservaSuperpuestaAsync(
+                dto.CanchaId, dto.FechaInicio, dto.FechaFin, dto.HoraInicio, dto.HoraFin);
+
             var fechas = new List<DateOnly>();
             for (var d = dto.FechaInicio; d <= dto.FechaFin; d = d.AddDays(1))
             {
                 if ((int)d.DayOfWeek == dto.DiaSemana)
                 {
-                    if (await _repo.ExisteReservaSuperpuestaAsync(dto.CanchaId, d, dto.HoraInicio, dto.HoraFin))
+                    if (ocupadas.Contains(d))
                         throw new ReservaSuperpuestaException($"Conflicto de horario el {d:yyyy-MM-dd}.");
                     fechas.Add(d);
                 }

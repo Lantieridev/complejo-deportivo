@@ -14,6 +14,7 @@ namespace ComplejoDeportivo.Application.Repositories
         Task<Reserva> CrearReservaConDetallesAsync(Reserva reserva, List<DetalleReserva> detalles);
         Task<string> ObtenerNombreCanchaAsync(int canchaId);
         Task<bool> ExisteReservaSuperpuestaAsync(int canchaId, DateOnly fecha, TimeOnly inicio, TimeOnly fin);
+        Task<List<DateOnly>> ObtenerFechasConReservaSuperpuestaAsync(int canchaId, DateOnly desde, DateOnly hasta, TimeOnly inicio, TimeOnly fin);
         Task<bool> ExisteBloqueoAsync(int canchaId, DateOnly fecha, TimeOnly inicio, TimeOnly fin);
         Task<Tarifa> ObtenerTarifaVigenteAsync(int canchaId, DateOnly fecha, TimeOnly hora);
         Task<List<HorarioOcupadoDTO>> ObtenerHorariosOcupadosAsync(List<int> canchaIds, DateOnly fecha);
