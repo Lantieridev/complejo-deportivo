@@ -58,6 +58,12 @@ namespace ComplejoDeportivo.Api.Controllers
         {
             var grilla = await _reservaService.ObtenerGrillaDisponibilidad(complejoId, fecha);
             return Ok(grilla);
+        [HttpPut("{id}/ausente")]
+        [Authorize(Roles = "Admin,Empleado")]
+        public async Task<IActionResult> MarcarAusente(int id)
+        {
+            await _reservaService.MarcarAusente(id);
+            return Ok(new { mensaje = "Reserva marcada como ausente." });
         }
 
         [HttpPost]

@@ -339,6 +339,17 @@ namespace ComplejoDeportivo.Infrastructure.Repositories
                 Fecha = fecha,
                 Canchas = canchasGrilla
             };
+        public async Task<int?> ObtenerEstadoReservaIdPorNombreAsync(string nombre)
+        {
+            return await _contexto.EstadoReservas
+                .Where(e => e.Nombre == nombre)
+                .Select(e => (int?)e.EstadoReservaId)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<Cliente?> ObtenerClientePorIdAsync(int clienteId)
+        {
+            return await _contexto.Clientes.FirstOrDefaultAsync(c => c.ClienteId == clienteId);
         }
 
         public async Task GuardarAsync()

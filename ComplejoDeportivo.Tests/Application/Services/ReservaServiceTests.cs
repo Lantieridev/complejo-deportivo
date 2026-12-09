@@ -330,6 +330,38 @@ namespace ComplejoDeportivo.Tests.Application.Services
             var result = await _service.ObtenerGrillaDisponibilidad(1, grilla.Fecha);
 
             result.Should().BeSameAs(grilla);
+        public async Task MarcarAusente_ShouldIncrementAusenciasAndBlockAfterThreshold()
+        {
+            var cliente = new Cliente { ClienteId = 1, CantidadAusencias = 2 };
+            var reserva = new Reserva { ReservaId = 10, ClienteId = 1, EstadoReservaId = 1 };
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(10)).ReturnsAsync(reserva);
+            _repoMock.Setup(r => r.ObtenerEstadoReservaIdPorNombreAsync("Ausente")).ReturnsAsync(3);
+            _repoMock.Setup(r => r.ObtenerClientePorIdAsync(1)).ReturnsAsync(cliente);
+
+            await _service.MarcarAusente(10);
+
+            reserva.EstadoReservaId.Should().Be(3);
+            cliente.CantidadAusencias.Should().Be(3);
+            cliente.BloqueadoHasta.Should().NotBeNull();
+            _repoMock.Verify(r => r.GuardarAsync(), Times.Once);
+        }
+
+        [Fact]
+        public async Task CrearReserva_ShouldThrow_WhenClienteIsBlocked()
+        {
+            var cliente = new Cliente { ClienteId = 1, BloqueadoHasta = DateTime.UtcNow.AddDays(3) };
+            _repoMock.Setup(r => r.ObtenerClientePorIdAsync(1)).ReturnsAsync(cliente);
+
+            var dto = new CrearReservaDTO
+            {
+                ClienteId = 1,
+                CanchaIds = new List<int> { 1 },
+                Fecha = new DateOnly(2026, 12, 15),
+                HoraInicio = new TimeOnly(18, 0),
+                HoraFin = new TimeOnly(19, 0)
+            };
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CrearReserva(dto));
         }
     }
 }

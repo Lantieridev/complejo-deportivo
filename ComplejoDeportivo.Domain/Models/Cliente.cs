@@ -21,6 +21,10 @@ public partial class Cliente
 
     public DateTime FechaRegistro { get; set; }
 
+    public int CantidadAusencias { get; set; }
+
+    public DateTime? BloqueadoHasta { get; set; }
+
     public virtual ICollection<Factura> Facturas { get; set; } = new List<Factura>();
 
     public virtual ICollection<PedidoKiosko> PedidoKioskos { get; set; } = new List<PedidoKiosko>();
