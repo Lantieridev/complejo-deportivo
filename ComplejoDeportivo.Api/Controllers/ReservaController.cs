@@ -68,6 +68,25 @@ namespace ComplejoDeportivo.Api.Controllers
             return Ok(new { mensaje = "Reserva marcada como ausente." });
         }
 
+        [HttpPost("lista-espera")]
+        [Authorize(Roles = "Cliente,Admin,Empleado")]
+        public async Task<ActionResult<ListaEspera>> SuscribirListaEspera([FromBody] SuscribirListaEsperaDTO dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var created = await _reservaService.SuscribirListaEspera(dto);
+            return Ok(created);
+        }
+
+        [HttpGet("lista-espera/cliente/{clienteId}")]
+        [Authorize(Roles = "Cliente,Admin,Empleado")]
+        public async Task<ActionResult<IEnumerable<ListaEspera>>> GetListaEsperaPorCliente(int clienteId)
+        {
+            var items = await _reservaService.ObtenerListaEsperaPorCliente(clienteId);
+            return Ok(items);
+        }
+
         [HttpPost]
         [Authorize(Roles = "Cliente,Admin,Empleado")]
         public async Task<ActionResult<ReservaDTO>> CrearReserva([FromBody] CrearReservaDTO dto) // <--- [FromBody]

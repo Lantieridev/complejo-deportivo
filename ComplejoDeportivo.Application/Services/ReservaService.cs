@@ -159,6 +159,17 @@ namespace ComplejoDeportivo.Application.Services
                 throw new Exception("La reserva solo se puede cancelar con 24 horas de anticipación.");
 
             reserva.EstadoReservaId = 2; // 2 = Cancelada
+
+            if (reserva.DetalleReservas != null && reserva.DetalleReservas.Any())
+            {
+                var canchaIds = reserva.DetalleReservas.Select(d => d.CanchaId).Distinct();
+                var pendientes = await _repo.ObtenerListaEsperaCoincidenteAsync(canchaIds, reserva.Fecha, reserva.HoraInicio, reserva.HoraFin);
+                foreach (var item in pendientes)
+                {
+                    item.Notificado = true;
+                }
+            }
+
             await _repo.GuardarAsync(); 
             return true;
         }
@@ -204,6 +215,26 @@ namespace ComplejoDeportivo.Application.Services
             }
 
             await _repo.GuardarAsync();
+        }
+
+        public async Task<ListaEspera> SuscribirListaEspera(SuscribirListaEsperaDTO dto)
+        {
+            var item = new ListaEspera
+            {
+                ClienteId = dto.ClienteId,
+                CanchaId = dto.CanchaId,
+                Fecha = dto.Fecha,
+                HoraInicio = dto.HoraInicio,
+                HoraFin = dto.HoraFin,
+                Notificado = false,
+                FechaCreacion = DateTime.UtcNow
+            };
+            return await _repo.AgregarListaEsperaAsync(item);
+        }
+
+        public async Task<List<ListaEspera>> ObtenerListaEsperaPorCliente(int clienteId)
+        {
+            return await _repo.ObtenerListaEsperaPorClienteAsync(clienteId);
         }
     }
 }

@@ -79,6 +79,46 @@ namespace ComplejoDeportivo.Tests.Api.Controllers
         }
 
         [Fact]
+        public async Task SuscribirListaEspera_ReturnsOk()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            var dto = new SuscribirListaEsperaDTO { ClienteId = 1, CanchaId = 2, Fecha = new DateOnly(2026, 12, 15), HoraInicio = new TimeOnly(18, 0), HoraFin = new TimeOnly(19, 0) };
+            var created = new ListaEspera { ListaEsperaId = 1, ClienteId = 1, CanchaId = 2 };
+            serviceMock.Setup(s => s.SuscribirListaEspera(dto)).ReturnsAsync(created);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal(), serviceMock);
+            var result = await controller.SuscribirListaEspera(dto);
+
+            var ok = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+            ok.Value.Should().BeSameAs(created);
+        }
+
+        [Fact]
+        public async Task SuscribirListaEspera_InvalidModelState_ReturnsBadRequest()
+        {
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal());
+            controller.ModelState.AddModelError("ClienteId", "Required");
+
+            var result = await controller.SuscribirListaEspera(new SuscribirListaEsperaDTO());
+
+            result.Result.Should().BeOfType<BadRequestObjectResult>();
+        }
+
+        [Fact]
+        public async Task GetListaEsperaPorCliente_ReturnsOk()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            var items = new System.Collections.Generic.List<ListaEspera> { new() { ListaEsperaId = 1, ClienteId = 1 } };
+            serviceMock.Setup(s => s.ObtenerListaEsperaPorCliente(1)).ReturnsAsync(items);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal(), serviceMock);
+            var result = await controller.GetListaEsperaPorCliente(1);
+
+            var ok = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+            ok.Value.Should().BeSameAs(items);
+        }
+
+        [Fact]
         public async Task GetReservasCliente_ClienteRoleWithoutEmailClaim_ReturnsUnauthorized()
         {
             var repo = new Mock<IUsuarioRepository>();

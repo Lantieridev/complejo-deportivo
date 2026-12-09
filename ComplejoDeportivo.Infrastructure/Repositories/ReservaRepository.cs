@@ -357,6 +357,33 @@ namespace ComplejoDeportivo.Infrastructure.Repositories
             return await _contexto.Clientes.FirstOrDefaultAsync(c => c.ClienteId == clienteId);
         }
 
+        public async Task<ListaEspera> AgregarListaEsperaAsync(ListaEspera item)
+        {
+            await _contexto.ListaEsperas.AddAsync(item);
+            await _contexto.SaveChangesAsync();
+            return item;
+        }
+
+        public async Task<List<ListaEspera>> ObtenerListaEsperaPorClienteAsync(int clienteId)
+        {
+            return await _contexto.ListaEsperas
+                .Where(l => l.ClienteId == clienteId)
+                .OrderByDescending(l => l.FechaCreacion)
+                .ToListAsync();
+        }
+
+        public async Task<List<ListaEspera>> ObtenerListaEsperaCoincidenteAsync(IEnumerable<int> canchaIds, DateOnly fecha, TimeOnly horaInicio, TimeOnly horaFin)
+        {
+            var ids = canchaIds.ToList();
+            return await _contexto.ListaEsperas
+                .Where(l => !l.Notificado
+                            && ids.Contains(l.CanchaId)
+                            && l.Fecha == fecha
+                            && l.HoraInicio < horaFin
+                            && l.HoraFin > horaInicio)
+                .ToListAsync();
+        }
+
         public async Task GuardarAsync()
         {
             await _contexto.SaveChangesAsync();
