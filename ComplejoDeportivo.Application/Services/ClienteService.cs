@@ -8,10 +8,12 @@ namespace ComplejoDeportivo.Application.Services.Implementations
     public class ClienteService : IClienteService
     {
         private readonly IClienteRepository _clienteRepo;
+        private readonly IUsuarioRepository? _usuarioRepo;
 
-        public ClienteService(IClienteRepository clienteRepo)
+        public ClienteService(IClienteRepository clienteRepo, IUsuarioRepository? usuarioRepo = null)
         {
             _clienteRepo = clienteRepo;
+            _usuarioRepo = usuarioRepo;
         }
 
         private ClienteDTO MapToDTO(Cliente cliente)
@@ -82,12 +84,21 @@ namespace ComplejoDeportivo.Application.Services.Implementations
                 throw new NotFoundException($"Cliente con ID {id} no encontrado.");
             }
 
+            var oldEmail = cliente.Email;
+
             // Validar duplicados (ignorando el propio cliente)
             if (!string.IsNullOrEmpty(updateDto.Email))
             {
                 var clienteEmail = await _clienteRepo.GetByEmailAsync(updateDto.Email);
                 if (clienteEmail != null && clienteEmail.ClienteId != id)
                     throw new Exception("El email ya está registrado por otro cliente.");
+
+                if (_usuarioRepo != null && !string.Equals(oldEmail, updateDto.Email, StringComparison.OrdinalIgnoreCase))
+                {
+                    var usuarioEmail = await _usuarioRepo.GetByEmailAsync(updateDto.Email);
+                    if (usuarioEmail != null)
+                        throw new Exception("El email ya está registrado por otro usuario.");
+                }
             }
             // (Se omiten Documento y Telefono por brevedad, pero seguirían la misma lógica)
 
@@ -98,6 +109,19 @@ namespace ComplejoDeportivo.Application.Services.Implementations
             cliente.Documento = updateDto.Documento;
 
             await _clienteRepo.UpdateAsync(cliente);
+
+            if (_usuarioRepo != null &&
+                !string.IsNullOrEmpty(oldEmail) &&
+                !string.IsNullOrEmpty(updateDto.Email) &&
+                !string.Equals(oldEmail, updateDto.Email, StringComparison.OrdinalIgnoreCase))
+            {
+                var usuario = await _usuarioRepo.GetByEmailAsync(oldEmail);
+                if (usuario != null)
+                {
+                    usuario.Email = updateDto.Email;
+                    await _usuarioRepo.UpdateAsync(usuario);
+                }
+            }
         }
 
         public async Task DeleteAsync(int id)

@@ -161,6 +161,42 @@ namespace ComplejoDeportivo.Tests.Api
         }
 
         [Fact]
+        public async Task Update_AsOwningClient_EmailChanged_SyncsUsuarioLoginEmail()
+        {
+            var oldEmail = $"cliente-sync-old-{System.Guid.NewGuid():N}@test.com";
+            var newEmail = $"cliente-sync-new-{System.Guid.NewGuid():N}@test.com";
+            var (token, clienteId) = await RegisterClientAsync(oldEmail);
+
+            using var request = new HttpRequestMessage(HttpMethod.Put, $"/api/admin/clientes/{clienteId}")
+            {
+                Content = JsonContent.Create(new ActualizarClienteDTO
+                {
+                    Nombre = "Updated",
+                    Apellido = "Sync",
+                    Email = newEmail
+                })
+            };
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            var updateResponse = await _fixture.Client.SendAsync(request);
+            updateResponse.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+            var loginNewResponse = await _fixture.Client.PostAsJsonAsync("/api/auth/login", new
+            {
+                Email = newEmail,
+                Password = "Password123!"
+            });
+            loginNewResponse.StatusCode.Should().Be(HttpStatusCode.OK);
+
+            var loginOldResponse = await _fixture.Client.PostAsJsonAsync("/api/auth/login", new
+            {
+                Email = oldEmail,
+                Password = "Password123!"
+            });
+            loginOldResponse.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+        }
+
+        [Fact]
         public async Task Update_AsDifferentClient_ReturnsForbidden()
         {
             var (_, otherClienteId) = await RegisterClientAsync("cliente-update-other@test.com");
