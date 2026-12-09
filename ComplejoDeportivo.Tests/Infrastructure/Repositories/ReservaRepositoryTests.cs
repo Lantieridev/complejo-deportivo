@@ -539,6 +539,26 @@ namespace ComplejoDeportivo.Tests.Infrastructure.Repositories
         }
 
         [Fact]
+        public async Task ParticipanteYReservasPublicas_Works()
+        {
+            var participante = new ParticipanteReserva
+            {
+                ReservaId = 1,
+                ClienteId = 2,
+                MontoAsignado = 250,
+                Pagado = false
+            };
+            var saved = await _repository.AgregarParticipanteAsync(participante);
+            saved.ParticipanteReservaId.Should().BeGreaterThan(0);
+
+            var list = await _repository.ObtenerParticipantesPorReservaAsync(1);
+            list.Should().Contain(p => p.ParticipanteReservaId == saved.ParticipanteReservaId);
+
+            var publicas = await _repository.ObtenerReservasPublicasAsync();
+            publicas.Should().NotBeNull();
+        }
+
+        [Fact]
         public async Task ReservaRecurrente_AgregarObtenerYReservasPorSerie_Works()
         {
             var serie = new ReservaRecurrente

@@ -37,4 +37,9 @@ public partial class Reserva
 
     public int? ReservaRecurrenteId { get; set; }
 
+    public bool EsPublica { get; set; }
+
+    public int CuposDisponibles { get; set; }
+
+
 }

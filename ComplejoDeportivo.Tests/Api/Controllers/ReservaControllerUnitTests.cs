@@ -307,5 +307,71 @@ namespace ComplejoDeportivo.Tests.Api.Controllers
             result.Should().BeOfType<OkObjectResult>();
             serviceMock.Verify(s => s.CancelarReservaRecurrente(1), Times.Once);
         }
+
+        [Fact]
+        public async Task AgregarParticipante_ReturnsOk()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            var dto = new AgregarParticipanteDTO { ClienteId = 2, MontoAsignado = 250 };
+            var created = new ParticipanteReserva { ParticipanteReservaId = 1, ReservaId = 10, ClienteId = 2 };
+            serviceMock.Setup(s => s.AgregarParticipante(10, dto)).ReturnsAsync(created);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal(), serviceMock);
+            var result = await controller.AgregarParticipante(10, dto);
+
+            var ok = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+            ok.Value.Should().BeSameAs(created);
+        }
+
+        [Fact]
+        public async Task AgregarParticipante_InvalidModelState_ReturnsBadRequest()
+        {
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal());
+            controller.ModelState.AddModelError("MontoAsignado", "Invalid");
+
+            var result = await controller.AgregarParticipante(10, new AgregarParticipanteDTO());
+
+            result.Result.Should().BeOfType<BadRequestObjectResult>();
+        }
+
+        [Fact]
+        public async Task GetSaldoPendiente_ReturnsOk()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            serviceMock.Setup(s => s.ObtenerSaldoPendiente(10)).ReturnsAsync(750m);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal(), serviceMock);
+            var result = await controller.GetSaldoPendiente(10);
+
+            result.Result.Should().BeOfType<OkObjectResult>();
+        }
+
+        [Fact]
+        public async Task GetReservasPublicas_ReturnsOk()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            var list = new System.Collections.Generic.List<Reserva> { new() { ReservaId = 1, EsPublica = true } };
+            serviceMock.Setup(s => s.ObtenerReservasPublicas()).ReturnsAsync(list);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal(), serviceMock);
+            var result = await controller.GetReservasPublicas();
+
+            var ok = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+            ok.Value.Should().BeSameAs(list);
+        }
+
+        [Fact]
+        public async Task UnirseAReservaPublica_ReturnsOk()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            var created = new ParticipanteReserva { ParticipanteReservaId = 1, ReservaId = 20, ClienteId = 5 };
+            serviceMock.Setup(s => s.UnirseAReservaPublica(20, 5)).ReturnsAsync(created);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal(), serviceMock);
+            var result = await controller.UnirseAReservaPublica(20, 5);
+
+            var ok = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+            ok.Value.Should().BeSameAs(created);
+        }
     }
 }

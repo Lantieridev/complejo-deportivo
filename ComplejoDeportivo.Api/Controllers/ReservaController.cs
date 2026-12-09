@@ -60,6 +60,41 @@ namespace ComplejoDeportivo.Api.Controllers
             return Ok(grilla);
         }
 
+        [HttpPost("{id}/participantes")]
+        [Authorize(Roles = "Cliente,Admin,Empleado")]
+        public async Task<ActionResult<ParticipanteReserva>> AgregarParticipante(int id, [FromBody] AgregarParticipanteDTO dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var participante = await _reservaService.AgregarParticipante(id, dto);
+            return Ok(participante);
+        }
+
+        [HttpGet("{id}/saldo-pendiente")]
+        [Authorize(Roles = "Cliente,Admin,Empleado")]
+        public async Task<ActionResult<object>> GetSaldoPendiente(int id)
+        {
+            var saldo = await _reservaService.ObtenerSaldoPendiente(id);
+            return Ok(new { reservaId = id, saldoPendiente = saldo });
+        }
+
+        [HttpGet("publicas")]
+        [AllowAnonymous]
+        public async Task<ActionResult<IEnumerable<Reserva>>> GetReservasPublicas()
+        {
+            var reservas = await _reservaService.ObtenerReservasPublicas();
+            return Ok(reservas);
+        }
+
+        [HttpPost("{id}/unirse")]
+        [Authorize(Roles = "Cliente,Admin,Empleado")]
+        public async Task<ActionResult<ParticipanteReserva>> UnirseAReservaPublica(int id, [FromQuery] int clienteId)
+        {
+            var participante = await _reservaService.UnirseAReservaPublica(id, clienteId);
+            return Ok(participante);
+        }
+
         [HttpPost("recurrente")]
         [Authorize(Roles = "Cliente,Admin,Empleado")]
         public async Task<ActionResult<ReservaRecurrente>> CrearReservaRecurrente([FromBody] CrearReservaRecurrenteDTO dto)
