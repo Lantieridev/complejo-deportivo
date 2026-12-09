@@ -14,5 +14,6 @@ namespace ComplejoDeportivo.Application.Services
         Task<List<ComplejoDTO>> ListarComplejos();
         Task<List<CanchaDTO>> ListarCanchasPorComplejo(int complejoId);
         Task<List<HorarioLibreDTO>> ObtenerHorariosDisponiblesCancha(int canchaId, DateOnly fecha);
+        Task<GrillaDisponibilidadDTO> ObtenerGrillaDisponibilidad(int complejoId, DateOnly fecha);
     }
 }

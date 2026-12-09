@@ -320,5 +320,16 @@ namespace ComplejoDeportivo.Tests.Application.Services
 
             result.Should().BeSameAs(list);
         }
+
+        [Fact]
+        public async Task ObtenerGrillaDisponibilidad_ShouldReturnGrilla()
+        {
+            var grilla = new GrillaDisponibilidadDTO { ComplejoId = 1, Fecha = new DateOnly(2026, 12, 10) };
+            _repoMock.Setup(r => r.ObtenerGrillaDisponibilidadAsync(1, grilla.Fecha, new TimeOnly(8, 0), new TimeOnly(23, 0))).ReturnsAsync(grilla);
+
+            var result = await _service.ObtenerGrillaDisponibilidad(1, grilla.Fecha);
+
+            result.Should().BeSameAs(grilla);
+        }
     }
 }

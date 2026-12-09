@@ -46,6 +46,26 @@ namespace ComplejoDeportivo.Tests.Api.Controllers
         }
 
         [Fact]
+        public async Task GetGrillaDisponibilidad_ReturnsOkWithGrilla()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            var fecha = new DateOnly(2026, 12, 10);
+            var expected = new GrillaDisponibilidadDTO
+            {
+                ComplejoId = 1,
+                Fecha = fecha,
+                Canchas = new()
+            };
+            serviceMock.Setup(s => s.ObtenerGrillaDisponibilidad(1, fecha)).ReturnsAsync(expected);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal(), serviceMock);
+            var result = await controller.GetGrillaDisponibilidad(1, fecha);
+
+            var ok = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+            ok.Value.Should().BeEquivalentTo(expected);
+        }
+
+        [Fact]
         public async Task GetReservasCliente_ClienteRoleWithoutEmailClaim_ReturnsUnauthorized()
         {
             var repo = new Mock<IUsuarioRepository>();
