@@ -57,18 +57,6 @@ namespace ComplejoDeportivo.Tests.Api
                 throw new Exception($"Failed to execute DB script: {execResult.Stderr}");
             }
 
-            var migrationsDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../database/migrations"));
-            if (Directory.Exists(migrationsDir))
-            {
-                foreach (var migFile in Directory.GetFiles(migrationsDir, "*.sql").OrderBy(f => f))
-                {
-                    var migSql = "USE [ComplejoDeportivo];\nGO\n" + await File.ReadAllTextAsync(migFile);
-                    var migResult = await _dbContainer.ExecScriptAsync(migSql);
-                    if (migResult.ExitCode != 0)
-                        throw new Exception($"Migration {migFile} failed: {migResult.Stderr}");
-                }
-            }
-
             // The schema script creates and populates the "ComplejoDeportivo" database, but the
             // container's default connection string targets "master" — every context here must
             // explicitly point at "ComplejoDeportivo" or it'll see an empty database.

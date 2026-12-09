@@ -78,6 +78,7 @@ namespace ComplejoDeportivo.Tests.Api.Controllers
             serviceMock.Verify(s => s.MarcarAusente(10), Times.Once);
         }
 
+        [Fact]
         public async Task SuscribirListaEspera_ReturnsOk()
         {
             var serviceMock = new Mock<IReservaService>();

@@ -574,6 +574,7 @@ namespace ComplejoDeportivo.Tests.Infrastructure.Repositories
             result.Precio.Should().Be(150);
         }
 
+        [Fact]
         public async Task ListaEspera_AgregarObtenerYCoincidente_Works()
         {
             var fecha = new DateOnly(2026, 12, 20);
