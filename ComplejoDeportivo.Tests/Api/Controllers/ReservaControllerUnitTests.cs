@@ -243,5 +243,30 @@ namespace ComplejoDeportivo.Tests.Api.Controllers
 
             result.Result.Should().BeOfType<BadRequestObjectResult>();
         }
+
+        [Fact]
+        public async Task ConfirmarPago_ReturnsOk()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            var dto = new ConfirmarPagoDTO { Monto = 500, Metodo = "MercadoPago" };
+            serviceMock.Setup(s => s.ConfirmarPagoReserva(10, dto)).Returns(Task.CompletedTask);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal(), serviceMock);
+            var result = await controller.ConfirmarPago(10, dto);
+
+            result.Should().BeOfType<OkObjectResult>();
+            serviceMock.Verify(s => s.ConfirmarPagoReserva(10, dto), Times.Once);
+        }
+
+        [Fact]
+        public async Task ConfirmarPago_InvalidModelState_ReturnsBadRequest()
+        {
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal());
+            controller.ModelState.AddModelError("Metodo", "Required");
+
+            var result = await controller.ConfirmarPago(10, new ConfirmarPagoDTO());
+
+            result.Should().BeOfType<BadRequestObjectResult>();
+        }
     }
 }

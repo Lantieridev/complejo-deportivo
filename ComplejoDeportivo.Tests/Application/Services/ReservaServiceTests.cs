@@ -442,5 +442,38 @@ namespace ComplejoDeportivo.Tests.Application.Services
 
             result.Should().BeSameAs(list);
         }
+
+
+        [Fact]
+        public async Task ConfirmarPagoReserva_ShouldConfirmAndClearExpiration()
+        {
+            var reserva = new Reserva { ReservaId = 10, EstadoReservaId = 4, ExpiraEn = DateTime.UtcNow.AddMinutes(10) };
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(10)).ReturnsAsync(reserva);
+
+            await _service.ConfirmarPagoReserva(10, new ConfirmarPagoDTO { Monto = 500, Metodo = "MercadoPago" });
+
+            reserva.EstadoReservaId.Should().Be(1);
+            reserva.ExpiraEn.Should().BeNull();
+            _repoMock.Verify(r => r.GuardarAsync(), Times.Once);
+        }
+
+        [Fact]
+        public async Task ConfirmarPagoReserva_ShouldThrow_WhenExpired()
+        {
+            var reserva = new Reserva { ReservaId = 11, EstadoReservaId = 4, ExpiraEn = DateTime.UtcNow.AddMinutes(-5) };
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(11)).ReturnsAsync(reserva);
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() =>
+                _service.ConfirmarPagoReserva(11, new ConfirmarPagoDTO { Monto = 500, Metodo = "Efectivo" }));
+        }
+
+        [Fact]
+        public async Task ConfirmarPagoReserva_ShouldThrow_WhenReservaNotFound()
+        {
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(999)).ReturnsAsync((Reserva?)null);
+
+            await Assert.ThrowsAsync<RecursoNoEncontradoException>(() =>
+                _service.ConfirmarPagoReserva(999, new ConfirmarPagoDTO { Monto = 500, Metodo = "Efectivo" }));
+        }
     }
 }
