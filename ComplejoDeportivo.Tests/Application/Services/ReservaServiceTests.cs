@@ -562,5 +562,93 @@ namespace ComplejoDeportivo.Tests.Application.Services
 
             await Assert.ThrowsAsync<RecursoNoEncontradoException>(() => _service.CancelarReservaRecurrente(99));
         }
+
+
+        [Fact]
+        public async Task ObtenerSaldoPendiente_ShouldSubtractPaidParticipants()
+        {
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(10)).ReturnsAsync(new Reserva { ReservaId = 10, Total = 1000 });
+            _repoMock.Setup(r => r.ObtenerParticipantesPorReservaAsync(10)).ReturnsAsync(new List<ParticipanteReserva>
+            {
+                new() { MontoAsignado = 250, Pagado = true },
+                new() { MontoAsignado = 250, Pagado = false }
+            });
+
+            var saldo = await _service.ObtenerSaldoPendiente(10);
+
+            saldo.Should().Be(750);
+        }
+
+        [Fact]
+        public async Task UnirseAReservaPublica_ShouldDecrementCuposAndAddParticipante()
+        {
+            var reserva = new Reserva { ReservaId = 20, EsPublica = true, CuposDisponibles = 2 };
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(20)).ReturnsAsync(reserva);
+            _repoMock.Setup(r => r.AgregarParticipanteAsync(It.IsAny<ParticipanteReserva>()))
+                .ReturnsAsync((ParticipanteReserva p) => p);
+
+            var participante = await _service.UnirseAReservaPublica(20, 5);
+
+            reserva.CuposDisponibles.Should().Be(1);
+            participante.ClienteId.Should().Be(5);
+            _repoMock.Verify(r => r.GuardarAsync(), Times.Once);
+        }
+
+        [Fact]
+        public async Task AgregarParticipante_ShouldPersist()
+        {
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(10)).ReturnsAsync(new Reserva { ReservaId = 10 });
+            _repoMock.Setup(r => r.AgregarParticipanteAsync(It.IsAny<ParticipanteReserva>()))
+                .ReturnsAsync((ParticipanteReserva p) => p);
+
+            var result = await _service.AgregarParticipante(10, new AgregarParticipanteDTO { NombreInvitado = "Juan", MontoAsignado = 300 });
+
+            result.NombreInvitado.Should().Be("Juan");
+            result.MontoAsignado.Should().Be(300);
+        }
+
+        [Fact]
+        public async Task ObtenerReservasPublicas_ShouldReturnList()
+        {
+            var list = new List<Reserva> { new() { ReservaId = 1, EsPublica = true } };
+            _repoMock.Setup(r => r.ObtenerReservasPublicasAsync()).ReturnsAsync(list);
+
+            var result = await _service.ObtenerReservasPublicas();
+
+            result.Should().BeSameAs(list);
+        }
+
+        [Fact]
+        public async Task UnirseAReservaPublica_ShouldThrow_WhenNotPublicOrNoCupos()
+        {
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(20)).ReturnsAsync(new Reserva { ReservaId = 20, EsPublica = false, CuposDisponibles = 0 });
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() => _service.UnirseAReservaPublica(20, 5));
+        }
+
+        [Fact]
+        public async Task AgregarParticipante_ShouldThrow_WhenReservaNotFound()
+        {
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(404)).ReturnsAsync((Reserva?)null);
+
+            await Assert.ThrowsAsync<RecursoNoEncontradoException>(
+                () => _service.AgregarParticipante(404, new AgregarParticipanteDTO { NombreInvitado = "Juan", MontoAsignado = 100 }));
+        }
+
+        [Fact]
+        public async Task ObtenerSaldoPendiente_ShouldThrow_WhenReservaNotFound()
+        {
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(404)).ReturnsAsync((Reserva?)null);
+
+            await Assert.ThrowsAsync<RecursoNoEncontradoException>(() => _service.ObtenerSaldoPendiente(404));
+        }
+
+        [Fact]
+        public async Task UnirseAReservaPublica_ShouldThrow_WhenReservaNotFound()
+        {
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(404)).ReturnsAsync((Reserva?)null);
+
+            await Assert.ThrowsAsync<RecursoNoEncontradoException>(() => _service.UnirseAReservaPublica(404, 5));
+        }
     }
 }

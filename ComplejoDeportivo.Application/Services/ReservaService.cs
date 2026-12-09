@@ -194,6 +194,57 @@ namespace ComplejoDeportivo.Application.Services
             return await _repo.ObtenerGrillaDisponibilidadAsync(complejoId, fecha, _apertura, _cierre);
         }
 
+        public async Task<ParticipanteReserva> AgregarParticipante(int reservaId, AgregarParticipanteDTO dto)
+        {
+            _ = await _repo.ObtenerReservaPorIdAsync(reservaId)
+                ?? throw new RecursoNoEncontradoException($"No se encontró la reserva {reservaId}.");
+
+            return await _repo.AgregarParticipanteAsync(new ParticipanteReserva
+            {
+                ReservaId = reservaId,
+                ClienteId = dto.ClienteId,
+                NombreInvitado = dto.NombreInvitado,
+                EmailInvitado = dto.EmailInvitado,
+                MontoAsignado = dto.MontoAsignado,
+                Pagado = false
+            });
+        }
+
+        public async Task<decimal> ObtenerSaldoPendiente(int reservaId)
+        {
+            var reserva = await _repo.ObtenerReservaPorIdAsync(reservaId)
+                ?? throw new RecursoNoEncontradoException($"No se encontró la reserva {reservaId}.");
+
+            var participantes = await _repo.ObtenerParticipantesPorReservaAsync(reservaId);
+            var pagado = participantes.Where(p => p.Pagado).Sum(p => p.MontoAsignado);
+            return Math.Max(0, reserva.Total - pagado);
+        }
+
+        public async Task<List<Reserva>> ObtenerReservasPublicas()
+        {
+            return await _repo.ObtenerReservasPublicasAsync();
+        }
+
+        public async Task<ParticipanteReserva> UnirseAReservaPublica(int reservaId, int clienteId)
+        {
+            var reserva = await _repo.ObtenerReservaPorIdAsync(reservaId)
+                ?? throw new RecursoNoEncontradoException($"No se encontró la reserva {reservaId}.");
+
+            if (!reserva.EsPublica || reserva.CuposDisponibles <= 0)
+                throw new InvalidOperationException("La reserva no es pública o no tiene cupos disponibles.");
+
+            reserva.CuposDisponibles -= 1;
+            var participante = await _repo.AgregarParticipanteAsync(new ParticipanteReserva
+            {
+                ReservaId = reservaId,
+                ClienteId = clienteId,
+                MontoAsignado = 0,
+                Pagado = false
+            });
+            await _repo.GuardarAsync();
+            return participante;
+        }
+
         public async Task<ReservaRecurrente> CrearReservaRecurrente(CrearReservaRecurrenteDTO dto)
         {
             if (dto.FechaFin < dto.FechaInicio)

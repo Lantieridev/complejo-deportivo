@@ -15,6 +15,10 @@ namespace ComplejoDeportivo.Application.Services
         Task<List<CanchaDTO>> ListarCanchasPorComplejo(int complejoId);
         Task<List<HorarioLibreDTO>> ObtenerHorariosDisponiblesCancha(int canchaId, DateOnly fecha);
         Task<GrillaDisponibilidadDTO> ObtenerGrillaDisponibilidad(int complejoId, DateOnly fecha);
+        Task<ParticipanteReserva> AgregarParticipante(int reservaId, AgregarParticipanteDTO dto);
+        Task<decimal> ObtenerSaldoPendiente(int reservaId);
+        Task<List<Reserva>> ObtenerReservasPublicas();
+        Task<ParticipanteReserva> UnirseAReservaPublica(int reservaId, int clienteId);
         Task<ReservaRecurrente> CrearReservaRecurrente(CrearReservaRecurrenteDTO dto);
         Task CancelarReservaRecurrente(int reservaRecurrenteId);
         Task ConfirmarPagoReserva(int reservaId, ConfirmarPagoDTO dto);

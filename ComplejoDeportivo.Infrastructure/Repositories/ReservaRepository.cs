@@ -403,6 +403,29 @@ namespace ComplejoDeportivo.Infrastructure.Repositories
                 .ToListAsync();
         }
 
+        public async Task<ParticipanteReserva> AgregarParticipanteAsync(ParticipanteReserva participante)
+        {
+            await _contexto.ParticipanteReservas.AddAsync(participante);
+            await _contexto.SaveChangesAsync();
+            return participante;
+        }
+
+        public async Task<List<ParticipanteReserva>> ObtenerParticipantesPorReservaAsync(int reservaId)
+        {
+            return await _contexto.ParticipanteReservas
+                .Where(p => p.ReservaId == reservaId)
+                .ToListAsync();
+        }
+
+        public async Task<List<Reserva>> ObtenerReservasPublicasAsync()
+        {
+            return await _contexto.Reservas
+                .Where(r => r.EsPublica && r.CuposDisponibles > 0 && r.EstadoReservaId == 1)
+                .OrderBy(r => r.Fecha)
+                .ThenBy(r => r.HoraInicio)
+                .ToListAsync();
+        }
+
         public async Task GuardarAsync()
         {
             await _contexto.SaveChangesAsync();
