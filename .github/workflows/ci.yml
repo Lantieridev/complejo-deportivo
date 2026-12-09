@@ -29,3 +29,21 @@ jobs:
           name: coverage-report
           path: ComplejoDeportivo.Tests/coverage.json
           retention-days: 14
+
+  front-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JS syntax
+        run: |
+          for f in Front/*.js; do
+            node --check "$f"
+          done
+      - name: Validate HTML files exist and are non-empty
+        run: |
+          for f in Front/*.html; do
+            test -s "$f"
+          done
