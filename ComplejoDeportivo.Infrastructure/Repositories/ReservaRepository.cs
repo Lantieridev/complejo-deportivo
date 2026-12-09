@@ -101,13 +101,16 @@ namespace ComplejoDeportivo.Infrastructure.Repositories
         public Tarifa ObtenerTarifaVigenteEnMemoria(IEnumerable<Tarifa> tarifas, int canchaId, DateOnly fecha, TimeOnly hora)
         {
             bool requiereLuz = hora >= _horaLuz;
+            int diaSemana = (int)fecha.DayOfWeek;
 
             var tarifa = tarifas
                 .Where(t => t.CanchaId == canchaId 
                             && t.EsActual 
                             && t.ContratoLuz == requiereLuz 
-                            && t.FechaVigencia <= fecha)
-                .OrderByDescending(t => t.FechaVigencia)
+                            && t.FechaVigencia <= fecha
+                            && (t.DiaSemana == diaSemana || t.DiaSemana == null))
+                .OrderByDescending(t => t.DiaSemana.HasValue)
+                .ThenByDescending(t => t.FechaVigencia)
                 .FirstOrDefault();
 
             if (tarifa == null && requiereLuz)
