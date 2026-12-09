@@ -363,5 +363,22 @@ namespace ComplejoDeportivo.Tests.Application.Services
 
             await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CrearReserva(dto));
         }
+
+        [Fact]
+        public async Task MarcarAusente_ShouldThrow_WhenReservaNotFound()
+        {
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(999)).ReturnsAsync((Reserva?)null);
+
+            await Assert.ThrowsAsync<RecursoNoEncontradoException>(() => _service.MarcarAusente(999));
+        }
+
+        [Fact]
+        public async Task MarcarAusente_ShouldThrow_WhenEstadoNotFound()
+        {
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(10)).ReturnsAsync(new Reserva { ReservaId = 10 });
+            _repoMock.Setup(r => r.ObtenerEstadoReservaIdPorNombreAsync("Ausente")).ReturnsAsync((int?)null);
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() => _service.MarcarAusente(10));
+        }
     }
 }

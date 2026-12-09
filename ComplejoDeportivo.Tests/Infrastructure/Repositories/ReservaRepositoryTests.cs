@@ -536,6 +536,19 @@ namespace ComplejoDeportivo.Tests.Infrastructure.Repositories
             canchaGrilla.Bloques[0].Disponible.Should().BeFalse(); // 08:00-09:00 reserved
             canchaGrilla.Bloques[1].Disponible.Should().BeTrue();  // 09:00-10:00 free
             canchaGrilla.Bloques[2].Disponible.Should().BeFalse(); // 10:00-11:00 blocked
+        public async Task ObtenerEstadoReservaIdPorNombreAsync_ReturnsId_WhenExists()
+        {
+            var id = await _repository.ObtenerEstadoReservaIdPorNombreAsync("Ausente");
+            id.Should().NotBeNull();
+        }
+
+        [Fact]
+        public async Task ObtenerClientePorIdAsync_ReturnsCliente_WhenExists()
+        {
+            var (clienteId, _) = await CrearClienteYEstadoAsync();
+            var cliente = await _repository.ObtenerClientePorIdAsync(clienteId);
+            cliente.Should().NotBeNull();
+            cliente!.ClienteId.Should().Be(clienteId);
         }
     }
 }
