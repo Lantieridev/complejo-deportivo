@@ -473,5 +473,69 @@ namespace ComplejoDeportivo.Tests.Infrastructure.Repositories
 
             result.Precio.Should().Be(77);
         }
+
+        [Fact]
+        public async Task ObtenerGrillaDisponibilidadAsync_EmptyComplejo_ReturnsEmptyCanchas()
+        {
+            var fecha = new DateOnly(2026, 12, 10);
+            var result = await _repository.ObtenerGrillaDisponibilidadAsync(99999, fecha, new TimeOnly(8, 0), new TimeOnly(10, 0));
+
+            result.ComplejoId.Should().Be(99999);
+            result.Fecha.Should().Be(fecha);
+            result.Canchas.Should().BeEmpty();
+        }
+
+        [Fact]
+        public async Task ObtenerGrillaDisponibilidadAsync_WithReservationsAndBloqueos_MarksSlotsCorrectly()
+        {
+            var cancha = await CrearCanchaAsync("Cancha Grilla");
+            var fecha = new DateOnly(2026, 12, 11);
+            var (clienteId, estadoId) = await CrearClienteYEstadoAsync();
+
+            var reserva = new Reserva
+            {
+                ClienteId = clienteId,
+                Fecha = fecha,
+                FechaCreacion = DateTime.UtcNow,
+                Ambito = "Web",
+                HoraInicio = new TimeOnly(8, 0),
+                HoraFin = new TimeOnly(9, 0),
+                EstadoReservaId = estadoId,
+                Total = 100
+            };
+            await _context.Reservas.AddAsync(reserva);
+            await _context.SaveChangesAsync();
+
+            var tarifa = new Tarifa { CanchaId = cancha.CanchaId, Precio = 100, FechaVigencia = new DateOnly(2020, 1, 1), EsActual = true, ContratoLuz = false };
+            await _context.Tarifas.AddAsync(tarifa);
+            await _context.SaveChangesAsync();
+
+            await _context.DetalleReservas.AddAsync(new DetalleReserva
+            {
+                ReservaId = reserva.ReservaId,
+                CanchaId = cancha.CanchaId,
+                TarifaHoraId = tarifa.TarifaId,
+                CantidadHoras = 1,
+                Subtotal = 100
+            });
+
+            await _context.BloqueoCanchas.AddAsync(new BloqueoCancha
+            {
+                CanchaId = cancha.CanchaId,
+                Fecha = fecha,
+                HoraInicio = new TimeOnly(10, 0),
+                HoraFin = new TimeOnly(11, 0),
+                Motivo = "Mantenimiento"
+            });
+            await _context.SaveChangesAsync();
+
+            var result = await _repository.ObtenerGrillaDisponibilidadAsync(cancha.ComplejoId, fecha, new TimeOnly(8, 0), new TimeOnly(11, 0));
+
+            var canchaGrilla = result.Canchas.Should().ContainSingle(c => c.CanchaId == cancha.CanchaId).Subject;
+            canchaGrilla.Bloques.Should().HaveCount(3);
+            canchaGrilla.Bloques[0].Disponible.Should().BeFalse(); // 08:00-09:00 reserved
+            canchaGrilla.Bloques[1].Disponible.Should().BeTrue();  // 09:00-10:00 free
+            canchaGrilla.Bloques[2].Disponible.Should().BeFalse(); // 10:00-11:00 blocked
+        }
     }
 }

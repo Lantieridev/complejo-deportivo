@@ -173,5 +173,10 @@ namespace ComplejoDeportivo.Application.Services
         {
             return await _repo.ObtenerHorariosDisponiblesCanchaAsync(canchaId, fecha, _apertura, _cierre);
         }
+
+        public async Task<GrillaDisponibilidadDTO> ObtenerGrillaDisponibilidad(int complejoId, DateOnly fecha)
+        {
+            return await _repo.ObtenerGrillaDisponibilidadAsync(complejoId, fecha, _apertura, _cierre);
+        }
     }
 }

@@ -50,6 +50,16 @@ namespace ComplejoDeportivo.Api.Controllers
             return Ok(horarios);
         }
 
+        [HttpGet("disponibilidad/grilla")]
+        [AllowAnonymous]
+        public async Task<ActionResult<GrillaDisponibilidadDTO>> GetGrillaDisponibilidad(
+            [FromQuery] int complejoId,
+            [FromQuery] DateOnly fecha)
+        {
+            var grilla = await _reservaService.ObtenerGrillaDisponibilidad(complejoId, fecha);
+            return Ok(grilla);
+        }
+
         [HttpPost]
         [Authorize(Roles = "Cliente,Admin,Empleado")]
         public async Task<ActionResult<ReservaDTO>> CrearReserva([FromBody] CrearReservaDTO dto) // <--- [FromBody]

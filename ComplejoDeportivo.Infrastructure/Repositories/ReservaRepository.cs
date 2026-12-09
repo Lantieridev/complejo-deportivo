@@ -273,6 +273,74 @@ namespace ComplejoDeportivo.Infrastructure.Repositories
             return resultado;
         }
 
+        public async Task<GrillaDisponibilidadDTO> ObtenerGrillaDisponibilidadAsync(int complejoId, DateOnly fecha, TimeOnly apertura, TimeOnly cierre)
+        {
+            var canchas = await _contexto.Canchas
+                .Where(c => c.ComplejoId == complejoId)
+                .OrderBy(c => c.CanchaId)
+                .Select(c => new { c.CanchaId, c.Nombre })
+                .ToListAsync();
+
+            var canchaIds = canchas.Select(c => c.CanchaId).ToList();
+
+            var reservasOcupadas = canchaIds.Count == 0
+                ? new List<(int CanchaId, TimeOnly HoraInicio, TimeOnly HoraFin)>()
+                : (await (from r in _contexto.Reservas
+                          join d in _contexto.DetalleReservas on r.ReservaId equals d.ReservaId
+                          where canchaIds.Contains(d.CanchaId)
+                                && r.Fecha == fecha
+                                && r.EstadoReservaId != 2
+                          select new { d.CanchaId, r.HoraInicio, r.HoraFin })
+                          .ToListAsync())
+                          .Select(x => (x.CanchaId, x.HoraInicio, x.HoraFin))
+                          .ToList();
+
+            var bloqueos = canchaIds.Count == 0
+                ? new List<(int CanchaId, TimeOnly HoraInicio, TimeOnly HoraFin)>()
+                : (await _contexto.BloqueoCanchas
+                          .Where(b => canchaIds.Contains(b.CanchaId) && b.Fecha == fecha)
+                          .Select(b => new { b.CanchaId, b.HoraInicio, b.HoraFin })
+                          .ToListAsync())
+                          .Select(x => (x.CanchaId, x.HoraInicio, x.HoraFin))
+                          .ToList();
+
+            var canchasGrilla = canchas.Select(c =>
+            {
+                var ocupadosCancha = reservasOcupadas
+                    .Where(r => r.CanchaId == c.CanchaId)
+                    .Concat(bloqueos.Where(b => b.CanchaId == c.CanchaId))
+                    .ToList();
+                var bloques = new List<BloqueHorarioGrillaDTO>();
+
+                for (TimeOnly hora = apertura; hora.AddHours(1) <= cierre; hora = hora.AddHours(1))
+                {
+                    TimeOnly siguiente = hora.AddHours(1);
+                    bool ocupado = ocupadosCancha.Any(o => hora < o.HoraFin && siguiente > o.HoraInicio);
+
+                    bloques.Add(new BloqueHorarioGrillaDTO
+                    {
+                        HoraInicio = hora,
+                        HoraFin = siguiente,
+                        Disponible = !ocupado
+                    });
+                }
+
+                return new CanchaGrillaDTO
+                {
+                    CanchaId = c.CanchaId,
+                    Nombre = c.Nombre,
+                    Bloques = bloques
+                };
+            }).ToList();
+
+            return new GrillaDisponibilidadDTO
+            {
+                ComplejoId = complejoId,
+                Fecha = fecha,
+                Canchas = canchasGrilla
+            };
+        }
+
         public async Task GuardarAsync()
         {
             await _contexto.SaveChangesAsync();
