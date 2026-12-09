@@ -174,6 +174,44 @@ namespace ComplejoDeportivo.Tests.Application.Services
             // Assert
             await action.Should().ThrowAsync<Exception>().WithMessage("El email ya está registrado por otro cliente.");
         }
+
+        [Fact]
+        public async Task UpdateAsync_DuplicateEmailByOtherUsuario_ShouldThrowException()
+        {
+            var usuarioRepoMock = new Mock<IUsuarioRepository>();
+            var service = new ClienteService(_clienteRepoMock.Object, usuarioRepoMock.Object);
+            var existingCliente = new Cliente { ClienteId = 1, Email = "old@test.com" };
+            var updateDto = new ActualizarClienteDTO { Nombre = "Test", Apellido = "Test", Email = "admin@test.com" };
+
+            _clienteRepoMock.Setup(repo => repo.GetByIdAsync(1)).ReturnsAsync(existingCliente);
+            _clienteRepoMock.Setup(repo => repo.GetByEmailAsync("admin@test.com")).ReturnsAsync((Cliente?)null);
+            usuarioRepoMock.Setup(repo => repo.GetByEmailAsync("admin@test.com"))
+                .ReturnsAsync(new Usuario { UsuarioId = 99, Email = "admin@test.com" });
+
+            Func<Task> action = async () => await service.UpdateAsync(1, updateDto);
+
+            await action.Should().ThrowAsync<Exception>().WithMessage("El email ya está registrado por otro usuario.");
+        }
+
+        [Fact]
+        public async Task UpdateAsync_EmailChanged_WhenUsuarioNotFound_ShouldStillUpdateCliente()
+        {
+            var usuarioRepoMock = new Mock<IUsuarioRepository>();
+            var service = new ClienteService(_clienteRepoMock.Object, usuarioRepoMock.Object);
+            var existingCliente = new Cliente { ClienteId = 1, Email = "old@test.com" };
+            var updateDto = new ActualizarClienteDTO { Nombre = "Test", Apellido = "Test", Email = "new@test.com" };
+
+            _clienteRepoMock.Setup(repo => repo.GetByIdAsync(1)).ReturnsAsync(existingCliente);
+            _clienteRepoMock.Setup(repo => repo.GetByEmailAsync("new@test.com")).ReturnsAsync((Cliente?)null);
+            _clienteRepoMock.Setup(repo => repo.UpdateAsync(It.IsAny<Cliente>())).ReturnsAsync(true);
+            usuarioRepoMock.Setup(repo => repo.GetByEmailAsync("new@test.com")).ReturnsAsync((Usuario?)null);
+            usuarioRepoMock.Setup(repo => repo.GetByEmailAsync("old@test.com")).ReturnsAsync((Usuario?)null);
+
+            await service.UpdateAsync(1, updateDto);
+
+            _clienteRepoMock.Verify(repo => repo.UpdateAsync(It.Is<Cliente>(c => c.Email == "new@test.com")), Times.Once);
+            usuarioRepoMock.Verify(repo => repo.UpdateAsync(It.IsAny<Usuario>()), Times.Never);
+        }
         
         [Fact]
         public async Task UpdateAsync_DuplicateEmailBySameClient_ShouldSucceed()
