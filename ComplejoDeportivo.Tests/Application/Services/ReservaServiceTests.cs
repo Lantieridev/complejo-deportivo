@@ -330,6 +330,9 @@ namespace ComplejoDeportivo.Tests.Application.Services
             var result = await _service.ObtenerGrillaDisponibilidad(1, grilla.Fecha);
 
             result.Should().BeSameAs(grilla);
+        }
+
+        [Fact]
         public async Task MarcarAusente_ShouldIncrementAusenciasAndBlockAfterThreshold()
         {
             var cliente = new Cliente { ClienteId = 1, CantidadAusencias = 2 };

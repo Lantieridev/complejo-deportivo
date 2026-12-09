@@ -63,6 +63,9 @@ namespace ComplejoDeportivo.Tests.Api.Controllers
 
             var ok = result.Result.Should().BeOfType<OkObjectResult>().Subject;
             ok.Value.Should().BeEquivalentTo(expected);
+        }
+
+        [Fact]
         public async Task MarcarAusente_ReturnsOk()
         {
             var serviceMock = new Mock<IReservaService>();

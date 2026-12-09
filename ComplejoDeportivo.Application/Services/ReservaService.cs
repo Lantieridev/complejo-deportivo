@@ -181,6 +181,8 @@ namespace ComplejoDeportivo.Application.Services
         public async Task<GrillaDisponibilidadDTO> ObtenerGrillaDisponibilidad(int complejoId, DateOnly fecha)
         {
             return await _repo.ObtenerGrillaDisponibilidadAsync(complejoId, fecha, _apertura, _cierre);
+        }
+
         public async Task MarcarAusente(int reservaId)
         {
             var reserva = await _repo.ObtenerReservaPorIdAsync(reservaId)
