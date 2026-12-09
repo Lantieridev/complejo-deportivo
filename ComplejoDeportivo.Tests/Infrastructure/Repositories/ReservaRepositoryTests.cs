@@ -541,8 +541,13 @@ namespace ComplejoDeportivo.Tests.Infrastructure.Repositories
         [Fact]
         public async Task ObtenerEstadoReservaIdPorNombreAsync_ReturnsId_WhenExists()
         {
+            // InitializeAsync wipes EstadoReserva, so the migration-added row is gone: seed it here.
+            var ausente = new EstadoReserva { Nombre = "Ausente" };
+            await _context.EstadoReservas.AddAsync(ausente);
+            await _context.SaveChangesAsync();
+
             var id = await _repository.ObtenerEstadoReservaIdPorNombreAsync("Ausente");
-            id.Should().NotBeNull();
+            id.Should().Be(ausente.EstadoReservaId);
         }
 
         [Fact]
