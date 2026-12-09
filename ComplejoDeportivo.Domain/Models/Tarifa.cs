@@ -19,6 +19,8 @@ public partial class Tarifa
 
     public bool EsActual { get; set; }
 
+    public int? DiaSemana { get; set; }
+
     public virtual Cancha Cancha { get; set; }
 
     public virtual ICollection<DetalleReserva> DetalleReservas { get; set; } = new List<DetalleReserva>();

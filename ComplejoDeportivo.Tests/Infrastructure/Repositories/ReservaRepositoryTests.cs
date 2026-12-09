@@ -558,5 +558,20 @@ namespace ComplejoDeportivo.Tests.Infrastructure.Repositories
             cliente.Should().NotBeNull();
             cliente!.ClienteId.Should().Be(clienteId);
         }
+
+        [Fact]
+        public void ObtenerTarifaVigenteEnMemoria_WithDiaSemana_PrefersDaySpecificTarifa()
+        {
+            var saturday = new DateOnly(2026, 12, 12); // DayOfWeek.Saturday == 6
+            var tarifas = new List<Tarifa>
+            {
+                new() { CanchaId = 1, EsActual = true, ContratoLuz = false, FechaVigencia = new DateOnly(2020, 1, 1), DiaSemana = null, Precio = 100 },
+                new() { CanchaId = 1, EsActual = true, ContratoLuz = false, FechaVigencia = new DateOnly(2020, 1, 1), DiaSemana = (int)DayOfWeek.Saturday, Precio = 150 }
+            };
+
+            var result = _repository.ObtenerTarifaVigenteEnMemoria(tarifas, 1, saturday, new TimeOnly(12, 0));
+
+            result.Precio.Should().Be(150);
+        }
     }
 }
