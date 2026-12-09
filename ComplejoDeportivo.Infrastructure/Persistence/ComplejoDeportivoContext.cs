@@ -821,6 +821,8 @@ public partial class ComplejoDeportivoContext : DbContext
                 .HasForeignKey(d => d.EmpleadoId)
                 .HasConstraintName("FK__Usuario__Emplead__3B40CD36");
         });
+        modelBuilder.Entity<ReservaRecurrente>().ToTable("ReservaRecurrente");
+
 
         modelBuilder.Entity<ListaEspera>().ToTable("ListaEspera");
 
@@ -828,4 +830,7 @@ public partial class ComplejoDeportivoContext : DbContext
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+
+
+    public virtual DbSet<ReservaRecurrente> ReservaRecurrentes { get; set; }
 }

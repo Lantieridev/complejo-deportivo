@@ -34,4 +34,7 @@ public partial class Reserva
     public virtual EstadoReserva EstadoReserva { get; set; }
 
     public virtual ICollection<FacturaDetalle> FacturaDetalles { get; set; } = new List<FacturaDetalle>();
+
+    public int? ReservaRecurrenteId { get; set; }
+
 }

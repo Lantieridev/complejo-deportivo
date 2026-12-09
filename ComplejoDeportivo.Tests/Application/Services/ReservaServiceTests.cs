@@ -475,5 +475,92 @@ namespace ComplejoDeportivo.Tests.Application.Services
             await Assert.ThrowsAsync<RecursoNoEncontradoException>(() =>
                 _service.ConfirmarPagoReserva(999, new ConfirmarPagoDTO { Monto = 500, Metodo = "Efectivo" }));
         }
+
+
+        [Fact]
+        public async Task CrearReservaRecurrente_ShouldCreateSeriesAndInstances()
+        {
+            var dto = new CrearReservaRecurrenteDTO
+            {
+                ClienteId = 1,
+                CanchaId = 2,
+                DiaSemana = (int)DayOfWeek.Monday,
+                HoraInicio = new TimeOnly(19, 0),
+                HoraFin = new TimeOnly(20, 0),
+                FechaInicio = new DateOnly(2026, 12, 14), // Monday
+                FechaFin = new DateOnly(2026, 12, 21)     // Next Monday
+            };
+            _repoMock.Setup(r => r.ExisteReservaSuperpuestaAsync(2, It.IsAny<DateOnly>(), dto.HoraInicio, dto.HoraFin)).ReturnsAsync(false);
+            _repoMock.Setup(r => r.AgregarReservaRecurrenteAsync(It.IsAny<ReservaRecurrente>())).ReturnsAsync((ReservaRecurrente s) => s);
+
+            var serie = await _service.CrearReservaRecurrente(dto);
+
+            serie.Activa.Should().BeTrue();
+            _repoMock.Verify(r => r.AgregarReserva(It.IsAny<Reserva>()), Times.Exactly(2));
+            _repoMock.Verify(r => r.GuardarAsync(), Times.Once);
+        }
+
+        [Fact]
+        public async Task CrearReservaRecurrente_ShouldThrow_WhenFechaFinBeforeFechaInicio()
+        {
+            var dto = new CrearReservaRecurrenteDTO { FechaInicio = new DateOnly(2026, 12, 21), FechaFin = new DateOnly(2026, 12, 14) };
+            await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CrearReservaRecurrente(dto));
+        }
+
+        [Fact]
+        public async Task CrearReservaRecurrente_ShouldThrow_WhenOverlap()
+        {
+            var dto = new CrearReservaRecurrenteDTO
+            {
+                CanchaId = 2,
+                DiaSemana = (int)DayOfWeek.Monday,
+                HoraInicio = new TimeOnly(19, 0),
+                HoraFin = new TimeOnly(20, 0),
+                FechaInicio = new DateOnly(2026, 12, 14),
+                FechaFin = new DateOnly(2026, 12, 14)
+            };
+            _repoMock.Setup(r => r.ExisteReservaSuperpuestaAsync(2, dto.FechaInicio, dto.HoraInicio, dto.HoraFin)).ReturnsAsync(true);
+
+            await Assert.ThrowsAsync<ReservaSuperpuestaException>(() => _service.CrearReservaRecurrente(dto));
+        }
+
+        [Fact]
+        public async Task CancelarReservaRecurrente_ShouldDeactivateAndCancelFuture()
+        {
+            var serie = new ReservaRecurrente { ReservaRecurrenteId = 1, Activa = true };
+            var futura = new Reserva { ReservaId = 10, Fecha = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(5)), EstadoReservaId = 1 };
+            _repoMock.Setup(r => r.ObtenerReservaRecurrentePorIdAsync(1)).ReturnsAsync(serie);
+            _repoMock.Setup(r => r.ObtenerReservasPorSerieAsync(1)).ReturnsAsync(new List<Reserva> { futura });
+
+            await _service.CancelarReservaRecurrente(1);
+
+            serie.Activa.Should().BeFalse();
+            futura.EstadoReservaId.Should().Be(2);
+            _repoMock.Verify(r => r.GuardarAsync(), Times.Once);
+        }
+
+        [Fact]
+        public async Task CancelarReservaRecurrente_ShouldLeavePastAndNonConfirmedReservationsUntouched()
+        {
+            var serie = new ReservaRecurrente { ReservaRecurrenteId = 2, Activa = true };
+            var pasada = new Reserva { ReservaId = 11, Fecha = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-5)), EstadoReservaId = 1 };
+            var futuraYaCancelada = new Reserva { ReservaId = 12, Fecha = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(5)), EstadoReservaId = 2 };
+            _repoMock.Setup(r => r.ObtenerReservaRecurrentePorIdAsync(2)).ReturnsAsync(serie);
+            _repoMock.Setup(r => r.ObtenerReservasPorSerieAsync(2)).ReturnsAsync(new List<Reserva> { pasada, futuraYaCancelada });
+
+            await _service.CancelarReservaRecurrente(2);
+
+            serie.Activa.Should().BeFalse();
+            pasada.EstadoReservaId.Should().Be(1);
+            futuraYaCancelada.EstadoReservaId.Should().Be(2);
+        }
+
+        [Fact]
+        public async Task CancelarReservaRecurrente_ShouldThrow_WhenSerieNotFound()
+        {
+            _repoMock.Setup(r => r.ObtenerReservaRecurrentePorIdAsync(99)).ReturnsAsync((ReservaRecurrente?)null);
+
+            await Assert.ThrowsAsync<RecursoNoEncontradoException>(() => _service.CancelarReservaRecurrente(99));
+        }
     }
 }

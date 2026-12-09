@@ -22,6 +22,9 @@ namespace ComplejoDeportivo.Application.Repositories
         Task<List<CanchaDTO>> ObtenerCanchasPorComplejoAsync(int complejoId);
         Task<List<HorarioLibreDTO>> ObtenerHorariosDisponiblesCanchaAsync(int canchaId, DateOnly fecha, TimeOnly apertura, TimeOnly cierre);
         Task<GrillaDisponibilidadDTO> ObtenerGrillaDisponibilidadAsync(int complejoId, DateOnly fecha, TimeOnly apertura, TimeOnly cierre);
+        Task<ReservaRecurrente> AgregarReservaRecurrenteAsync(ReservaRecurrente serie);
+        Task<ReservaRecurrente?> ObtenerReservaRecurrentePorIdAsync(int id);
+        Task<List<Reserva>> ObtenerReservasPorSerieAsync(int reservaRecurrenteId);
         Task<int?> ObtenerEstadoReservaIdPorNombreAsync(string nombre);
         Task<Cliente?> ObtenerClientePorIdAsync(int clienteId);
         Task<ListaEspera> AgregarListaEsperaAsync(ListaEspera item);
