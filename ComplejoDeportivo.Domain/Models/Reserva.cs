@@ -25,6 +25,8 @@ public partial class Reserva
 
     public decimal Total { get; set; }
 
+    public DateTime? ExpiraEn { get; set; }
+
     public virtual Cliente Cliente { get; set; }
 
     public virtual ICollection<DetalleReserva> DetalleReservas { get; set; } = new List<DetalleReserva>();

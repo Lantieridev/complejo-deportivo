@@ -194,6 +194,19 @@ namespace ComplejoDeportivo.Application.Services
             return await _repo.ObtenerGrillaDisponibilidadAsync(complejoId, fecha, _apertura, _cierre);
         }
 
+        public async Task ConfirmarPagoReserva(int reservaId, ConfirmarPagoDTO dto)
+        {
+            var reserva = await _repo.ObtenerReservaPorIdAsync(reservaId)
+                ?? throw new RecursoNoEncontradoException($"No se encontró la reserva con ID {reservaId}.");
+
+            if (reserva.ExpiraEn.HasValue && reserva.ExpiraEn.Value < DateTime.UtcNow)
+                throw new InvalidOperationException("La reserva pendiente de pago ha expirado.");
+
+            reserva.EstadoReservaId = 1; // Confirmada
+            reserva.ExpiraEn = null;
+            await _repo.GuardarAsync();
+        }
+
         public async Task MarcarAusente(int reservaId)
         {
             var reserva = await _repo.ObtenerReservaPorIdAsync(reservaId)

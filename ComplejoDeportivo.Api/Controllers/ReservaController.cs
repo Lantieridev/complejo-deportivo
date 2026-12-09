@@ -60,6 +60,17 @@ namespace ComplejoDeportivo.Api.Controllers
             return Ok(grilla);
         }
 
+        [HttpPost("{id}/confirmar-pago")]
+        [Authorize(Roles = "Cliente,Admin,Empleado")]
+        public async Task<IActionResult> ConfirmarPago(int id, [FromBody] ConfirmarPagoDTO dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            await _reservaService.ConfirmarPagoReserva(id, dto);
+            return Ok(new { mensaje = "Pago confirmado y reserva confirmada." });
+        }
+
         [HttpPut("{id}/ausente")]
         [Authorize(Roles = "Admin,Empleado")]
         public async Task<IActionResult> MarcarAusente(int id)
