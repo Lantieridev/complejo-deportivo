@@ -66,6 +66,19 @@ namespace ComplejoDeportivo.Tests.Api.Controllers
         }
 
         [Fact]
+        public async Task MarcarAusente_ReturnsOk()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            serviceMock.Setup(s => s.MarcarAusente(10)).Returns(Task.CompletedTask);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal(), serviceMock);
+            var result = await controller.MarcarAusente(10);
+
+            result.Should().BeOfType<OkObjectResult>();
+            serviceMock.Verify(s => s.MarcarAusente(10), Times.Once);
+        }
+
+        [Fact]
         public async Task GetReservasCliente_ClienteRoleWithoutEmailClaim_ReturnsUnauthorized()
         {
             var repo = new Mock<IUsuarioRepository>();

@@ -26,6 +26,10 @@ namespace ComplejoDeportivo.Application.Services
 
         public async Task<ReservaDTO> CrearReserva(CrearReservaDTO dto)
         {
+            var cliente = await _repo.ObtenerClientePorIdAsync(dto.ClienteId);
+            if (cliente != null && cliente.BloqueadoHasta.HasValue && cliente.BloqueadoHasta.Value > DateTime.UtcNow)
+                throw new InvalidOperationException("El cliente se encuentra bloqueado temporalmente por ausencias reiteradas.");
+
             if (dto.CanchaIds == null || !dto.CanchaIds.Any())
                 throw new Exception("Debe seleccionar al menos una cancha.");
 
@@ -177,6 +181,29 @@ namespace ComplejoDeportivo.Application.Services
         public async Task<GrillaDisponibilidadDTO> ObtenerGrillaDisponibilidad(int complejoId, DateOnly fecha)
         {
             return await _repo.ObtenerGrillaDisponibilidadAsync(complejoId, fecha, _apertura, _cierre);
+        }
+
+        public async Task MarcarAusente(int reservaId)
+        {
+            var reserva = await _repo.ObtenerReservaPorIdAsync(reservaId)
+                ?? throw new RecursoNoEncontradoException($"No se encontró la reserva con ID {reservaId}.");
+
+            var estadoAusenteId = await _repo.ObtenerEstadoReservaIdPorNombreAsync("Ausente")
+                ?? throw new InvalidOperationException("El estado 'Ausente' no está configurado en el sistema.");
+
+            reserva.EstadoReservaId = estadoAusenteId;
+
+            var cliente = await _repo.ObtenerClientePorIdAsync(reserva.ClienteId);
+            if (cliente != null)
+            {
+                cliente.CantidadAusencias += 1;
+                if (cliente.CantidadAusencias >= 3)
+                {
+                    cliente.BloqueadoHasta = DateTime.UtcNow.AddDays(7);
+                }
+            }
+
+            await _repo.GuardarAsync();
         }
     }
 }
