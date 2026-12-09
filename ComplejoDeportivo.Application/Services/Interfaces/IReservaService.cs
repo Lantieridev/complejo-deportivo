@@ -16,5 +16,8 @@ namespace ComplejoDeportivo.Application.Services
         Task<List<HorarioLibreDTO>> ObtenerHorariosDisponiblesCancha(int canchaId, DateOnly fecha);
         Task<GrillaDisponibilidadDTO> ObtenerGrillaDisponibilidad(int complejoId, DateOnly fecha);
         Task MarcarAusente(int reservaId);
+
+        Task<ListaEspera> SuscribirListaEspera(SuscribirListaEsperaDTO dto);
+        Task<List<ListaEspera>> ObtenerListaEsperaPorCliente(int clienteId);
     }
 }

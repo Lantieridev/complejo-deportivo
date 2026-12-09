@@ -383,5 +383,64 @@ namespace ComplejoDeportivo.Tests.Application.Services
 
             await Assert.ThrowsAsync<InvalidOperationException>(() => _service.MarcarAusente(10));
         }
+
+        [Fact]
+        public async Task SuscribirListaEspera_ShouldPersistEntry()
+        {
+            var dto = new SuscribirListaEsperaDTO
+            {
+                ClienteId = 1,
+                CanchaId = 2,
+                Fecha = new DateOnly(2026, 12, 15),
+                HoraInicio = new TimeOnly(18, 0),
+                HoraFin = new TimeOnly(19, 0)
+            };
+            _repoMock.Setup(r => r.AgregarListaEsperaAsync(It.IsAny<ListaEspera>()))
+                .ReturnsAsync((ListaEspera l) => l);
+
+            var result = await _service.SuscribirListaEspera(dto);
+
+            result.ClienteId.Should().Be(1);
+            result.CanchaId.Should().Be(2);
+            result.Notificado.Should().BeFalse();
+        }
+
+        [Fact]
+        public async Task CancelarReserva_ShouldNotifyMatchingListaEspera()
+        {
+            var fecha = DateOnly.FromDateTime(DateTime.Now.AddDays(3));
+            var reserva = new Reserva
+            {
+                ReservaId = 5,
+                ClienteId = 1,
+                EstadoReservaId = 1,
+                Fecha = fecha,
+                HoraInicio = new TimeOnly(18, 0),
+                HoraFin = new TimeOnly(19, 0),
+                DetalleReservas = new List<DetalleReserva> { new() { CanchaId = 2 } }
+            };
+            var espera = new ListaEspera { ListaEsperaId = 1, ClienteId = 9, CanchaId = 2, Fecha = fecha, Notificado = false };
+
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(5)).ReturnsAsync(reserva);
+            _repoMock.Setup(r => r.ObtenerListaEsperaCoincidenteAsync(It.IsAny<IEnumerable<int>>(), fecha, reserva.HoraInicio, reserva.HoraFin))
+                .ReturnsAsync(new List<ListaEspera> { espera });
+
+            var ok = await _service.CancelarReserva(new CancelarReservaDTO { ReservaId = 5, ClienteId = 1 });
+
+            ok.Should().BeTrue();
+            espera.Notificado.Should().BeTrue();
+            _repoMock.Verify(r => r.GuardarAsync(), Times.Once);
+        }
+
+        [Fact]
+        public async Task ObtenerListaEsperaPorCliente_ShouldReturnList()
+        {
+            var list = new List<ListaEspera> { new() { ListaEsperaId = 1, ClienteId = 5 } };
+            _repoMock.Setup(r => r.ObtenerListaEsperaPorClienteAsync(5)).ReturnsAsync(list);
+
+            var result = await _service.ObtenerListaEsperaPorCliente(5);
+
+            result.Should().BeSameAs(list);
+        }
     }
 }

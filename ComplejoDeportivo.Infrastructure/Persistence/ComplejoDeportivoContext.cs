@@ -20,6 +20,8 @@ public partial class ComplejoDeportivoContext : DbContext
 
     public virtual DbSet<BloqueoCancha> BloqueoCanchas { get; set; }
 
+    public virtual DbSet<ListaEspera> ListaEsperas { get; set; }
+
     public virtual DbSet<CalendarioFeriado> CalendarioFeriados { get; set; }
 
     public virtual DbSet<Cancha> Canchas { get; set; }
@@ -819,6 +821,8 @@ public partial class ComplejoDeportivoContext : DbContext
                 .HasForeignKey(d => d.EmpleadoId)
                 .HasConstraintName("FK__Usuario__Emplead__3B40CD36");
         });
+
+        modelBuilder.Entity<ListaEspera>().ToTable("ListaEspera");
 
         OnModelCreatingPartial(modelBuilder);
     }

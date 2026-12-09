@@ -573,5 +573,29 @@ namespace ComplejoDeportivo.Tests.Infrastructure.Repositories
 
             result.Precio.Should().Be(150);
         }
+
+        public async Task ListaEspera_AgregarObtenerYCoincidente_Works()
+        {
+            var fecha = new DateOnly(2026, 12, 20);
+            var item = new ListaEspera
+            {
+                ClienteId = 1,
+                CanchaId = 2,
+                Fecha = fecha,
+                HoraInicio = new TimeOnly(18, 0),
+                HoraFin = new TimeOnly(19, 0),
+                Notificado = false,
+                FechaCreacion = DateTime.UtcNow
+            };
+
+            var saved = await _repository.AgregarListaEsperaAsync(item);
+            saved.ListaEsperaId.Should().BeGreaterThan(0);
+
+            var byCliente = await _repository.ObtenerListaEsperaPorClienteAsync(1);
+            byCliente.Should().Contain(l => l.ListaEsperaId == saved.ListaEsperaId);
+
+            var matching = await _repository.ObtenerListaEsperaCoincidenteAsync(new[] { 2 }, fecha, new TimeOnly(18, 0), new TimeOnly(19, 0));
+            matching.Should().Contain(l => l.ListaEsperaId == saved.ListaEsperaId);
+        }
     }
 }
