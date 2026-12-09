@@ -268,5 +268,44 @@ namespace ComplejoDeportivo.Tests.Api.Controllers
 
             result.Should().BeOfType<BadRequestObjectResult>();
         }
+
+        [Fact]
+        public async Task CrearReservaRecurrente_ReturnsOk()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            var dto = new CrearReservaRecurrenteDTO { ClienteId = 1, CanchaId = 2, DiaSemana = 1, HoraInicio = new TimeOnly(19, 0), HoraFin = new TimeOnly(20, 0), FechaInicio = new DateOnly(2026, 12, 14), FechaFin = new DateOnly(2026, 12, 21) };
+            var serie = new ReservaRecurrente { ReservaRecurrenteId = 1, Activa = true };
+            serviceMock.Setup(s => s.CrearReservaRecurrente(dto)).ReturnsAsync(serie);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal(), serviceMock);
+            var result = await controller.CrearReservaRecurrente(dto);
+
+            var ok = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+            ok.Value.Should().BeSameAs(serie);
+        }
+
+        [Fact]
+        public async Task CrearReservaRecurrente_InvalidModelState_ReturnsBadRequest()
+        {
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal());
+            controller.ModelState.AddModelError("ClienteId", "Required");
+
+            var result = await controller.CrearReservaRecurrente(new CrearReservaRecurrenteDTO());
+
+            result.Result.Should().BeOfType<BadRequestObjectResult>();
+        }
+
+        [Fact]
+        public async Task CancelarReservaRecurrente_ReturnsOk()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            serviceMock.Setup(s => s.CancelarReservaRecurrente(1)).Returns(Task.CompletedTask);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), new ClaimsPrincipal(), serviceMock);
+            var result = await controller.CancelarReservaRecurrente(1);
+
+            result.Should().BeOfType<OkObjectResult>();
+            serviceMock.Verify(s => s.CancelarReservaRecurrente(1), Times.Once);
+        }
     }
 }

@@ -343,6 +343,25 @@ namespace ComplejoDeportivo.Infrastructure.Repositories
                 Canchas = canchasGrilla
             };
         }
+        public async Task<ReservaRecurrente> AgregarReservaRecurrenteAsync(ReservaRecurrente serie)
+        {
+            await _contexto.ReservaRecurrentes.AddAsync(serie);
+            await _contexto.SaveChangesAsync();
+            return serie;
+        }
+
+        public async Task<ReservaRecurrente?> ObtenerReservaRecurrentePorIdAsync(int id)
+        {
+            return await _contexto.ReservaRecurrentes.FirstOrDefaultAsync(r => r.ReservaRecurrenteId == id);
+        }
+
+        public async Task<List<Reserva>> ObtenerReservasPorSerieAsync(int reservaRecurrenteId)
+        {
+            return await _contexto.Reservas
+                .Where(r => r.ReservaRecurrenteId == reservaRecurrenteId)
+                .ToListAsync();
+        }
+
 
         public async Task<int?> ObtenerEstadoReservaIdPorNombreAsync(string nombre)
         {

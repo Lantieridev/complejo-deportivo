@@ -60,6 +60,25 @@ namespace ComplejoDeportivo.Api.Controllers
             return Ok(grilla);
         }
 
+        [HttpPost("recurrente")]
+        [Authorize(Roles = "Cliente,Admin,Empleado")]
+        public async Task<ActionResult<ReservaRecurrente>> CrearReservaRecurrente([FromBody] CrearReservaRecurrenteDTO dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var serie = await _reservaService.CrearReservaRecurrente(dto);
+            return Ok(serie);
+        }
+
+        [HttpDelete("recurrente/{id}")]
+        [Authorize(Roles = "Cliente,Admin,Empleado")]
+        public async Task<IActionResult> CancelarReservaRecurrente(int id)
+        {
+            await _reservaService.CancelarReservaRecurrente(id);
+            return Ok(new { mensaje = "Serie recurrente cancelada." });
+        }
+
         [HttpPost("{id}/confirmar-pago")]
         [Authorize(Roles = "Cliente,Admin,Empleado")]
         public async Task<IActionResult> ConfirmarPago(int id, [FromBody] ConfirmarPagoDTO dto)

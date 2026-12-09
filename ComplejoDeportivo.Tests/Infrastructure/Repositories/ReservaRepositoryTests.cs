@@ -539,6 +539,31 @@ namespace ComplejoDeportivo.Tests.Infrastructure.Repositories
         }
 
         [Fact]
+        public async Task ReservaRecurrente_AgregarObtenerYReservasPorSerie_Works()
+        {
+            var serie = new ReservaRecurrente
+            {
+                ClienteId = 1,
+                CanchaId = 2,
+                DiaSemana = 1,
+                HoraInicio = new TimeOnly(19, 0),
+                HoraFin = new TimeOnly(20, 0),
+                FechaInicio = new DateOnly(2026, 12, 14),
+                FechaFin = new DateOnly(2026, 12, 21),
+                Activa = true,
+                FechaCreacion = DateTime.UtcNow
+            };
+            var saved = await _repository.AgregarReservaRecurrenteAsync(serie);
+            saved.ReservaRecurrenteId.Should().BeGreaterThan(0);
+
+            var found = await _repository.ObtenerReservaRecurrentePorIdAsync(saved.ReservaRecurrenteId);
+            found.Should().NotBeNull();
+
+            var reservas = await _repository.ObtenerReservasPorSerieAsync(saved.ReservaRecurrenteId);
+            reservas.Should().BeEmpty();
+        }
+
+        [Fact]
         public async Task ObtenerEstadoReservaIdPorNombreAsync_ReturnsId_WhenExists()
         {
             // InitializeAsync wipes EstadoReserva, so the migration-added row is gone: seed it here.

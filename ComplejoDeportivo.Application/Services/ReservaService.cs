@@ -194,6 +194,69 @@ namespace ComplejoDeportivo.Application.Services
             return await _repo.ObtenerGrillaDisponibilidadAsync(complejoId, fecha, _apertura, _cierre);
         }
 
+        public async Task<ReservaRecurrente> CrearReservaRecurrente(CrearReservaRecurrenteDTO dto)
+        {
+            if (dto.FechaFin < dto.FechaInicio)
+                throw new InvalidOperationException("FechaFin debe ser mayor o igual a FechaInicio.");
+
+            var fechas = new List<DateOnly>();
+            for (var d = dto.FechaInicio; d <= dto.FechaFin; d = d.AddDays(1))
+            {
+                if ((int)d.DayOfWeek == dto.DiaSemana)
+                {
+                    if (await _repo.ExisteReservaSuperpuestaAsync(dto.CanchaId, d, dto.HoraInicio, dto.HoraFin))
+                        throw new ReservaSuperpuestaException($"Conflicto de horario el {d:yyyy-MM-dd}.");
+                    fechas.Add(d);
+                }
+            }
+
+            var serie = new ReservaRecurrente
+            {
+                ClienteId = dto.ClienteId,
+                CanchaId = dto.CanchaId,
+                DiaSemana = dto.DiaSemana,
+                HoraInicio = dto.HoraInicio,
+                HoraFin = dto.HoraFin,
+                FechaInicio = dto.FechaInicio,
+                FechaFin = dto.FechaFin,
+                Activa = true,
+                FechaCreacion = DateTime.UtcNow
+            };
+            await _repo.AgregarReservaRecurrenteAsync(serie);
+
+            foreach (var fecha in fechas)
+            {
+                _repo.AgregarReserva(new Reserva
+                {
+                    ClienteId = dto.ClienteId,
+                    Fecha = fecha,
+                    HoraInicio = dto.HoraInicio,
+                    HoraFin = dto.HoraFin,
+                    EstadoReservaId = 1,
+                    Ambito = "Recurrente",
+                    FechaCreacion = DateTime.UtcNow,
+                    ReservaRecurrenteId = serie.ReservaRecurrenteId
+                });
+            }
+            await _repo.GuardarAsync();
+            return serie;
+        }
+
+        public async Task CancelarReservaRecurrente(int reservaRecurrenteId)
+        {
+            var serie = await _repo.ObtenerReservaRecurrentePorIdAsync(reservaRecurrenteId)
+                ?? throw new RecursoNoEncontradoException($"No se encontró la serie {reservaRecurrenteId}.");
+
+            serie.Activa = false;
+            var hoy = DateOnly.FromDateTime(DateTime.UtcNow);
+            var reservas = await _repo.ObtenerReservasPorSerieAsync(reservaRecurrenteId);
+            foreach (var r in reservas.Where(r => r.Fecha >= hoy && r.EstadoReservaId == 1))
+            {
+                r.EstadoReservaId = 2;
+            }
+            await _repo.GuardarAsync();
+        }
+
         public async Task ConfirmarPagoReserva(int reservaId, ConfirmarPagoDTO dto)
         {
             var reserva = await _repo.ObtenerReservaPorIdAsync(reservaId)
