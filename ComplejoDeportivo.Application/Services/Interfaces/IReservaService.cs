@@ -20,6 +20,7 @@ namespace ComplejoDeportivo.Application.Services
         Task<List<Reserva>> ObtenerReservasPublicas();
         Task<ParticipanteReserva> UnirseAReservaPublica(int reservaId, int clienteId);
         Task<ReservaRecurrente> CrearReservaRecurrente(CrearReservaRecurrenteDTO dto);
+        Task<Reserva?> ObtenerReservaPorId(int reservaId);
         Task<ReservaRecurrente?> ObtenerReservaRecurrentePorId(int reservaRecurrenteId);
         Task CancelarReservaRecurrente(int reservaRecurrenteId);
         Task ConfirmarPagoReserva(int reservaId, ConfirmarPagoDTO dto);
