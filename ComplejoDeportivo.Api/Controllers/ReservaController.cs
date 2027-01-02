@@ -60,12 +60,37 @@ namespace ComplejoDeportivo.Api.Controllers
             return Ok(grilla);
         }
 
+        private async Task<ActionResult?> EnsureClienteOwnsAsync(int ownerClienteId)
+        {
+            if (User.FindFirst(ClaimTypes.Role)?.Value != "Cliente") return null;
+
+            var claimEmail = User.FindFirst(ClaimTypes.Email)?.Value;
+            if (string.IsNullOrEmpty(claimEmail)) return Unauthorized("Token inválido.");
+
+            var usuario = await _usuarioRepository.GetByEmailAsync(claimEmail);
+            if (usuario == null || usuario.ClienteId != ownerClienteId) return Forbid();
+
+            return null;
+        }
+
+        private async Task<ActionResult?> EnsureClienteOwnsReservaAsync(int reservaId)
+        {
+            if (User.FindFirst(ClaimTypes.Role)?.Value != "Cliente") return null;
+
+            var reserva = await _reservaService.ObtenerReservaPorId(reservaId);
+            if (reserva == null) return NotFound(new { message = "Reserva no encontrada." });
+
+            return await EnsureClienteOwnsAsync(reserva.ClienteId);
+        }
+
         [HttpPost("{id}/participantes")]
         [Authorize(Roles = "Cliente,Admin,Empleado")]
         public async Task<ActionResult<ParticipanteReserva>> AgregarParticipante(int id, [FromBody] AgregarParticipanteDTO dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
+
+            if (await EnsureClienteOwnsReservaAsync(id) is { } denied) return denied;
 
             var participante = await _reservaService.AgregarParticipante(id, dto);
             return Ok(participante);
@@ -75,6 +100,8 @@ namespace ComplejoDeportivo.Api.Controllers
         [Authorize(Roles = "Cliente,Admin,Empleado")]
         public async Task<ActionResult<object>> GetSaldoPendiente(int id)
         {
+            if (await EnsureClienteOwnsReservaAsync(id) is { } denied) return denied;
+
             var saldo = await _reservaService.ObtenerSaldoPendiente(id);
             return Ok(new { reservaId = id, saldoPendiente = saldo });
         }
@@ -91,6 +118,8 @@ namespace ComplejoDeportivo.Api.Controllers
         [Authorize(Roles = "Cliente,Admin,Empleado")]
         public async Task<ActionResult<ParticipanteReserva>> UnirseAReservaPublica(int id, [FromQuery] int clienteId)
         {
+            if (await EnsureClienteOwnsAsync(clienteId) is { } denied) return denied;
+
             var participante = await _reservaService.UnirseAReservaPublica(id, clienteId);
             return Ok(participante);
         }
@@ -102,6 +131,8 @@ namespace ComplejoDeportivo.Api.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
+            if (await EnsureClienteOwnsAsync(dto.ClienteId) is { } denied) return denied;
+
             var serie = await _reservaService.CrearReservaRecurrente(dto);
             return Ok(serie);
         }
@@ -110,6 +141,13 @@ namespace ComplejoDeportivo.Api.Controllers
         [Authorize(Roles = "Cliente,Admin,Empleado")]
         public async Task<IActionResult> CancelarReservaRecurrente(int id)
         {
+            if (User.FindFirst(ClaimTypes.Role)?.Value == "Cliente")
+            {
+                var serie = await _reservaService.ObtenerReservaRecurrentePorId(id);
+                if (serie == null) return NotFound(new { message = "Serie recurrente no encontrada." });
+                if (await EnsureClienteOwnsAsync(serie.ClienteId) is { } denied) return denied;
+            }
+
             await _reservaService.CancelarReservaRecurrente(id);
             return Ok(new { mensaje = "Serie recurrente cancelada." });
         }
@@ -120,6 +158,8 @@ namespace ComplejoDeportivo.Api.Controllers
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
+
+            if (await EnsureClienteOwnsReservaAsync(id) is { } denied) return denied;
 
             await _reservaService.ConfirmarPagoReserva(id, dto);
             return Ok(new { mensaje = "Pago confirmado y reserva confirmada." });
@@ -140,6 +180,8 @@ namespace ComplejoDeportivo.Api.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
+            if (await EnsureClienteOwnsAsync(dto.ClienteId) is { } denied) return denied;
+
             var created = await _reservaService.SuscribirListaEspera(dto);
             return Ok(created);
         }
@@ -148,6 +190,8 @@ namespace ComplejoDeportivo.Api.Controllers
         [Authorize(Roles = "Cliente,Admin,Empleado")]
         public async Task<ActionResult<IEnumerable<ListaEspera>>> GetListaEsperaPorCliente(int clienteId)
         {
+            if (await EnsureClienteOwnsAsync(clienteId) is { } denied) return denied;
+
             var items = await _reservaService.ObtenerListaEsperaPorCliente(clienteId);
             return Ok(items);
         }

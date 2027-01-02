@@ -304,6 +304,12 @@ namespace ComplejoDeportivo.Application.Services
             return serie;
         }
 
+        public Task<Reserva?> ObtenerReservaPorId(int reservaId)
+            => _repo.ObtenerReservaPorIdAsync(reservaId);
+
+        public Task<ReservaRecurrente?> ObtenerReservaRecurrentePorId(int reservaRecurrenteId)
+            => _repo.ObtenerReservaRecurrentePorIdAsync(reservaRecurrenteId);
+
         public async Task CancelarReservaRecurrente(int reservaRecurrenteId)
         {
             var serie = await _repo.ObtenerReservaRecurrentePorIdAsync(reservaRecurrenteId)
