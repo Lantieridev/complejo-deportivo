@@ -63,6 +63,12 @@ See [endpoints.md](endpoints.md) for the full endpoint reference (permissions, r
 
 ## Setup
 
+Enable the versioned pre-commit hook once per clone:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
 ```powershell
 # 1. Restore and create the database
 dotnet restore
