@@ -75,12 +75,29 @@ namespace ComplejoDeportivo.Tests.Application.Services
         }
 
         [Fact]
+        public async Task CrearReserva_PastDateTime_ThrowsException()
+        {
+            var dto = new CrearReservaDTO
+            {
+                CanchaIds = new List<int> { 1 },
+                Fecha = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-1)),
+                HoraInicio = new TimeOnly(10, 0),
+                HoraFin = new TimeOnly(11, 0)
+            };
+
+            var act = async () => await _service.CrearReserva(dto);
+
+            await act.Should().ThrowAsync<InvalidOperationException>()
+                .WithMessage("No se puede reservar en una fecha u horario pasado.");
+        }
+
+        [Fact]
         public async Task CrearReserva_ScheduleOccupied_ThrowsException()
         {
             var dto = new CrearReservaDTO 
             { 
                 CanchaIds = new List<int> { 1 },
-                Fecha = new DateOnly(2023, 10, 10),
+                Fecha = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(1)),
                 HoraInicio = new TimeOnly(10, 0),
                 HoraFin = new TimeOnly(12, 0)
             };
@@ -109,7 +126,7 @@ namespace ComplejoDeportivo.Tests.Application.Services
             var dto = new CrearReservaDTO
             {
                 CanchaIds = new List<int> { 1 },
-                Fecha = new DateOnly(2023, 10, 10),
+                Fecha = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(1)),
                 HoraInicio = new TimeOnly(10, 0),
                 HoraFin = new TimeOnly(11, 0),
                 ClienteId = 5,
@@ -142,7 +159,7 @@ namespace ComplejoDeportivo.Tests.Application.Services
             var dto = new CrearReservaDTO 
             { 
                 CanchaIds = new List<int> { 1, 1 }, // Duplicate to test Distinct
-                Fecha = new DateOnly(2023, 10, 10),
+                Fecha = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(1)),
                 HoraInicio = new TimeOnly(10, 0),
                 HoraFin = new TimeOnly(12, 0),
                 ClienteId = 5,
