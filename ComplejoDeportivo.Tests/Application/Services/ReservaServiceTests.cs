@@ -625,6 +625,107 @@ namespace ComplejoDeportivo.Tests.Application.Services
         }
 
         [Fact]
+        public async Task CrearReservaRecurrente_ShouldThrow_WhenHoraFinBeforeHoraInicio()
+        {
+            var dto = new CrearReservaRecurrenteDTO
+            {
+                ClienteId = 1,
+                CanchaId = 2,
+                DiaSemana = (int)DayOfWeek.Monday,
+                HoraInicio = new TimeOnly(20, 0),
+                HoraFin = new TimeOnly(19, 0),
+                FechaInicio = new DateOnly(2026, 12, 14),
+                FechaFin = new DateOnly(2026, 12, 14)
+            };
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CrearReservaRecurrente(dto));
+        }
+
+        [Fact]
+        public async Task CrearReservaRecurrente_ShouldThrow_WhenDurationNotWholeHours()
+        {
+            var dto = new CrearReservaRecurrenteDTO
+            {
+                ClienteId = 1,
+                CanchaId = 2,
+                DiaSemana = (int)DayOfWeek.Monday,
+                HoraInicio = new TimeOnly(19, 0),
+                HoraFin = new TimeOnly(19, 30),
+                FechaInicio = new DateOnly(2026, 12, 14),
+                FechaFin = new DateOnly(2026, 12, 14)
+            };
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CrearReservaRecurrente(dto));
+        }
+
+        [Fact]
+        public async Task CrearReservaRecurrente_ShouldSucceed_WhenClienteBloqueadoExpired()
+        {
+            var dto = new CrearReservaRecurrenteDTO
+            {
+                ClienteId = 1,
+                CanchaId = 2,
+                DiaSemana = (int)DayOfWeek.Monday,
+                HoraInicio = new TimeOnly(19, 0),
+                HoraFin = new TimeOnly(20, 0),
+                FechaInicio = new DateOnly(2026, 12, 14),
+                FechaFin = new DateOnly(2026, 12, 14)
+            };
+            _repoMock.Setup(r => r.ObtenerClientePorIdAsync(1)).ReturnsAsync(new Cliente { ClienteId = 1, BloqueadoHasta = DateTime.UtcNow.AddDays(-1) });
+            _repoMock.Setup(r => r.ObtenerFechasConReservaSuperpuestaAsync(2, dto.FechaInicio, dto.FechaFin, dto.HoraInicio, dto.HoraFin)).ReturnsAsync(new List<DateOnly>());
+            _repoMock.Setup(r => r.AgregarReservaRecurrenteAsync(It.IsAny<ReservaRecurrente>())).ReturnsAsync((ReservaRecurrente s) => s);
+
+            var serie = await _service.CrearReservaRecurrente(dto);
+
+            serie.Activa.Should().BeTrue();
+        }
+
+        [Fact]
+        public async Task CrearReservaRecurrente_ShouldThrow_WhenDurationOverOneHourNotWhole()
+        {
+            var dto = new CrearReservaRecurrenteDTO
+            {
+                ClienteId = 1,
+                CanchaId = 2,
+                DiaSemana = (int)DayOfWeek.Monday,
+                HoraInicio = new TimeOnly(19, 0),
+                HoraFin = new TimeOnly(20, 30),
+                FechaInicio = new DateOnly(2026, 12, 14),
+                FechaFin = new DateOnly(2026, 12, 14)
+            };
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CrearReservaRecurrente(dto));
+        }
+
+        [Fact]
+        public async Task CrearReservaRecurrente_ShouldSucceed_WhenOcupadosDoNotOverlap()
+        {
+            var dto = new CrearReservaRecurrenteDTO
+            {
+                ClienteId = 1,
+                CanchaId = 2,
+                DiaSemana = (int)DayOfWeek.Monday,
+                HoraInicio = new TimeOnly(19, 0),
+                HoraFin = new TimeOnly(20, 0),
+                FechaInicio = new DateOnly(2026, 12, 14),
+                FechaFin = new DateOnly(2026, 12, 14)
+            };
+            _repoMock.Setup(r => r.ObtenerFechasConReservaSuperpuestaAsync(2, dto.FechaInicio, dto.FechaFin, dto.HoraInicio, dto.HoraFin)).ReturnsAsync(new List<DateOnly>());
+            _repoMock.Setup(r => r.ObtenerHorariosOcupadosAsync(It.IsAny<List<int>>(), dto.FechaInicio))
+                .ReturnsAsync(new List<HorarioOcupadoDTO>
+                {
+                    new HorarioOcupadoDTO { CanchaId = 99, HoraInicio = new TimeOnly(19, 0), HoraFin = new TimeOnly(20, 0) },
+                    new HorarioOcupadoDTO { CanchaId = 2, HoraInicio = new TimeOnly(17, 0), HoraFin = new TimeOnly(18, 0) },
+                    new HorarioOcupadoDTO { CanchaId = 2, HoraInicio = new TimeOnly(20, 0), HoraFin = new TimeOnly(21, 0) }
+                });
+            _repoMock.Setup(r => r.AgregarReservaRecurrenteAsync(It.IsAny<ReservaRecurrente>())).ReturnsAsync((ReservaRecurrente s) => s);
+
+            var serie = await _service.CrearReservaRecurrente(dto);
+
+            serie.Activa.Should().BeTrue();
+        }
+
+        [Fact]
         public async Task CancelarReservaRecurrente_ShouldDeactivateAndCancelFuture()
         {
             var serie = new ReservaRecurrente { ReservaRecurrenteId = 1, Activa = true };
