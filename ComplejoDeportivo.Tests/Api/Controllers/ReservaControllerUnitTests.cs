@@ -396,7 +396,11 @@ namespace ComplejoDeportivo.Tests.Api.Controllers
         [Fact]
         public async Task CancelarReservaRecurrente_ClienteSinEmail_ReturnsUnauthorized()
         {
-            var controller = BuildController(new Mock<IUsuarioRepository>(), ClienteUserWithoutEmailClaim());
+            var serviceMock = new Mock<IReservaService>();
+            serviceMock.Setup(s => s.ObtenerReservaRecurrentePorId(42))
+                .ReturnsAsync(new ReservaRecurrente { ReservaRecurrenteId = 42, ClienteId = 10 });
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), ClienteUserWithoutEmailClaim(), serviceMock);
             var result = await controller.CancelarReservaRecurrente(42);
             result.Should().BeOfType<UnauthorizedObjectResult>();
         }
@@ -538,6 +542,62 @@ namespace ComplejoDeportivo.Tests.Api.Controllers
             var result = await controller.UnirseAReservaPublica(42, 10);
 
             result.Result.Should().BeOfType<ForbidResult>();
+        }
+
+        [Fact]
+        public async Task GetSaldoPendiente_ReservaNoEncontrada_ReturnsNotFound()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            serviceMock.Setup(s => s.ObtenerReservaPorId(42)).ReturnsAsync((Reserva?)null);
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), ClienteUserWithEmail("otro@test.com"), serviceMock);
+            var result = await controller.GetSaldoPendiente(42);
+
+            result.Result.Should().BeOfType<NotFoundObjectResult>();
+        }
+
+        [Fact]
+        public async Task GetSaldoPendiente_UsuarioNoEncontrado_ReturnsForbid()
+        {
+            var repoMock = new Mock<IUsuarioRepository>();
+            repoMock.Setup(r => r.GetByEmailAsync("otro@test.com")).ReturnsAsync((Usuario?)null);
+
+            var serviceMock = new Mock<IReservaService>();
+            serviceMock.Setup(s => s.ObtenerReservaPorId(42)).ReturnsAsync(new Reserva { ReservaId = 42, ClienteId = 10 });
+
+            var controller = BuildController(repoMock, ClienteUserWithEmail("otro@test.com"), serviceMock);
+            var result = await controller.GetSaldoPendiente(42);
+
+            result.Result.Should().BeOfType<ForbidResult>();
+        }
+
+        [Fact]
+        public async Task GetSaldoPendiente_ClienteSinEmail_ReturnsUnauthorized()
+        {
+            var serviceMock = new Mock<IReservaService>();
+            serviceMock.Setup(s => s.ObtenerReservaPorId(42)).ReturnsAsync(new Reserva { ReservaId = 42, ClienteId = 10 });
+
+            var controller = BuildController(new Mock<IUsuarioRepository>(), ClienteUserWithoutEmailClaim(), serviceMock);
+            var result = await controller.GetSaldoPendiente(42);
+
+            result.Result.Should().BeOfType<UnauthorizedObjectResult>();
+        }
+
+        [Fact]
+        public async Task GetSaldoPendiente_ClientePropio_ReturnsOk()
+        {
+            var repoMock = new Mock<IUsuarioRepository>();
+            repoMock.Setup(r => r.GetByEmailAsync("propio@test.com"))
+                .ReturnsAsync(new Usuario { UsuarioId = 1, Email = "propio@test.com", ClienteId = 10 });
+
+            var serviceMock = new Mock<IReservaService>();
+            serviceMock.Setup(s => s.ObtenerReservaPorId(42)).ReturnsAsync(new Reserva { ReservaId = 42, ClienteId = 10 });
+            serviceMock.Setup(s => s.ObtenerSaldoPendiente(42)).ReturnsAsync(1500m);
+
+            var controller = BuildController(repoMock, ClienteUserWithEmail("propio@test.com"), serviceMock);
+            var result = await controller.GetSaldoPendiente(42);
+
+            result.Result.Should().BeOfType<OkObjectResult>();
         }
     }
 }
