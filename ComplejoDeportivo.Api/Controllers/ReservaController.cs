@@ -110,6 +110,21 @@ namespace ComplejoDeportivo.Api.Controllers
         [Authorize(Roles = "Cliente,Admin,Empleado")]
         public async Task<IActionResult> CancelarReservaRecurrente(int id)
         {
+            var userRole = User.FindFirst(ClaimTypes.Role)?.Value;
+            if (userRole == "Cliente")
+            {
+                var claimEmail = User.FindFirst(ClaimTypes.Email)?.Value;
+                if (string.IsNullOrEmpty(claimEmail)) return Unauthorized("Token inválido.");
+
+                var usuario = await _usuarioRepository.GetByEmailAsync(claimEmail);
+                var serie = await _reservaService.ObtenerReservaRecurrentePorId(id);
+                if (serie == null) return NotFound(new { message = "Serie recurrente no encontrada." });
+                if (usuario == null || usuario.ClienteId != serie.ClienteId)
+                {
+                    return Forbid();
+                }
+            }
+
             await _reservaService.CancelarReservaRecurrente(id);
             return Ok(new { mensaje = "Serie recurrente cancelada." });
         }

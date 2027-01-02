@@ -373,5 +373,67 @@ namespace ComplejoDeportivo.Tests.Api.Controllers
             var ok = result.Result.Should().BeOfType<OkObjectResult>().Subject;
             ok.Value.Should().BeSameAs(created);
         }
+
+        [Fact]
+        public async Task CancelarReservaRecurrente_ClienteAjeno_ReturnsForbid()
+        {
+            var repoMock = new Mock<IUsuarioRepository>();
+            repoMock.Setup(r => r.GetByEmailAsync("otro@test.com"))
+                .ReturnsAsync(new Usuario { UsuarioId = 2, Email = "otro@test.com", ClienteId = 99 });
+
+            var serviceMock = new Mock<IReservaService>();
+            serviceMock.Setup(s => s.ObtenerReservaRecurrentePorId(42))
+                .ReturnsAsync(new ReservaRecurrente { ReservaRecurrenteId = 42, ClienteId = 10 });
+            serviceMock.Setup(s => s.CancelarReservaRecurrente(42)).Returns(Task.CompletedTask);
+
+            var controller = BuildController(repoMock, ClienteUserWithEmail("otro@test.com"), serviceMock);
+            var result = await controller.CancelarReservaRecurrente(42);
+
+            result.Should().BeOfType<ForbidResult>();
+            serviceMock.Verify(s => s.CancelarReservaRecurrente(It.IsAny<int>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task CancelarReservaRecurrente_ClienteSinEmail_ReturnsUnauthorized()
+        {
+            var controller = BuildController(new Mock<IUsuarioRepository>(), ClienteUserWithoutEmailClaim());
+            var result = await controller.CancelarReservaRecurrente(42);
+            result.Should().BeOfType<UnauthorizedObjectResult>();
+        }
+
+        [Fact]
+        public async Task CancelarReservaRecurrente_SerieNoEncontrada_ReturnsNotFound()
+        {
+            var repoMock = new Mock<IUsuarioRepository>();
+            repoMock.Setup(r => r.GetByEmailAsync("propio@test.com"))
+                .ReturnsAsync(new Usuario { UsuarioId = 1, Email = "propio@test.com", ClienteId = 10 });
+
+            var serviceMock = new Mock<IReservaService>();
+            serviceMock.Setup(s => s.ObtenerReservaRecurrentePorId(42)).ReturnsAsync((ReservaRecurrente?)null);
+
+            var controller = BuildController(repoMock, ClienteUserWithEmail("propio@test.com"), serviceMock);
+            var result = await controller.CancelarReservaRecurrente(42);
+
+            result.Should().BeOfType<NotFoundObjectResult>();
+        }
+
+        [Fact]
+        public async Task CancelarReservaRecurrente_ClientePropio_ReturnsOk()
+        {
+            var repoMock = new Mock<IUsuarioRepository>();
+            repoMock.Setup(r => r.GetByEmailAsync("propio@test.com"))
+                .ReturnsAsync(new Usuario { UsuarioId = 1, Email = "propio@test.com", ClienteId = 10 });
+
+            var serviceMock = new Mock<IReservaService>();
+            serviceMock.Setup(s => s.ObtenerReservaRecurrentePorId(42))
+                .ReturnsAsync(new ReservaRecurrente { ReservaRecurrenteId = 42, ClienteId = 10 });
+            serviceMock.Setup(s => s.CancelarReservaRecurrente(42)).Returns(Task.CompletedTask);
+
+            var controller = BuildController(repoMock, ClienteUserWithEmail("propio@test.com"), serviceMock);
+            var result = await controller.CancelarReservaRecurrente(42);
+
+            result.Should().BeOfType<OkObjectResult>();
+            serviceMock.Verify(s => s.CancelarReservaRecurrente(42), Times.Once);
+        }
     }
 }
