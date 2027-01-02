@@ -254,21 +254,53 @@ namespace ComplejoDeportivo.Application.Services
 
         public async Task<ReservaRecurrente> CrearReservaRecurrente(CrearReservaRecurrenteDTO dto)
         {
+            var cliente = await _repo.ObtenerClientePorIdAsync(dto.ClienteId);
+            if (cliente != null && cliente.BloqueadoHasta.HasValue && cliente.BloqueadoHasta.Value > DateTime.UtcNow)
+                throw new InvalidOperationException("El cliente se encuentra bloqueado temporalmente por ausencias reiteradas.");
+
             if (dto.FechaFin < dto.FechaInicio)
                 throw new InvalidOperationException("FechaFin debe ser mayor o igual a FechaInicio.");
+
+            if ((dto.FechaFin.DayNumber - dto.FechaInicio.DayNumber) > 365)
+                throw new InvalidOperationException("El rango de fechas para reservas recurrentes no puede superar los 365 días.");
+
+            if (dto.HoraFin < dto.HoraInicio)
+                throw new InvalidOperationException("La hora de fin debe ser posterior a la hora de inicio.");
+
+            var horas = dto.HoraFin - dto.HoraInicio;
+            if (horas.TotalHours < 1 || horas.TotalHours % 1 != 0)
+                throw new InvalidOperationException("Las reservas deben ser en bloques de 1 hora.");
 
             // One query for the whole range instead of one per occurrence.
             var ocupadas = await _repo.ObtenerFechasConReservaSuperpuestaAsync(
                 dto.CanchaId, dto.FechaInicio, dto.FechaFin, dto.HoraInicio, dto.HoraFin);
 
-            var fechas = new List<DateOnly>();
+            var canchaList = new List<int> { dto.CanchaId };
+            var ocurrencias = new List<(DateOnly Fecha, Tarifa? TarifaReferencia, decimal Subtotal)>();
+
             for (var d = dto.FechaInicio; d <= dto.FechaFin; d = d.AddDays(1))
             {
                 if ((int)d.DayOfWeek == dto.DiaSemana)
                 {
                     if (ocupadas.Contains(d))
                         throw new ReservaSuperpuestaException($"Conflicto de horario el {d:yyyy-MM-dd}.");
-                    fechas.Add(d);
+
+                    var ocupados = await _repo.ObtenerHorariosOcupadosAsync(canchaList, d);
+                    if (ocupados != null && ocupados.Any(o => o.CanchaId == dto.CanchaId && o.HoraInicio < dto.HoraFin && o.HoraFin > dto.HoraInicio))
+                        throw new ReservaSuperpuestaException($"Conflicto de horario o bloqueo de cancha el {d:yyyy-MM-dd}.");
+
+                    var tarifas = await _repo.ObtenerTarifasPorFechaAsync(canchaList, d) ?? new List<Tarifa>();
+                    decimal subtotal = 0;
+                    var h = dto.HoraInicio;
+                    while (h < dto.HoraFin)
+                    {
+                        var fin = h.AddHours(1);
+                        var tarifa = _repo.ObtenerTarifaVigenteEnMemoria(tarifas, dto.CanchaId, d, h);
+                        subtotal += tarifa?.Precio ?? 0;
+                        h = fin;
+                    }
+                    var tarifaReferencia = _repo.ObtenerTarifaVigenteEnMemoria(tarifas, dto.CanchaId, d, dto.HoraInicio);
+                    ocurrencias.Add((d, tarifaReferencia, subtotal));
                 }
             }
 
@@ -286,7 +318,7 @@ namespace ComplejoDeportivo.Application.Services
             };
             await _repo.AgregarReservaRecurrenteAsync(serie);
 
-            foreach (var fecha in fechas)
+            foreach (var (fecha, tarifaReferencia, subtotal) in ocurrencias)
             {
                 _repo.AgregarReserva(new Reserva
                 {
@@ -297,7 +329,20 @@ namespace ComplejoDeportivo.Application.Services
                     EstadoReservaId = 1,
                     Ambito = "Recurrente",
                     FechaCreacion = DateTime.UtcNow,
-                    ReservaRecurrenteId = serie.ReservaRecurrenteId
+                    ReservaRecurrenteId = serie.ReservaRecurrenteId,
+                    Total = subtotal,
+                    DetalleReservas = new List<DetalleReserva>
+                    {
+                        new DetalleReserva
+                        {
+                            CanchaId = dto.CanchaId,
+                            TarifaHoraId = tarifaReferencia?.TarifaId ?? 0,
+                            CantidadHoras = (int)horas.TotalHours,
+                            Descuento = 0,
+                            Recargo = 0,
+                            Subtotal = subtotal
+                        }
+                    }
                 });
             }
             await _repo.GuardarAsync();
@@ -329,6 +374,9 @@ namespace ComplejoDeportivo.Application.Services
         {
             var reserva = await _repo.ObtenerReservaPorIdAsync(reservaId)
                 ?? throw new RecursoNoEncontradoException($"No se encontró la reserva con ID {reservaId}.");
+
+            if (reserva.EstadoReservaId != 4)
+                throw new InvalidOperationException("Solo se pueden confirmar reservas en estado PendientePago.");
 
             if (reserva.ExpiraEn.HasValue && reserva.ExpiraEn.Value < DateTime.UtcNow)
                 throw new InvalidOperationException("La reserva pendiente de pago ha expirado.");
