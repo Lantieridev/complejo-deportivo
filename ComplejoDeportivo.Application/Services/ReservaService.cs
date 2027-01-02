@@ -236,6 +236,10 @@ namespace ComplejoDeportivo.Application.Services
             if (!reserva.EsPublica || reserva.CuposDisponibles <= 0)
                 throw new InvalidOperationException("La reserva no es pública o no tiene cupos disponibles.");
 
+            var participantes = await _repo.ObtenerParticipantesPorReservaAsync(reservaId);
+            if (participantes != null && participantes.Any(p => p.ClienteId == clienteId))
+                throw new InvalidOperationException("El cliente ya forma parte de esta reserva.");
+
             reserva.CuposDisponibles -= 1;
             var participante = await _repo.AgregarParticipanteAsync(new ParticipanteReserva
             {

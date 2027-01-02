@@ -666,5 +666,16 @@ namespace ComplejoDeportivo.Tests.Application.Services
 
             await Assert.ThrowsAsync<Exception>(() => _service.CrearReserva(dto));
         }
+
+        [Fact]
+        public async Task UnirseAReservaPublica_ShouldThrow_WhenClienteAlreadyJoined()
+        {
+            var reserva = new Reserva { ReservaId = 21, EsPublica = true, CuposDisponibles = 3 };
+            _repoMock.Setup(r => r.ObtenerReservaPorIdAsync(21)).ReturnsAsync(reserva);
+            _repoMock.Setup(r => r.ObtenerParticipantesPorReservaAsync(21))
+                .ReturnsAsync(new List<ParticipanteReserva> { new() { ReservaId = 21, ClienteId = 5 } });
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() => _service.UnirseAReservaPublica(21, 5));
+        }
     }
 }
