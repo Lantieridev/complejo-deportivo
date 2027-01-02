@@ -33,7 +33,7 @@ namespace ComplejoDeportivo.Application.Services
             if (dto.CanchaIds == null || !dto.CanchaIds.Any())
                 throw new Exception("Debe seleccionar al menos una cancha.");
 
-            if (dto.HoraFin <= dto.HoraInicio)
+            if (dto.HoraFin < dto.HoraInicio)
                 throw new Exception("La hora de fin debe ser posterior a la hora de inicio.");
 
             var horas = dto.HoraFin - dto.HoraInicio;
@@ -339,6 +339,9 @@ namespace ComplejoDeportivo.Application.Services
 
             var estadoAusenteId = await _repo.ObtenerEstadoReservaIdPorNombreAsync("Ausente")
                 ?? throw new InvalidOperationException("El estado 'Ausente' no está configurado en el sistema.");
+
+            if (reserva.EstadoReservaId == estadoAusenteId)
+                throw new InvalidOperationException("La reserva ya fue marcada como ausente.");
 
             reserva.EstadoReservaId = estadoAusenteId;
 
