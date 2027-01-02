@@ -11,7 +11,7 @@ using ComplejoDeportivo.Application.Repositories;
 using ComplejoDeportivo.Application.Services.Interfaces;
 using ComplejoDeportivo.Application.Services;
 using ComplejoDeportivo.Infrastructure.Repositories.Dashboard;
-using Microsoft.OpenApi.Models; // <-- AÑADIDO ESTE USING
+using Microsoft.OpenApi;
 using ComplejoDeportivo.Api.Middleware;
 using System.Threading.RateLimiting;
 
@@ -126,19 +126,9 @@ builder.Services.AddSwaggerGen(options =>
     });
 
     // Aplica este requisito de seguridad a todos los endpoints
-    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
     {
-        {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            new string[] {}
-        }
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
     });
 });
 // --- FIN DE LA MODIFICACIÓN ---
