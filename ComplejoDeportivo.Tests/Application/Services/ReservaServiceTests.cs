@@ -501,6 +501,7 @@ namespace ComplejoDeportivo.Tests.Application.Services
                 FechaFin = new DateOnly(2026, 12, 21)     // Next Monday
             };
             _repoMock.Setup(r => r.ObtenerFechasConReservaSuperpuestaAsync(2, dto.FechaInicio, dto.FechaFin, dto.HoraInicio, dto.HoraFin)).ReturnsAsync(new List<DateOnly>());
+            _repoMock.Setup(r => r.ObtenerTarifaVigenteEnMemoria(It.IsAny<List<Tarifa>>(), 2, It.IsAny<DateOnly>(), dto.HoraInicio)).Returns(new Tarifa { TarifaId = 1, CanchaId = 2, Precio = 1000m });
             _repoMock.Setup(r => r.AgregarReservaRecurrenteAsync(It.IsAny<ReservaRecurrente>())).ReturnsAsync((ReservaRecurrente s) => s);
 
             var serie = await _service.CrearReservaRecurrente(dto);
@@ -673,6 +674,7 @@ namespace ComplejoDeportivo.Tests.Application.Services
             };
             _repoMock.Setup(r => r.ObtenerClientePorIdAsync(1)).ReturnsAsync(new Cliente { ClienteId = 1, BloqueadoHasta = DateTime.UtcNow.AddDays(-1) });
             _repoMock.Setup(r => r.ObtenerFechasConReservaSuperpuestaAsync(2, dto.FechaInicio, dto.FechaFin, dto.HoraInicio, dto.HoraFin)).ReturnsAsync(new List<DateOnly>());
+            _repoMock.Setup(r => r.ObtenerTarifaVigenteEnMemoria(It.IsAny<List<Tarifa>>(), 2, dto.FechaInicio, dto.HoraInicio)).Returns(new Tarifa { TarifaId = 1, CanchaId = 2, Precio = 1000m });
             _repoMock.Setup(r => r.AgregarReservaRecurrenteAsync(It.IsAny<ReservaRecurrente>())).ReturnsAsync((ReservaRecurrente s) => s);
 
             var serie = await _service.CrearReservaRecurrente(dto);
@@ -718,11 +720,33 @@ namespace ComplejoDeportivo.Tests.Application.Services
                     new HorarioOcupadoDTO { CanchaId = 2, HoraInicio = new TimeOnly(17, 0), HoraFin = new TimeOnly(18, 0) },
                     new HorarioOcupadoDTO { CanchaId = 2, HoraInicio = new TimeOnly(20, 0), HoraFin = new TimeOnly(21, 0) }
                 });
+            _repoMock.Setup(r => r.ObtenerTarifaVigenteEnMemoria(It.IsAny<List<Tarifa>>(), 2, dto.FechaInicio, dto.HoraInicio)).Returns(new Tarifa { TarifaId = 1, CanchaId = 2, Precio = 1000m });
             _repoMock.Setup(r => r.AgregarReservaRecurrenteAsync(It.IsAny<ReservaRecurrente>())).ReturnsAsync((ReservaRecurrente s) => s);
 
             var serie = await _service.CrearReservaRecurrente(dto);
 
             serie.Activa.Should().BeTrue();
+        }
+
+        [Fact]
+        public async Task CrearReservaRecurrente_ShouldThrow_WhenNoTarifaVigente()
+        {
+            var dto = new CrearReservaRecurrenteDTO
+            {
+                ClienteId = 1,
+                CanchaId = 2,
+                DiaSemana = (int)DayOfWeek.Monday,
+                HoraInicio = new TimeOnly(19, 0),
+                HoraFin = new TimeOnly(20, 0),
+                FechaInicio = new DateOnly(2026, 12, 14),
+                FechaFin = new DateOnly(2026, 12, 14)
+            };
+            _repoMock.Setup(r => r.ObtenerFechasConReservaSuperpuestaAsync(2, dto.FechaInicio, dto.FechaFin, dto.HoraInicio, dto.HoraFin)).ReturnsAsync(new List<DateOnly>());
+            _repoMock.Setup(r => r.ObtenerTarifasPorFechaAsync(It.IsAny<List<int>>(), dto.FechaInicio)).ReturnsAsync(new List<Tarifa>());
+            _repoMock.Setup(r => r.ObtenerTarifaVigenteEnMemoria(It.IsAny<List<Tarifa>>(), 2, dto.FechaInicio, dto.HoraInicio)).Returns((Tarifa)null!);
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CrearReservaRecurrente(dto));
+            _repoMock.Verify(r => r.AgregarReservaRecurrenteAsync(It.IsAny<ReservaRecurrente>()), Times.Never);
         }
 
         [Fact]

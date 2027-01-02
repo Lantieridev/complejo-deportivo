@@ -289,18 +289,21 @@ namespace ComplejoDeportivo.Application.Services
                     if (ocupados != null && ocupados.Any(o => o.CanchaId == dto.CanchaId && o.HoraInicio < dto.HoraFin && o.HoraFin > dto.HoraInicio))
                         throw new ReservaSuperpuestaException($"Conflicto de horario o bloqueo de cancha el {d:yyyy-MM-dd}.");
 
-                    var tarifas = await _repo.ObtenerTarifasPorFechaAsync(canchaList, d) ?? new List<Tarifa>();
+                    var canchaList2 = new List<Tarifa>();
+                    var tarifas = await _repo.ObtenerTarifasPorFechaAsync(canchaList, d) ?? canchaList2;
                     decimal subtotal = 0;
                     var h = dto.HoraInicio;
+                    Tarifa? tarifaReferencia = null;
                     while (h < dto.HoraFin)
                     {
                         var fin = h.AddHours(1);
-                        var tarifa = _repo.ObtenerTarifaVigenteEnMemoria(tarifas, dto.CanchaId, d, h);
-                        subtotal += tarifa?.Precio ?? 0;
+                        var tarifa = _repo.ObtenerTarifaVigenteEnMemoria(tarifas, dto.CanchaId, d, h)
+                            ?? throw new InvalidOperationException($"No hay tarifa vigente para la cancha {dto.CanchaId} el {d:yyyy-MM-dd} a las {h}.");
+                        tarifaReferencia ??= tarifa;
+                        subtotal += tarifa.Precio;
                         h = fin;
                     }
-                    var tarifaReferencia = _repo.ObtenerTarifaVigenteEnMemoria(tarifas, dto.CanchaId, d, dto.HoraInicio);
-                    ocurrencias.Add((d, tarifaReferencia, subtotal));
+                    ocurrencias.Add((d, tarifaReferencia!, subtotal));
                 }
             }
 
@@ -336,7 +339,7 @@ namespace ComplejoDeportivo.Application.Services
                         new DetalleReserva
                         {
                             CanchaId = dto.CanchaId,
-                            TarifaHoraId = tarifaReferencia?.TarifaId ?? 0,
+                            TarifaHoraId = tarifaReferencia!.TarifaId,
                             CantidadHoras = (int)horas.TotalHours,
                             Descuento = 0,
                             Recargo = 0,
