@@ -40,6 +40,10 @@ namespace ComplejoDeportivo.Application.Services
             if (horas.TotalHours < 1 || horas.TotalHours % 1 != 0)
                 throw new Exception("Las reservas deben ser en bloques de 1 hora.");
 
+            var ahoraArgentina = DateTime.UtcNow.AddHours(-3);
+            if (dto.Fecha.ToDateTime(dto.HoraInicio) < ahoraArgentina)
+                throw new InvalidOperationException("No se puede reservar en una fecha u horario pasado.");
+
             var canchaIdsUnicas = dto.CanchaIds.Distinct().ToList();
 
             var horariosOcupados = await _repo.ObtenerHorariosOcupadosAsync(canchaIdsUnicas, dto.Fecha);
