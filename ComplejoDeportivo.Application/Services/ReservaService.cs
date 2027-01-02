@@ -33,6 +33,9 @@ namespace ComplejoDeportivo.Application.Services
             if (dto.CanchaIds == null || !dto.CanchaIds.Any())
                 throw new Exception("Debe seleccionar al menos una cancha.");
 
+            if (dto.HoraFin < dto.HoraInicio)
+                throw new Exception("La hora de fin debe ser posterior a la hora de inicio.");
+
             var horas = dto.HoraFin - dto.HoraInicio;
             if (horas.TotalHours < 1 || horas.TotalHours % 1 != 0)
                 throw new Exception("Las reservas deben ser en bloques de 1 hora.");
@@ -233,6 +236,10 @@ namespace ComplejoDeportivo.Application.Services
             if (!reserva.EsPublica || reserva.CuposDisponibles <= 0)
                 throw new InvalidOperationException("La reserva no es pública o no tiene cupos disponibles.");
 
+            var participantes = await _repo.ObtenerParticipantesPorReservaAsync(reservaId);
+            if (participantes != null && participantes.Any(p => p.ClienteId == clienteId))
+                throw new InvalidOperationException("El cliente ya forma parte de esta reserva.");
+
             reserva.CuposDisponibles -= 1;
             var participante = await _repo.AgregarParticipanteAsync(new ParticipanteReserva
             {
@@ -332,6 +339,9 @@ namespace ComplejoDeportivo.Application.Services
 
             var estadoAusenteId = await _repo.ObtenerEstadoReservaIdPorNombreAsync("Ausente")
                 ?? throw new InvalidOperationException("El estado 'Ausente' no está configurado en el sistema.");
+
+            if (reserva.EstadoReservaId == estadoAusenteId)
+                throw new InvalidOperationException("La reserva ya fue marcada como ausente.");
 
             reserva.EstadoReservaId = estadoAusenteId;
 
