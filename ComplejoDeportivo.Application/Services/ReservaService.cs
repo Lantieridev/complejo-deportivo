@@ -33,6 +33,9 @@ namespace ComplejoDeportivo.Application.Services
             if (dto.CanchaIds == null || !dto.CanchaIds.Any())
                 throw new Exception("Debe seleccionar al menos una cancha.");
 
+            if (dto.HoraFin <= dto.HoraInicio)
+                throw new Exception("La hora de fin debe ser posterior a la hora de inicio.");
+
             var horas = dto.HoraFin - dto.HoraInicio;
             if (horas.TotalHours < 1 || horas.TotalHours % 1 != 0)
                 throw new Exception("Las reservas deben ser en bloques de 1 hora.");

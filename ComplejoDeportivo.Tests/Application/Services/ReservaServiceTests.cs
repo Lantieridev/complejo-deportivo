@@ -650,5 +650,21 @@ namespace ComplejoDeportivo.Tests.Application.Services
 
             await Assert.ThrowsAsync<RecursoNoEncontradoException>(() => _service.UnirseAReservaPublica(404, 5));
         }
+
+        [Fact]
+        public async Task CrearReserva_ShouldThrow_WhenHoraFinIsBeforeHoraInicio()
+        {
+            var dto = new CrearReservaDTO
+            {
+                ClienteId = 1,
+                CanchaIds = new List<int> { 1 },
+                Fecha = new DateOnly(2027, 2, 1),
+                HoraInicio = new TimeOnly(18, 0),
+                HoraFin = new TimeOnly(16, 0),
+                Ambito = "Online"
+            };
+
+            await Assert.ThrowsAsync<Exception>(() => _service.CrearReserva(dto));
+        }
     }
 }
